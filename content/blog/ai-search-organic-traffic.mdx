@@ -1,0 +1,73 @@
+---
+title: "Is AI Search Cutting Your Organic Traffic? How to Check in Search Console and GA4"
+description: "Learn how to measure AI Overviews organic traffic impact using Search Console and GA4 data before you change your SEO strategy."
+publishedAt: "2026-12-16"
+author: "Tara"
+tags: ["ai search", "analytics", "seo"]
+faq:
+  - q: "How do I know if AI Overviews are hurting my organic traffic?"
+    a: "Look for a widening gap in Search Console between impressions and clicks for the same queries over the same period. If impressions hold steady or rise but clicks fall, particularly on informational queries, that's the signature pattern of AI Overviews answering the question before the user clicks through."
+  - q: "Can GA4 show traffic from ChatGPT or Perplexity?"
+    a: "Yes, if you set up a channel grouping or filter for referral sources like chatgpt.com, perplexity.ai, and gemini.google.com. GA4 won't label this as a distinct channel by default, so you need to build the segment yourself to see it."
+  - q: "Should I change my SEO strategy because of AI Overviews?"
+    a: "Only after you've confirmed the pattern in your own data. Some queries lose clicks to AI summaries, others don't, and the right response depends on which of your pages and keywords are actually affected."
+---
+
+Your organic sessions are down and someone in the business has already said "it's probably AI search." Maybe. Or maybe it's seasonality, a tracking change, or a page that dropped out of the index three weeks ago. Before you rewrite your content strategy around a theory, check the data that's sitting in tools you already pay for.
+
+This isn't about predicting what Google or OpenAI will do next. It's about reading the two reports that actually tell you what's happening to your traffic right now: Search Console and GA4.
+
+## The Pattern to Look For in Search Console
+
+**AI Overviews** (Google's AI-generated answer boxes) and similar features don't usually remove your page from search results. They sit above it. Your listing can still rank, still show, and still generate an impression, while the user never scrolls down to click it because the answer box already gave them what they needed.
+
+That means the tell-tale sign isn't a drop in impressions. It's a **divergence between impressions and clicks** for the same query over time.
+
+Here's how to check it:
+
+1. Go to Search Console, open the Performance report, and set the date range to compare the last 3 months against the same period a year earlier.
+2. Filter by query and sort by impressions. Look at your highest-volume informational queries first, the "what is," "how to," "best way to" style searches. These are the queries AI Overviews target most often.
+3. Compare the click-through rate (clicks divided by impressions) for each query across the two periods.
+
+If impressions are flat or up but CTR has fallen noticeably on a cluster of informational queries, that's consistent with AI Overviews absorbing the click. If impressions themselves have dropped, that's a different problem, probably ranking or indexing, and no amount of AI Overview analysis will fix it.
+
+> **Benchmark:** Google's own documentation confirms AI Overviews can appear above organic results for a wide range of query types, and that click behaviour on those queries differs from standard search results. Google has not published a standard CTR impact figure, and treat any specific percentage you see quoted elsewhere with scepticism.
+
+## What to Check in GA4
+
+Search Console tells you about search behaviour. GA4 tells you what happened after.
+
+**Landing page trends.** In GA4, go to Reports > Engagement > Landing Page and compare organic sessions by page over the same two periods you used in Search Console. If a specific cluster of blog posts or help-centre pages is losing sessions while your product or service pages hold steady, that's a strong clue the loss is concentrated in exactly the kind of content AI Overviews like to summarise.
+
+**Referral traffic from AI tools.** GA4 won't flag ChatGPT, Perplexity, or Gemini as a channel by default. Build a custom segment or explore filter on session source matching chatgpt.com, perplexity.ai, gemini.google.com, and copilot.microsoft.com. For most sites this number is still small, but it's growing, and it's worth tracking separately from "Organic Search" so you're not blind to it.
+
+For an **ecommerce store**, this split matters because AI referral traffic tends to arrive further down the funnel, someone who's already had a product recommended and is checking your price or reviews. It converts differently to someone who landed on a blog post from a Google search. Don't judge it against your blended conversion rate.
+
+For a **service business**, AI referral sessions are often research-stage visits, someone asking an AI tool to shortlist providers and then checking out the ones it names. Low volume, high intent. Worth a dedicated landing page.
+
+## Ruling Out the Other Explanations First
+
+Before you attribute a traffic drop to AI Overviews, rule out the boring causes. They're more common and easier to fix.
+
+- **Seasonality.** December dips for B2B service queries every year. January spikes for fitness and weight-loss ecommerce every year. Compare year-on-year, not month-on-month.
+- **A ranking drop.** Check average position in Search Console for the same queries. If position has fallen, that's an algorithm or content quality issue, not an AI Overview issue.
+- **Indexing problems.** Pages that return errors or get deindexed show up as impression drops, not CTR drops. Check Coverage/Indexing in Search Console.
+- **Tracking changes.** A botched GA4 configuration change, a new cookie consent tool, or a site migration can all create traffic drops that look exactly like an AI search story but have nothing to do with it.
+
+Only once you've eliminated these should you conclude AI Overviews are the cause, and even then, it's usually a contributing factor on a subset of queries, not a wholesale collapse.
+
+## What to Actually Do With the Findings
+
+If you've confirmed the pattern, here's where the response differs by query type and business model.
+
+**For queries where AI Overviews are answering simple factual questions** ("what size is a US 9 shoe in UK sizing"), you were never going to monetise that click well anyway. Don't rebuild your content strategy around winning it back. Let it go and put the effort into queries closer to purchase intent.
+
+**For queries where your content was genuinely the destination** (comparison posts, "best X for Y" roundups, pricing guides), the fix is to make the content worth clicking through for even after the summary. Add things an AI summary can't replicate: your own data, a calculator, a comparison the user has to interact with, a case study with specifics. Thin "definition" style content is what gets summarised and skipped. Substantive content still gets the click.
+
+**For ecommerce brands**, shift some of the budget that informational content used to justify toward product and comparison pages that convert directly, and toward paid social retargeting for the research-stage visitors who no longer complete a multi-session journey through your blog.
+
+**For service businesses**, treat the queries that are losing clicks as an argument for better bottom-of-funnel content: case studies, pricing pages, and FAQ pages written for the exact questions a prospect asks before booking a call, not generic educational posts that AI tools can summarise without sending anyone your way.
+
+Neither direction is "stop doing SEO." It's redirecting effort toward the content and queries that still earn a visit, and accepting that some queries were never going to convert well regardless of who answers them first.
+
+If you want a second pair of eyes on what your Search Console and GA4 data is actually telling you, our [SEO team](/seo) does this kind of audit regularly, across both AI visibility and the fundamentals that still drive most of your traffic. Or book a [free strategy session](/strategy-session) and we'll walk through your numbers together.
