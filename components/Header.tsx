@@ -81,12 +81,14 @@ export default function Header() {
                 {companyLinks.filter((l) => l.href !== "/strategy-session").map((l) => (
                   <li key={l.href}><Link href={l.href} onClick={close}>{l.label}</Link></li>
                 ))}
-                <li><a href={phoneHref}>{site.phone}</a></li>
-                <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
                 <li><a href={site.social.linkedin} target="_blank" rel="me noopener noreferrer">LinkedIn</a></li>
                 <li><a href={site.social.instagram} target="_blank" rel="me noopener noreferrer">Instagram</a></li>
                 <li><a href={site.social.facebook} target="_blank" rel="me noopener noreferrer">Facebook</a></li>
               </ul>
+              <p className="bm-lead">
+                <a href={phoneHref}>{site.phone}</a><br />
+                <a href={`mailto:${site.email}`}>{site.email}</a>
+              </p>
             </div>
           </nav>
         </>

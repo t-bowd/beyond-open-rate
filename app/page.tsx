@@ -1,34 +1,15 @@
+import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { unstable_noStore as noStore } from "next/cache";
-import Hero from "@/components/Hero";
-import SplitOffer from "@/components/SplitOffer";
-import Testimonial from "@/components/Testimonial";
-import Faq from "@/components/Faq";
-import FinalCta from "@/components/FinalCta";
-import Reveal from "@/components/Reveal";
+import CtaLink from "@/components/CtaLink";
+import CroppedPhoto from "@/components/bm/CroppedPhoto";
+import DisplayText, { spokenText } from "@/components/bm/DisplayText";
+import { DiagonalArrow } from "@/components/bm/Icons";
+import JargonList from "@/components/bm/JargonList";
 import { JsonLd, faqSchema } from "@/lib/jsonld";
 import homepageData from "@/content/homepage/homepage.json";
 
-function ordinal(day: number) {
-  if (day > 3 && day < 21) return `${day}th`;
-  switch (day % 10) {
-    case 1: return `${day}st`;
-    case 2: return `${day}nd`;
-    case 3: return `${day}rd`;
-    default: return `${day}th`;
-  }
-}
-
-function getUpdatedDate() {
-  const MS_PER_DAY = 86_400_000;
-  const bucketStart = Math.floor(Date.now() / (MS_PER_DAY * 3)) * (MS_PER_DAY * 3);
-  const d = new Date(bucketStart);
-  const month = d.toLocaleString("en-AU", { month: "long" });
-  return `${ordinal(d.getDate())} of ${month} ${d.getFullYear()}`;
-}
-
-const { problemAgitation, fullFunnel, differentiator, howWeWork, faq } = homepageData;
+const { hero, problem, services, translated, howWeWork, promises, people, questions, articles, closing } = homepageData;
 
 export const metadata: Metadata = {
   title: "Beyond Marketing — Full-funnel digital marketing agency, Australia",
@@ -37,91 +18,131 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://www.beyondmarketing.com.au/" },
 };
 
+function Heading({ text }: { text: string }) {
+  return <h2 aria-label={spokenText(text)}><DisplayText text={text} /></h2>;
+}
+
 export default function Page() {
-  noStore();
-  const updated = getUpdatedDate();
+  const headline = [hero.line1Start, hero.line1End, hero.line2Start, hero.line2End].join(" ");
   return (
-    <>
-      <Hero />
-
-      {/* Problem agitation */}
-      <section className="section narrative-letter" data-screen-label="Problem agitation">
-        <div className="wrap narrative-inner">
-          <Reveal as="p" className="narrative-date">Updated: {updated}</Reveal>
-          <Reveal as="div" className="narrative-body">
-            <p>{problemAgitation.lead}</p>
-            {problemAgitation.paragraphs.map((p, i) => <p key={i}>{p}</p>)}
-          </Reveal>
+    <div className="bm bm-page">
+      <section className="bm-hero bm-violet" data-screen-label="Hero">
+        <h1 aria-label={headline}>
+          <span>
+            <span className="m">
+              {hero.line1Start}{" "}
+              <span className="bm-slot">
+                <CroppedPhoto person="tim" crop="wide" alt="" vw={[22, 15]} priority />
+                <CroppedPhoto person="tara" crop="wide" alt="" vw={[22, 15]} priority />
+              </span>
+            </span>{" "}
+            <span className="m">{hero.line1End}</span>
+          </span>{" "}
+          <span>
+            <span className="m">{hero.line2Start}</span>{" "}
+            <span className="m"><DisplayText text={hero.line2End} /></span>
+          </span>
+        </h1>
+        <p className="bm-lead">{hero.subheadline}</p>
+        <div className="bm-acts">
+          <CtaLink className="bm-btn" href="/strategy-session" label="contact_cta" location="hero">{hero.ctaText}</CtaLink>
+          <a className="bm-under" href="#services">{hero.secondaryText}</a>
         </div>
       </section>
 
-      <SplitOffer />
+      <section data-screen-label="Problem agitation">
+        <div className="bm-pitch">
+          <Heading text={problem.headline} />
+          <div className="bm-lead">{problem.paragraphs.map((p) => <p key={p}>{p}</p>)}</div>
+        </div>
+      </section>
 
-      {/* Full funnel */}
-      <section className="section" data-screen-label="Full funnel">
-        <div className="wrap">
-          <Reveal className="section-head">
-            {fullFunnel.eyebrow && <p className="eyebrow">{fullFunnel.eyebrow}</p>}
-            <h2>{fullFunnel.headline}</h2>
-            <p className="section-intro">{fullFunnel.body}</p>
-          </Reveal>
-          <Reveal as="div" className="funnel-grid">
-            {fullFunnel.stages.map((stage) => (
-              <Link key={stage.label} href={stage.href} className="funnel-card">
-                <p className="funnel-card-label">{stage.label}</p>
-                <p className="funnel-card-channels">{stage.channels}</p>
-                <p className="funnel-card-body">{stage.body}</p>
+      <section className="bm-serv" id="services" data-screen-label="Services">
+        <Heading text={services.headline} />
+        <ul className="bm-stairs">
+          {services.items.map((s, i) => (
+            <li key={s.href}>
+              <Link href={s.href} style={{ "--i": i } as CSSProperties}>
+                <h3><span>{s.lead}</span> {s.name}</h3>
+                <p>{s.body}</p>
+                <DiagonalArrow />
               </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="bm-trans bm-black" data-screen-label="Agency talk translated">
+        <Heading text={translated.headline} />
+        <JargonList items={translated.items} />
+      </section>
+
+      <section className="bm-steps" id="work" data-screen-label="How we work">
+        <Heading text={howWeWork.headline} />
+        <ol>
+          {howWeWork.steps.map((s, i) => (
+            <li key={s.label}><b aria-hidden="true">{i + 1}</b><h3>{s.label}</h3><p>{s.body}</p></li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="bm-prom bm-violet" data-screen-label="Promises">
+        <Heading text={promises.headline} />
+        <ul>
+          {promises.items.map((p) => (
+            <li key={p.title}><span className="bm-pill">{p.tag}</span><h3>{p.title}</h3><p>{p.body}</p></li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="bm-who" id="people" data-screen-label="People">
+        <Heading text={people.headline} />
+        <p className="bm-lead">{people.intro}</p>
+        <div className="bm-duo">
+          {([["tim", people.tim], ["tara", people.tara]] as const).map(([id, p]) => (
+            <figure key={id}>
+              <div className="bm-photo"><CroppedPhoto person={id} crop="portrait" alt={p.photoAlt} vw={[48, 28]} /></div>
+              <figcaption><span className="bm-pill">{p.role}</span><h3>{p.name}</h3><p>{p.bio}</p></figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+
+      <section id="questions" data-screen-label="FAQ">
+        <div className="bm-faq">
+          <Heading text={questions.headline} />
+          <div>
+            {questions.items.map((f, i) => (
+              <details key={f.q} open={i === 0}><summary>{f.q}</summary><p>{f.a}</p></details>
             ))}
-          </Reveal>
+          </div>
         </div>
       </section>
 
-      {/* Differentiator */}
-      <section className="section" data-screen-label="Differentiator">
-        <div className="wrap" style={{ maxWidth: 740 }}>
-          {differentiator.eyebrow && <Reveal as="p" className="eyebrow">{differentiator.eyebrow}</Reveal>}
-          <Reveal as="h2" style={{ marginBottom: 24 }}>{differentiator.headline}</Reveal>
-          <Reveal as="div" className="narrative-body">
-            {differentiator.paragraphs.map((p, i) => <p key={i}>{p}</p>)}
-          </Reveal>
+      <section className="bm-posts" id="articles" data-screen-label="Articles">
+        <Heading text={articles.headline} />
+        <ul>
+          {articles.items.map((a) => (
+            <li key={a.slug}>
+              <Link href={`/blog/${a.slug}`}>
+                <span className="bm-pill">{a.tag}</span><h3>{a.title}</h3><p>{a.body}</p>
+                <DiagonalArrow />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="bm-close bm-black" data-screen-label="Final CTA">
+        <Heading text={closing.headline} />
+        <p className="bm-lead">{closing.body}</p>
+        <div className="bm-acts">
+          <CtaLink className="bm-btn" href="/strategy-session" label="contact_cta" location="footer">{closing.ctaText}</CtaLink>
+          <CtaLink className="bm-under" href="/tools/email-audit" label="audit_cta" location="footer">{closing.secondaryText}</CtaLink>
         </div>
       </section>
 
-      {/* How we work */}
-      <section className="section" data-screen-label="How we work">
-        <div className="wrap">
-          <Reveal className="section-head">
-            <h2>{howWeWork.headline}</h2>
-          </Reveal>
-          <Reveal as="ol" className="how-we-work-steps">
-            {howWeWork.steps.map((step) => (
-              <li key={step.number} className="how-we-work-step">
-                <span className="step-number">{step.number}</span>
-                <div>
-                  <strong>{step.label}.</strong> {step.body}
-                </div>
-              </li>
-            ))}
-          </Reveal>
-        </div>
-      </section>
-
-      <Testimonial />
-
-      {/* FAQ */}
-      <section className="section" id="faq" data-screen-label="FAQ">
-        <div className="wrap">
-          <Reveal className="section-head">
-            <h2 className="display-huge faq-heading">Your questions answered</h2>
-          </Reveal>
-          <Faq items={faq} standalone={false} />
-        </div>
-      </section>
-
-      <FinalCta />
-
-      <JsonLd data={faqSchema(faq)} />
-    </>
+      <JsonLd data={faqSchema(questions.items)} />
+    </div>
   );
 }

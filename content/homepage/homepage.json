@@ -1,19 +1,193 @@
 {
   "hero": {
-    "headlinePre": "You're paying to fill a",
-    "headlineHighlight": "bucket with holes in it",
-    "subheadline": "Most businesses pour budget into ads and never fix what happens after the click. We oversee the whole funnel, to keep customers buying long after the first sale.",
-    "ctaText": "Book your free session",
-    "noteWitty": "Sessions are limited, so don't sit on it."
+    "line1Start": "Digital",
+    "line1End": "Marketing",
+    "line2Start": "without the",
+    "line2End": "bulls**t",
+    "subheadline": "SEO, social, ads, landing pages and email, planned together and judged on one question. Is it making you money?",
+    "ctaText": "Book a free session",
+    "secondaryText": "See what we do"
   },
-  "problemAgitation": {
-    "lead": "Most businesses pay for attention and then lose it.",
+  "problem": {
+    "headline": "You’re paying for attention, then losing it",
     "paragraphs": [
-      "You boost a few posts, run some ads, maybe hire someone for SEO. Traffic goes up. Sales barely move. The people who do buy, buy once, and you never hear from them again.",
-      "Every gap costs you. Leads land on a page that doesn't convert. Ad spend chases people you already had. Customers who would have come back were never asked.",
-      "Nobody connected the dots, because your ad person, your SEO person and your email person have never been in the same room.",
-      "We are the same room. Every channel we run gets planned against one question: is this making you money? If it isn't, we find where it's leaking, and we find a fix for it."
+      "Traffic goes up. Sales barely move.",
+      "Leads land on a page that doesn’t convert. Ad spend chases people you already had. Customers who would have come back were never asked.",
+      "It happens because your ad person, your SEO person and your email person have never been in the same room.",
+      "We are the same room."
     ]
+  },
+  "services": {
+    "headline": "What we do\n(and why)",
+    "items": [
+      {
+        "lead": "Get found with",
+        "name": "SEO",
+        "href": "/seo",
+        "body": "Show up when customers are already searching for what you sell."
+      },
+      {
+        "lead": "Stay in mind with",
+        "name": "Organic social",
+        "href": "/organic-social",
+        "body": "Every post planned to move someone closer to buying."
+      },
+      {
+        "lead": "Get the click with",
+        "name": "Paid social",
+        "href": "/paid-social",
+        "body": "Ads aimed at people likely to buy. Budget goes where the return is."
+      },
+      {
+        "lead": "Get the sale with",
+        "name": "Landing pages",
+        "href": "/landing-pages",
+        "body": "Pages built to convert the traffic you’ve paid for."
+      },
+      {
+        "lead": "Get the next sale with",
+        "name": "Email and lifecycle",
+        "href": "/email-lifecycle",
+        "body": "Automations that bring customers back while you run the business."
+      }
+    ]
+  },
+  "translated": {
+    "headline": "The bulls**t,\ntranslated",
+    "items": [
+      {
+        "phrase": "Impressions are up",
+        "meaning": "More people scrolled past you."
+      },
+      {
+        "phrase": "It’s great for awareness",
+        "meaning": "We can’t tell you if it sold anything."
+      },
+      {
+        "phrase": "Within benchmark",
+        "meaning": "About as average as everyone else."
+      },
+      {
+        "phrase": "The algorithm changed",
+        "meaning": "It stopped working and we don’t know why."
+      },
+      {
+        "phrase": "Your dedicated account team",
+        "meaning": "The junior you didn’t meet in the pitch."
+      }
+    ]
+  },
+  "howWeWork": {
+    "headline": "How it works\nwith us",
+    "steps": [
+      {
+        "label": "Find the leaks",
+        "body": "We start with your goals and where you’re leaving money on the table, before you spend another cent on attention."
+      },
+      {
+        "label": "Plan what fits",
+        "body": "You won’t need every channel. We recommend what will pay off at your stage and tell you what to skip."
+      },
+      {
+        "label": "Run it, measure it, fix it",
+        "body": "Every channel reports against revenue. If something’s underperforming, you’ll hear it from us first."
+      }
+    ]
+  },
+  "promises": {
+    "headline": "What we’ll promise\n(and what we won’t)",
+    "items": [
+      {
+        "tag": "Email retainers",
+        "title": "Better results in 90 days, or we work for free",
+        "body": "We’ll beat your current email benchmarks within 90 days, or work for free until we do."
+      },
+      {
+        "tag": "Paid social",
+        "title": "You own everything, always",
+        "body": "Your ad accounts, audiences and data stay with you. No lock-in."
+      },
+      {
+        "tag": "SEO",
+        "title": "No guaranteed rankings",
+        "body": "Nobody controls how search engines rank pages. Be wary of anyone who says they do."
+      },
+      {
+        "tag": "Reporting",
+        "title": "No padding",
+        "body": "You’ll see what your marketing brought in, not how many people liked a post."
+      }
+    ]
+  },
+  "people": {
+    "headline": "You’ll deal\nwith us",
+    "intro": "Big agencies put a senior in the pitch and a junior on your account. Here, the people who plan your strategy stay across the work.",
+    "tim": {
+      "role": "Co-founder",
+      "name": "Tim",
+      "bio": "Over 15 years in email and CRM, at companies from fast-growing start-ups to some of the largest consumer brands in the world.",
+      "photoAlt": "Tim, co-founder, leaning on the back of a chair"
+    },
+    "tara": {
+      "role": "Co-founder",
+      "name": "Tara",
+      "bio": "Creative, marketing and senior leadership roles across health, education, hospitality and entertainment. Hard to impress with surface-level metrics.",
+      "photoAlt": "Tara, co-founder, looking at the camera"
+    }
+  },
+  "questions": {
+    "headline": "Fair questions",
+    "items": [
+      {
+        "q": "Do I need every service?",
+        "a": "No. Most clients start with the one or two channels that will make the biggest difference right now, then add more as it makes sense."
+      },
+      {
+        "q": "Can you run one channel on its own?",
+        "a": "Yes. We’ll also tell you if another part of your funnel is wasting that spend."
+      },
+      {
+        "q": "Which platforms do you work with?",
+        "a": "All the major ad, social and email platforms, plus newer specialists. How it’s set up matters more than which one you pick."
+      },
+      {
+        "q": "Do you only work with ecommerce?",
+        "a": "No. We work with ecommerce, SaaS, B2B and service businesses."
+      },
+      {
+        "q": "How are you priced?",
+        "a": "A flat fee based on scope, or monthly for retainers. Book a free session and we’ll scope it with you."
+      }
+    ]
+  },
+  "articles": {
+    "headline": "Free advice",
+    "items": [
+      {
+        "tag": "Email",
+        "title": "Why open rate is the wrong number to optimise for",
+        "slug": "why-open-rate-is-the-wrong-number",
+        "body": "It’s been misleading for years. Here’s what to track instead."
+      },
+      {
+        "tag": "AI",
+        "title": "What AI can’t do in email marketing",
+        "slug": "what-ai-cant-do-in-email-marketing",
+        "body": "It can write an email in seconds. Segmentation, timing and suppression still need judgment."
+      },
+      {
+        "tag": "SEO",
+        "title": "The local SEO checklist",
+        "slug": "local-seo-checklist",
+        "body": "Google Business Profile, reviews and suburb-level service pages."
+      }
+    ]
+  },
+  "closing": {
+    "headline": "30 minutes.\nStraight answers.",
+    "body": "Book a free strategy session. We’ll look at where your marketing stands and tell you what we’d fix first.",
+    "ctaText": "Book a free session",
+    "secondaryText": "Take the free email audit"
   },
   "splitOffer": {
     "eyebrow": "Current offers",
@@ -34,88 +208,6 @@
       }
     ]
   },
-  "fullFunnel": {
-    "eyebrow": "The whole funnel",
-    "headline": "Every stage of your funnel is either making you money or costing you money.",
-    "body": "Getting found. Getting the click. Getting the sale. Getting the next sale. Most agencies own one of those and hope the rest works out. We plan all four together, so what you spend at the top keeps earning at the bottom.",
-    "stages": [
-      {
-        "label": "Get found",
-        "channels": "SEO, Organic Social",
-        "body": "Show up when customers are already searching, and stay in their feed between purchases.",
-        "href": "/seo"
-      },
-      {
-        "label": "Get the click",
-        "channels": "Paid Social",
-        "body": "Ads aimed at people likely to buy. Budget goes where the return is, and gets pulled from where it isn't.",
-        "href": "/paid-social"
-      },
-      {
-        "label": "Get the sale",
-        "channels": "Landing Pages",
-        "body": "Pages built to convert the traffic you've paid for, so fewer visitors leave empty-handed.",
-        "href": "/landing-pages"
-      },
-      {
-        "label": "Get the next sale",
-        "channels": "Email & Lifecycle",
-        "body": "Automations that bring customers back again and again, working 24/7 while you run the business.",
-        "href": "/email-lifecycle"
-      }
-    ]
-  },
-  "differentiator": {
-    "eyebrow": "Boutique, on purpose",
-    "headline": "Big-agency capability. None of the big-agency bloat.",
-    "paragraphs": [
-      "Large agencies put a senior strategist in the pitch and a junior on your account. Freelancers are cheap until they vanish mid-project. We're a specialist team where the people who plan your strategy stay across the work.",
-      "More than 20 years of combined experience across email and lifecycle marketing, social media and full-funnel strategy, from start-ups to global enterprises, means we know what happens to a customer after the click. Most agencies stop at the sale. That's where we're just getting started.",
-      "No platform commissions shaping our recommendations. No reports padded with likes and impressions. Just a plan that fits your business, your budget and your stage."
-    ]
-  },
-  "howWeWork": {
-    "headline": "How we work",
-    "steps": [
-      {
-        "number": "1",
-        "label": "Find the leaks",
-        "body": "We start with your goals and where you're leaving money on the table, before spending a cent more on getting attention."
-      },
-      {
-        "number": "2",
-        "label": "Build the plan that fits",
-        "body": "Not every business needs every channel. We recommend what will pay off at your stage, and we'll tell you what to skip."
-      },
-      {
-        "number": "3",
-        "label": "Run it, measure it, fix it",
-        "body": "Every channel reports against revenue. If something's underperforming, you'll hear it from us first."
-      }
-    ]
-  },
-  "faq": [
-    {
-      "q": "Do I need every service?",
-      "a": "No. Most clients start with the one or two channels that will make the biggest difference right now, then add more as it makes sense. We'd rather you commit to less and see a return than spend more on channels you aren't ready for."
-    },
-    {
-      "q": "Can you just run our ads, SEO or email on its own?",
-      "a": "Yes. We'll also tell you if another part of your funnel is wasting that spend, because that's the point of hiring us."
-    },
-    {
-      "q": "Which platforms do you work with?",
-      "a": "All the major ad, social and email platforms, plus newer specialists. Whatever you're on now, we'll work with it or advise on the right fit for your stage. How it's set up matters more than which one you pick."
-    },
-    {
-      "q": "Do you only work with ecommerce brands?",
-      "a": "No. We work with ecommerce, SaaS, B2B and service businesses. If you have customers and something to sell them, we can help."
-    },
-    {
-      "q": "How are you priced?",
-      "a": "A flat fee based on scope, or monthly for retainers. We tailor our approach for each client to ensure your needs are met. For a scope and quote, submit an enquiry or book a free call."
-    }
-  ],
   "narrative": {
     "paragraphs": [
       "You already know email is supposed to be your highest-returning channel. The data says $36 back for every dollar in. So why does it feel like yours is barely covering its own weight?",
@@ -136,10 +228,30 @@
     "headline": "Your email program is either making you money or costing you money. There's no middle ground.",
     "subheadline": "Most brands treat email like an afterthought. The businesses growing fastest on email aren't doing anything exotic. They're just doing it properly.",
     "stats": [
-      { "target": 36, "prefix": "$", "suffix": "", "label": "Returned for every $1 spent. No other marketing channel comes close." },
-      { "target": 40, "prefix": "", "suffix": "%", "label": "Of total revenue at well-run brands comes from email. Most businesses are nowhere near this." },
-      { "target": 320, "prefix": "", "suffix": "%", "label": "More revenue from automated flows than batch-and-blast campaigns. Set once, earn continuously." },
-      { "target": 6, "prefix": "", "suffix": "x", "label": "Revenue difference between a well-run email program and the industry average." }
+      {
+        "target": 36,
+        "prefix": "$",
+        "suffix": "",
+        "label": "Returned for every $1 spent. No other marketing channel comes close."
+      },
+      {
+        "target": 40,
+        "prefix": "",
+        "suffix": "%",
+        "label": "Of total revenue at well-run brands comes from email. Most businesses are nowhere near this."
+      },
+      {
+        "target": 320,
+        "prefix": "",
+        "suffix": "%",
+        "label": "More revenue from automated flows than batch-and-blast campaigns. Set once, earn continuously."
+      },
+      {
+        "target": 6,
+        "prefix": "",
+        "suffix": "x",
+        "label": "Revenue difference between a well-run email program and the industry average."
+      }
     ]
   },
   "guarantee": {

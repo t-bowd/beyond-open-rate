@@ -326,13 +326,185 @@ export default defineConfig({
           {
             type: "object",
             name: "hero",
-            label: "Hero",
+            label: "Opening",
             fields: [
-              { type: "string", name: "headlinePre", label: "Headline (before highlight)" },
-              { type: "string", name: "headlineHighlight", label: "Headline (highlighted phrase)" },
+              { type: "string", name: "line1Start", label: "Headline line 1, before the photo" },
+              { type: "string", name: "line1End", label: "Headline line 1, after the photo" },
+              { type: "string", name: "line2Start", label: "Headline line 2, first part" },
+              { type: "string", name: "line2End", label: "Headline line 2, last part (* = lime asterisk)" },
               { type: "string", name: "subheadline", label: "Subheadline", ui: { component: "textarea" } },
-              { type: "string", name: "ctaText", label: "CTA Button Text" },
-              { type: "string", name: "noteWitty", label: "Note below form" },
+              { type: "string", name: "ctaText", label: "Button text" },
+              { type: "string", name: "secondaryText", label: "Second link text" },
+            ],
+          },
+          {
+            type: "object",
+            name: "problem",
+            label: "The Problem",
+            fields: [
+              { type: "string", name: "headline", label: "Headline (new line = line break, * = lime asterisk)", ui: { component: "textarea" } },
+              { type: "string", name: "paragraphs", label: "Paragraphs", list: true, ui: { component: "textarea" } },
+            ],
+          },
+          {
+            type: "object",
+            name: "services",
+            label: "Services",
+            fields: [
+              { type: "string", name: "headline", label: "Headline (new line = line break, * = lime asterisk)", ui: { component: "textarea" } },
+              {
+                type: "object",
+                name: "items",
+                label: "Services",
+                list: true,
+                ui: { itemProps: (item) => ({ label: item?.name ?? "Item" }) },
+                fields: [
+                  { type: "string", name: "lead", label: "Lead-in (grey)" },
+                  { type: "string", name: "name", label: "Service name" },
+                  { type: "string", name: "href", label: "Link" },
+                  { type: "string", name: "body", label: "Body", ui: { component: "textarea" } },
+                ],
+              },
+            ],
+          },
+          {
+            type: "object",
+            name: "translated",
+            label: "Agency Talk, Translated",
+            fields: [
+              { type: "string", name: "headline", label: "Headline (new line = line break, * = lime asterisk)", ui: { component: "textarea" } },
+              {
+                type: "object",
+                name: "items",
+                label: "Phrases",
+                list: true,
+                ui: { itemProps: (item) => ({ label: item?.phrase ?? "Item" }) },
+                fields: [
+                  { type: "string", name: "phrase", label: "What agencies say" },
+                  { type: "string", name: "meaning", label: "What it means", ui: { component: "textarea" } },
+                ],
+              },
+            ],
+          },
+          {
+            type: "object",
+            name: "howWeWork",
+            label: "How It Works",
+            fields: [
+              { type: "string", name: "headline", label: "Headline (new line = line break, * = lime asterisk)", ui: { component: "textarea" } },
+              {
+                type: "object",
+                name: "steps",
+                label: "Steps",
+                list: true,
+                ui: { itemProps: (item) => ({ label: item?.label ?? "Item" }) },
+                fields: [
+                  { type: "string", name: "label", label: "Step name" },
+                  { type: "string", name: "body", label: "Body", ui: { component: "textarea" } },
+                ],
+              },
+            ],
+          },
+          {
+            type: "object",
+            name: "promises",
+            label: "Promises",
+            fields: [
+              { type: "string", name: "headline", label: "Headline (new line = line break, * = lime asterisk)", ui: { component: "textarea" } },
+              {
+                type: "object",
+                name: "items",
+                label: "Promises",
+                list: true,
+                ui: { itemProps: (item) => ({ label: item?.title ?? "Item" }) },
+                fields: [
+                  { type: "string", name: "tag", label: "Label" },
+                  { type: "string", name: "title", label: "Title" },
+                  { type: "string", name: "body", label: "Body", ui: { component: "textarea" } },
+                ],
+              },
+            ],
+          },
+          {
+            type: "object",
+            name: "people",
+            label: "Tim and Tara",
+            fields: [
+              { type: "string", name: "headline", label: "Headline (new line = line break, * = lime asterisk)", ui: { component: "textarea" } },
+              { type: "string", name: "intro", label: "Intro", ui: { component: "textarea" } },
+              {
+                type: "object",
+                name: "tim",
+                label: "Tim",
+                fields: [
+                  { type: "string", name: "role", label: "Role" },
+                  { type: "string", name: "name", label: "Name" },
+                  { type: "string", name: "bio", label: "Bio", ui: { component: "textarea" } },
+                  { type: "string", name: "photoAlt", label: "Photo description (for screen readers)" },
+                ],
+              },
+              {
+                type: "object",
+                name: "tara",
+                label: "Tara",
+                fields: [
+                  { type: "string", name: "role", label: "Role" },
+                  { type: "string", name: "name", label: "Name" },
+                  { type: "string", name: "bio", label: "Bio", ui: { component: "textarea" } },
+                  { type: "string", name: "photoAlt", label: "Photo description (for screen readers)" },
+                ],
+              },
+            ],
+          },
+          {
+            type: "object",
+            name: "questions",
+            label: "Questions",
+            fields: [
+              { type: "string", name: "headline", label: "Headline (new line = line break, * = lime asterisk)", ui: { component: "textarea" } },
+              {
+                type: "object",
+                name: "items",
+                label: "Questions",
+                list: true,
+                ui: { itemProps: (item) => ({ label: item?.q ?? "Item" }) },
+                fields: [
+                  { type: "string", name: "q", label: "Question" },
+                  { type: "string", name: "a", label: "Answer", ui: { component: "textarea" } },
+                ],
+              },
+            ],
+          },
+          {
+            type: "object",
+            name: "articles",
+            label: "Articles",
+            fields: [
+              { type: "string", name: "headline", label: "Headline (new line = line break, * = lime asterisk)", ui: { component: "textarea" } },
+              {
+                type: "object",
+                name: "items",
+                label: "Articles",
+                list: true,
+                ui: { itemProps: (item) => ({ label: item?.title ?? "Item" }) },
+                fields: [
+                  { type: "string", name: "tag", label: "Label" },
+                  { type: "string", name: "title", label: "Title" },
+                  { type: "string", name: "slug", label: "Blog post address (the part after /blog/)" },
+                  { type: "string", name: "body", label: "Summary", ui: { component: "textarea" } },
+                ],
+              },
+            ],
+          },
+          {
+            type: "object",
+            name: "closing",
+            label: "Closing Invitation",
+            fields: [
+              { type: "string", name: "headline", label: "Headline (new line = line break, * = lime asterisk)", ui: { component: "textarea" } },
+              { type: "string", name: "body", label: "Body", ui: { component: "textarea" } },
+              { type: "string", name: "ctaText", label: "Button text" },
+              { type: "string", name: "secondaryText", label: "Second link text" },
             ],
           },
           {

@@ -18,8 +18,8 @@ const nextConfig = {
   },
   async redirects() {
     return [
-      // /contact preserved as a route for any external links post-launch
-      { source: "/contact", destination: "/", permanent: false },
+      // /contact is kept for old external links and goes to the booking page
+      { source: "/contact", destination: "/strategy-session", permanent: false },
       { source: "/services/lifecycle-automation", destination: "/retainer", permanent: true },
       { source: "/services/campaign-management", destination: "/audit", permanent: true },
       { source: "/services/copy-and-design", destination: "/projects", permanent: true },
