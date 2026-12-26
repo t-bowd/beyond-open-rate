@@ -69,7 +69,7 @@ export function serviceSchema(args: {
     description: args.description,
     provider: { "@type": "Organization", name: site.legalName, url: site.url },
     areaServed: args.areaServed ?? "Australia",
-    ...(args.slug ? { url: `${site.url}/services/${args.slug}` } : {}),
+    ...(args.slug ? { url: `${site.url}/${args.slug}` } : {}),
   };
 }
 
