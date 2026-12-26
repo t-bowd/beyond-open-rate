@@ -10,14 +10,8 @@ import Heading from "./Heading";
 import Hero from "./Hero";
 import { DiagonalArrow } from "./Icons";
 import Questions from "./Questions";
-
-/** Turns [text](https://...) into a link, for source notes. */
-function withLinks(text: string) {
-  return text.split(/(\[[^\]]+\]\([^)]+\))/).map((part, i) => {
-    const link = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
-    return link ? <a href={link[2]} key={i}>{link[1]}</a> : part;
-  });
-}
+import { withLinks } from "./RichText";
+import Vow from "./Vow";
 
 /** Every service page. Text comes from content/pages/services. */
 export default function ServicePage({ slug }: { slug: ServiceSlug }) {
@@ -62,14 +56,9 @@ export default function ServicePage({ slug }: { slug: ServiceSlug }) {
       )}
 
       {guarantee && (
-        <section className="bm-vow bm-violet" data-screen-label="Guarantee">
-          <p className="bm-pill">{guarantee.eyebrow}</p>
-          <Heading text={guarantee.headline} />
-          <p className="bm-lead">{guarantee.body}</p>
-          <div className="bm-acts">
-            <CtaLink className="bm-btn" href={guarantee.ctaHref} label="contact_cta" location="mid_page">{guarantee.ctaText}</CtaLink>
-          </div>
-        </section>
+        <Vow label="Guarantee" eyebrow={guarantee.eyebrow} heading={guarantee.headline} body={guarantee.body}>
+          <CtaLink className="bm-btn" href={guarantee.ctaHref} label="contact_cta" location="mid_page">{guarantee.ctaText}</CtaLink>
+        </Vow>
       )}
 
       <Questions heading={shared.questionsHeading} items={faq} />

@@ -1,112 +1,78 @@
 import Link from "next/link";
-import ArrowIcon from "@/components/ArrowIcon";
-import Faq from "@/components/Faq";
-import GuaranteeBand from "@/components/GuaranteeBand";
-import PageHero from "@/components/PageHero";
-import Reveal from "@/components/Reveal";
-import SplitOffer from "@/components/SplitOffer";
-import FinalCta from "@/components/FinalCta";
-import Testimonial from "@/components/Testimonial";
-import Contact from "@/components/Contact";
+import Closing from "@/components/bm/Closing";
+import Heading from "@/components/bm/Heading";
+import Hero from "@/components/bm/Hero";
+import Questions from "@/components/bm/Questions";
+import Vow from "@/components/bm/Vow";
+import homepageData from "@/content/homepage/homepage.json";
 import type { Block, LandingPage } from "@/lib/landing-pages";
 
-function BlockPageHero({ b }: { b: Extract<Block, { _template: "pageHero" }> }) {
-  const title = (
-    <>
-      {b.titlePre} <span className="highlight">{b.titleHighlight}</span>{b.titlePost ?? ""}
-    </>
-  );
-  return (
-    <PageHero
-      label={b.label ?? ""}
-      title={title}
-      sub={b.sub}
-      actions={
-        b.ctaText && b.ctaHref ? (
-          <>
-            <Link href={b.ctaHref} className="btn btn-primary btn-lg btn-arrow">
-              {b.ctaText} <ArrowIcon />
-            </Link>
-            {b.microCopy && <p className="micro-copy">{b.microCopy}</p>}
-          </>
-        ) : undefined
-      }
-    />
-  );
+function button(text?: string, href?: string) {
+  return text && href ? <Link className="bm-btn" href={href}>{text}</Link> : undefined;
 }
 
-function BlockTextSection({ b }: { b: Extract<Block, { _template: "textSection" }> }) {
-  return (
-    <section className="section narrative-letter">
-      <div className="wrap narrative-inner">
-        {b.heading && <Reveal as="h2" style={{ marginBottom: 24 }}>{b.heading}</Reveal>}
-        <Reveal as="div" className="narrative-body">
-          {b.paragraphs.map((p, i) => <p key={i}>{p}</p>)}
-        </Reveal>
-      </div>
-    </section>
-  );
-}
-
-function BlockBenefitsList({ b }: { b: Extract<Block, { _template: "benefitsList" }> }) {
-  return (
-    <section className="section">
-      <div className="wrap" style={{ maxWidth: 740 }}>
-        <Reveal as="h2" style={{ marginBottom: 32 }}>{b.heading}</Reveal>
-        <Reveal as="ul" className="benefits-list">
-          {b.items.map((item, i) => (
-            <li key={i} className="benefits-item">
-              <span className="benefits-check" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M20 6 9 17l-5-5" />
-                </svg>
-              </span>
-              <span>{item}</span>
-            </li>
+function renderBlock(b: Block, i: number) {
+  switch (b._template) {
+    case "pageHero":
+      return (
+        <Hero key={i} label={b.label || "Hero"} pill={b.label} titlePre={b.titlePre} titleHighlight={b.titleHighlight} titlePost={b.titlePost} sub={b.sub}>
+          {button(b.ctaText, b.ctaHref)}
+          {b.microCopy && <p className="bm-micro">{b.microCopy}</p>}
+        </Hero>
+      );
+    case "textSection":
+      return (
+        <section key={i}>
+          <div className="bm-pitch bm-pitch-service">
+            <Heading text={b.heading ?? ""} />
+            <div className="bm-lead">{b.paragraphs.map((p) => <p key={p}>{p}</p>)}</div>
+          </div>
+        </section>
+      );
+    case "benefitsList": {
+      const cta = button(b.ctaText, b.ctaHref);
+      return (
+        <section className="bm-gets" key={i}>
+          <Heading text={b.heading} />
+          <ul>{b.items.map((item) => <li key={item}>{item}</li>)}</ul>
+          {cta && <div className="bm-acts">{cta}</div>}
+        </section>
+      );
+    }
+    case "guaranteeBand": {
+      const g = homepageData.guarantee;
+      return <Vow key={i} label="Guarantee" eyebrow={g.eyebrow} heading={g.headline} body={g.body}>{button(g.ctaText, g.ctaHref)}</Vow>;
+    }
+    case "splitOffer":
+      return (
+        <section className="bm-pair" data-screen-label="Split offer" key={i}>
+          {homepageData.splitOffer.offers.map((o) => (
+            <div key={o.id}>
+              <Heading text={o.title} />
+              <p>{o.body}</p>
+              <div className="bm-acts bm-acts-left">{button(o.ctaText, o.ctaHref)}</div>
+            </div>
           ))}
-        </Reveal>
-        {b.ctaText && b.ctaHref && (
-          <Reveal style={{ marginTop: 40 }}>
-            <Link href={b.ctaHref} className="btn btn-primary btn-lg btn-arrow">
-              {b.ctaText} <ArrowIcon />
-            </Link>
-          </Reveal>
-        )}
-      </div>
-    </section>
-  );
-}
-
-function BlockFaqSection({ b }: { b: Extract<Block, { _template: "faqSection" }> }) {
-  return (
-    <section className="section">
-      <div className="wrap" style={{ maxWidth: 740 }}>
-        <h2 style={{ marginBottom: 20 }}>{b.heading ?? "Your questions answered"}</h2>
-        <Faq items={b.questions} standalone={false} />
-      </div>
-    </section>
-  );
-}
-
-function renderBlock(block: Block, i: number) {
-  switch (block._template) {
-    case "pageHero":      return <BlockPageHero key={i} b={block} />;
-    case "textSection":   return <BlockTextSection key={i} b={block} />;
-    case "guaranteeBand": return <GuaranteeBand key={i} />;
-    case "benefitsList":  return <BlockBenefitsList key={i} b={block} />;
-    case "splitOffer":    return <SplitOffer key={i} />;
-    case "finalCta":      return <FinalCta key={i} />;
-    case "faqSection":    return <BlockFaqSection key={i} b={block} />;
-    case "testimonials":  return <Testimonial key={i} />;
-    default:              return null;
+        </section>
+      );
+    case "faqSection":
+      return <Questions key={i} heading={b.heading ?? "Your questions answered"} items={b.questions} />;
+    case "finalCta":
+      return <Closing key={i} text={homepageData.finalCta} />;
+    // Customer reviews are held back from the new design for now.
+    // The stored reviews are in content/settings/testimonials.json.
+    case "testimonials":
+    default:
+      return null;
   }
 }
 
 export default function LandingPageRenderer({ page }: { page: LandingPage }) {
+  const closes = page.blocks.some((b) => b._template === "finalCta");
   return (
-    <>
-      {page.blocks.map((block, i) => renderBlock(block, i))}
-      <Contact />
-    </>
+    <div className="bm bm-page">
+      {page.blocks.map(renderBlock)}
+      {!closes && <Closing />}
+    </div>
   );
 }

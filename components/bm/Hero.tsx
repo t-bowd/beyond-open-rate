@@ -1,9 +1,5 @@
 import type { ReactNode } from "react";
-
-/** Stops hyphenated words such as "first-time" splitting across lines. */
-function unbroken(text: string) {
-  return text.split(/(\S+-\S+)/).map((part, i) => (i % 2 ? <span className="bm-nobr" key={i}>{part}</span> : part));
-}
+import { unbroken } from "./RichText";
 
 type Props = {
   label: string;
@@ -13,6 +9,7 @@ type Props = {
   /** Shown in lime. */
   titleHighlight?: string;
   titlePost?: string;
+  /** A blank line starts a new paragraph. */
   sub?: string;
   /** Shorter banner for legal pages. */
   slim?: boolean;
@@ -22,7 +19,9 @@ type Props = {
 
 /** The violet banner at the top of every page except the homepage. */
 export default function Hero({ label, pill, titlePre = "", titleHighlight, titlePost = "", sub, slim, children }: Props) {
-  const short = (titlePre + (titleHighlight ?? "") + titlePost).length < 50;
+  // Short headlines are set larger, unless one long word would overflow a phone
+  const title = [titlePre, titleHighlight, titlePost].join(" ");
+  const short = title.length < 52 && !/[^\s-]{13}/.test(title);
   return (
     <section className={`bm-hero bm-hero-service bm-violet${short ? " short" : ""}${slim ? " slim" : ""}`} data-screen-label={label}>
       {pill && <p className="bm-pill">{pill}</p>}
@@ -31,7 +30,7 @@ export default function Hero({ label, pill, titlePre = "", titleHighlight, title
         {titleHighlight && <>{titlePre && " "}<em>{titleHighlight}</em></>}
         {titlePost}
       </h1>
-      {sub && <p className="bm-lead">{sub}</p>}
+      {sub?.split("\n\n").map((p) => <p className="bm-lead" key={p}>{p}</p>)}
       {children && <div className="bm-acts">{children}</div>}
     </section>
   );
