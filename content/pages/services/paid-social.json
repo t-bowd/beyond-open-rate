@@ -10,8 +10,8 @@
     "titlePost": "?",
     "sub": "Paid social campaigns built around the funnel behind it, so traffic turns into customers, and customers come back."
   },
+  "introHeading": "Most businesses running paid social are paying for attention they can't keep.",
   "intro": [
-    "Most businesses running paid social are paying for attention they can't keep.",
     "The ads get likes and clicks. The reports look busy. Cost per click sits 'within benchmark'. And the sales dashboard barely moves.",
     "Here's where it goes: traffic lands on a page that was never built to convert it. New leads hear nothing for a week. Existing customers get served ads for things they already bought. You pay for all of it.",
     "Paid social only performs as well as the funnel behind it. We run your ads and build what happens after the click, so the traffic you pay for turns into customers, and those customers turn into repeat buyers."
@@ -26,16 +26,40 @@
   "benefits": {
     "heading": "What you get",
     "items": [
-      "A strategy call before we spend a cent — campaigns built around your margins, customers and goals, not an agency template",
-      "An audit of your existing ad accounts, if you have them — we stop what's wasting money before we add more",
-      "Targeting based on who buys from you, including excluding existing customers from acquisition campaigns so you stop paying to win people you already have",
-      "Ad copy and creative direction written to sell — using the same direct-response approach that drives our email programs",
-      "Campaigns connected to your landing pages and email — new leads get followed up in minutes, not whenever someone remembers",
-      "Retargeting that brings back the people who looked but didn't buy — these are your cheapest sales, and most businesses ignore them",
-      "Ongoing testing of audiences, offers and creative — budget moves to what's working and gets pulled from what isn't",
-      "Monthly reporting tied to revenue and cost per acquisition — you see what each dollar returned, not how many people liked a post"
+      {
+        "title": "A strategy call before we spend a cent",
+        "body": "Campaigns built around your margins, customers and goals, not an agency template."
+      },
+      {
+        "title": "An audit of your existing ad accounts, if you have them",
+        "body": "We stop what's wasting money before we add more."
+      },
+      {
+        "title": "Targeting based on who buys from you",
+        "body": "We exclude existing customers from acquisition campaigns, so you stop paying to win people you already have."
+      },
+      {
+        "title": "Ad copy and creative direction written to sell",
+        "body": "Using the same direct-response approach that drives our email programs."
+      },
+      {
+        "title": "Campaigns connected to your landing pages and email",
+        "body": "New leads get followed up in minutes, not whenever someone remembers."
+      },
+      {
+        "title": "Retargeting that brings back the people who looked but didn't buy",
+        "body": "These are your cheapest sales, and most businesses ignore them."
+      },
+      {
+        "title": "Ongoing testing of audiences, offers and creative",
+        "body": "Budget moves to what's working and gets pulled from what isn't."
+      },
+      {
+        "title": "Monthly reporting tied to revenue and cost per acquisition",
+        "body": "You see what each dollar returned, not how many people liked a post."
+      }
     ],
-    "ctaText": "Book your free session",
+    "ctaText": "",
     "ctaHref": "/strategy-session"
   },
   "faq": [

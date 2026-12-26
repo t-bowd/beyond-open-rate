@@ -10,8 +10,8 @@
     "titlePost": ".",
     "sub": "We write, design and build landing pages with one job: turning visitors into leads and sales."
   },
+  "introHeading": "Most businesses spend thousands getting people to a page, but that page was never built to sell.",
   "intro": [
-    "Most businesses spend thousands getting people to a page, but that page was never built to sell.",
     "A homepage with six competing messages. A form that asks for everything but a blood type. A page that looks great on desktop and falls apart on mobile. No clear offer, no reason to act now, and no way to follow up with anyone who leaves.",
     "Every visitor who bounces is money you've already spent. We write and build landing pages with one job each: turn the traffic you're paying for into leads and sales, and capture the people who aren't ready yet, so they don't disappear for good."
   ],
@@ -25,16 +25,40 @@
   "benefits": {
     "heading": "What you get",
     "items": [
-      "A strategy call before we write a word — your page gets built around your offer, your audience and where your traffic is coming from",
-      "An offer worth acting on — we help shape what you're offering so visitors have a clear reason to act now, not 'sometime later'",
-      "Conversion copy built on a proven direct-response structure — it speaks to your customer's problem, answers their objections, and asks for the action",
-      "Design that fits your brand and keeps attention on one action — no menus or distractions pulling visitors away from the point",
-      "A fast, mobile-first build — most of your visitors are on their phones, so the page is built for them first",
-      "Tracking and analytics set up from launch — you know exactly what each page brings in, and where visitors drop off",
-      "Your page connected to your email and CRM — new leads get followed up automatically, within minutes, not days",
-      "Testing and improvement after launch — headlines, offers and layouts get tested, so conversion rates keep climbing instead of flatlining"
+      {
+        "title": "A strategy call before we write a word",
+        "body": "Your page gets built around your offer, your audience and where your traffic is coming from."
+      },
+      {
+        "title": "An offer worth acting on",
+        "body": "We help shape what you're offering so visitors have a clear reason to act now, not 'sometime later'."
+      },
+      {
+        "title": "Conversion copy built on a proven direct-response structure",
+        "body": "It speaks to your customer's problem, answers their objections, and asks for the action."
+      },
+      {
+        "title": "Design that fits your brand and keeps attention on one action",
+        "body": "No menus or distractions pulling visitors away from the point."
+      },
+      {
+        "title": "A fast, mobile-first build",
+        "body": "Most of your visitors are on their phones, so the page is built for them first."
+      },
+      {
+        "title": "Tracking and analytics set up from launch",
+        "body": "You know exactly what each page brings in, and where visitors drop off."
+      },
+      {
+        "title": "Your page connected to your email and CRM",
+        "body": "New leads get followed up automatically, within minutes, not days."
+      },
+      {
+        "title": "Testing and improvement after launch",
+        "body": "Headlines, offers and layouts get tested, so conversion rates keep climbing instead of flatlining."
+      }
     ],
-    "ctaText": "Book your free session",
+    "ctaText": "",
     "ctaHref": "/strategy-session"
   },
   "faq": [

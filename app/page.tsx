@@ -2,14 +2,17 @@ import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import CtaLink from "@/components/CtaLink";
+import Closing from "@/components/bm/Closing";
 import CroppedPhoto from "@/components/bm/CroppedPhoto";
-import DisplayText, { spokenText } from "@/components/bm/DisplayText";
+import DisplayText from "@/components/bm/DisplayText";
+import Heading from "@/components/bm/Heading";
 import { DiagonalArrow } from "@/components/bm/Icons";
 import JargonList from "@/components/bm/JargonList";
+import Questions from "@/components/bm/Questions";
 import { JsonLd, faqSchema } from "@/lib/jsonld";
 import homepageData from "@/content/homepage/homepage.json";
 
-const { hero, problem, services, translated, howWeWork, promises, people, questions, articles, closing } = homepageData;
+const { hero, problem, services, translated, howWeWork, promises, people, questions, articles } = homepageData;
 
 export const metadata: Metadata = {
   title: "Beyond Marketing — Full-funnel digital marketing agency, Australia",
@@ -17,10 +20,6 @@ export const metadata: Metadata = {
     "Most businesses pour budget into ads and never fix what happens after the click. We oversee the whole funnel — email, paid social, SEO, landing pages — so the traffic you earn turns into revenue.",
   alternates: { canonical: "https://www.beyondmarketing.com.au/" },
 };
-
-function Heading({ text }: { text: string }) {
-  return <h2 aria-label={spokenText(text)}><DisplayText text={text} /></h2>;
-}
 
 export default function Page() {
   const headline = [hero.line1Start, hero.line1End, hero.line2Start, hero.line2End].join(" ");
@@ -102,16 +101,7 @@ export default function Page() {
         </div>
       </section>
 
-      <section id="questions" data-screen-label="FAQ">
-        <div className="bm-faq">
-          <Heading text={questions.headline} />
-          <div>
-            {questions.items.map((f, i) => (
-              <details key={f.q} open={i === 0}><summary>{f.q}</summary><p>{f.a}</p></details>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Questions id="questions" heading={questions.headline} items={questions.items} />
 
       <section className="bm-posts" id="articles" data-screen-label="Articles">
         <Heading text={articles.headline} />
@@ -127,13 +117,7 @@ export default function Page() {
         </ul>
       </section>
 
-      <section className="bm-close bm-black" data-screen-label="Final CTA">
-        <Heading text={closing.headline} />
-        <p className="bm-lead">{closing.body}</p>
-        <div className="bm-acts">
-          <CtaLink className="bm-btn" href="/strategy-session" label="contact_cta" location="footer">{closing.ctaText}</CtaLink>
-        </div>
-      </section>
+      <Closing />
 
       <JsonLd data={faqSchema(questions.items)} />
     </div>

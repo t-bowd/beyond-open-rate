@@ -1,17 +1,17 @@
 {
   "meta": {
-    "title": "Email foundations setup, Australia, Beyond Marketing",
+    "title": "Email Projects — Beyond Marketing",
     "description": "The flows your email program needs to start converting, retaining, and recovering customers, scoped to your business and built to run without you."
   },
   "hero": {
-    "label": "Email foundations",
+    "label": "Email projects",
     "titlePre": "Get the email foundations that turn first-time buyers into",
     "titleHighlight": "repeat customers",
     "titlePost": ".",
     "sub": "The flows your email program needs to start converting, retaining, and recovering customers, without you having to build it."
   },
+  "introHeading": "If you don't have the right flows in place, you're leaving money on the table every day.",
   "intro": [
-    "If you don't have the right flows in place, you're leaving money on the table every day.",
     "Why? The system that should be turning first-time buyers into repeat customers, and recovering the ones who almost bought, isn't there yet.",
     "Every day without it is another day of customers slipping through gaps that should be closed. That's revenue going to a competitor, or nowhere at all.",
     "We build those foundations. Everything scoped specifically to your business, and built to run without you."
@@ -26,17 +26,39 @@
   "benefits": {
     "heading": "What you get",
     "items": [
-      "A 30-minute kickoff call, everything we build is scoped around your business goals and tech stack, so there are no surprises mid-project.",
-      "Flows built to work 24/7, without you lifting a finger. Welcome series, abandoned cart, post-purchase, win-back and more, based on your needs.",
-      "Every email written in your brand voice, designed to drive results. Nothing for you to write.",
-      "Segmentation setup to ensure the right message reaches the right customer at the right time, boosting relevance, results, and revenue.",
-      "List clean and suppression, so you're only reaching people who are likely to engage. Better deliverability, better results.",
-      "Deliverability checks and a warm-up plan if needed, so your emails land in inboxes.",
-      "Professional, on-brand templates that look great on any device, without hiring a designer.",
-      "A customised 30-day plan, so you know what to send after handover.",
-      "A 30-minute handover call to walk you through everything, so you feel confident and set up.",
-      "A handover document to support you post-call, so you or your team can move forward without confusion.",
-      "Peace of mind guarantee: FREE 30-days of monitoring after go-live, so any issues are caught and fixed before they cost you money."
+      {
+        "body": "A 30-minute kickoff call, everything we build is scoped around your business goals and tech stack, so there are no surprises mid-project."
+      },
+      {
+        "body": "Flows built to work 24/7, without you lifting a finger. Welcome series, abandoned cart, post-purchase, win-back and more, based on your needs."
+      },
+      {
+        "body": "Every email written in your brand voice, designed to drive results. Nothing for you to write."
+      },
+      {
+        "body": "Segmentation setup to ensure the right message reaches the right customer at the right time, boosting relevance, results, and revenue."
+      },
+      {
+        "body": "List clean and suppression, so you're only reaching people who are likely to engage. Better deliverability, better results."
+      },
+      {
+        "body": "Deliverability checks and a warm-up plan if needed, so your emails land in inboxes."
+      },
+      {
+        "body": "Professional, on-brand templates that look great on any device, without hiring a designer."
+      },
+      {
+        "body": "A customised 30-day plan, so you know what to send after handover."
+      },
+      {
+        "body": "A 30-minute handover call to walk you through everything, so you feel confident and set up."
+      },
+      {
+        "body": "A handover document to support you post-call, so you or your team can move forward without confusion."
+      },
+      {
+        "body": "Peace of mind guarantee: FREE 30-days of monitoring after go-live, so any issues are caught and fixed before they cost you money."
+      }
     ],
     "ctaText": "Stop leaving money on the table. Let's build.",
     "ctaHref": "/strategy-session"

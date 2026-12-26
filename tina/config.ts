@@ -629,7 +629,7 @@ export default defineConfig({
         format: "json",
         ui: {
           allowedActions: { create: false, delete: false },
-          router: ({ document }) => `/${document._sys.filename}`,
+          router: ({ document }) => (document._sys.filename === "foundations" ? "/projects" : `/${document._sys.filename}`),
         },
         fields: [
           {
@@ -653,6 +653,7 @@ export default defineConfig({
               { type: "string", name: "sub", label: "Subheadline", ui: { component: "textarea" } },
             ],
           },
+          { type: "string", name: "introHeading", label: "Intro heading", ui: { component: "textarea" } },
           {
             type: "string",
             name: "intro",
@@ -678,8 +679,18 @@ export default defineConfig({
             label: "Benefits",
             fields: [
               { type: "string", name: "heading", label: "Heading" },
-              { type: "string", name: "items", label: "Items", list: true, ui: { component: "textarea" } },
-              { type: "string", name: "ctaText", label: "CTA Button Text" },
+              {
+                type: "object",
+                name: "items",
+                label: "Items",
+                list: true,
+                ui: { itemProps: (item) => ({ label: item?.title || item?.body || "Item" }) },
+                fields: [
+                  { type: "string", name: "title", label: "Title (optional)" },
+                  { type: "string", name: "body", label: "Text", ui: { component: "textarea" }, required: true },
+                ],
+              },
+              { type: "string", name: "ctaText", label: "CTA Button Text (leave empty for no button)" },
               { type: "string", name: "ctaHref", label: "CTA Link" },
             ],
           },
@@ -884,6 +895,23 @@ export default defineConfig({
               },
             ],
           },
+        ],
+      },
+
+      // ── Service pages: shared headings (singleton) ─────────────────────
+      {
+        name: "servicePagesShared",
+        label: "Service Pages: Shared Headings",
+        path: "content/settings",
+        format: "json",
+        match: { include: "service-pages" },
+        ui: {
+          allowedActions: { create: false, delete: false },
+          global: true,
+        },
+        fields: [
+          { type: "string", name: "questionsHeading", label: "Questions heading", ui: { component: "textarea" } },
+          { type: "string", name: "relatedHeading", label: "Related services heading", ui: { component: "textarea" } },
         ],
       },
 

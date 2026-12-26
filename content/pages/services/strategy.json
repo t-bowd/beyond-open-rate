@@ -10,8 +10,8 @@
     "titlePost": ".",
     "sub": "A forward-focused session that gives you a clear plan. Built for your business, not a template."
   },
+  "introHeading": "Perhaps you don't have an email problem. You have a direction problem.",
   "intro": [
-    "Perhaps you don't have an email problem. You have a direction problem.",
     "You know email could be doing more for your revenue. You're just not sure what to prioritise, what to build next, or whether what you have is worth keeping. So you keep putting it off, or doing the same thing with the same results.",
     "A strategy session cuts through that.",
     "We map where you are now and where you should be, identify what to build next for the fastest return, and build a clear picture of what better email could be worth to your revenue.",
@@ -21,13 +21,27 @@
   "benefits": {
     "heading": "What you get",
     "items": [
-      "A 60-minute working session of lifecycle mapping, to understand where you are now and where you should be, so you know where untapped revenue lies.",
-      "Know which flows to build next for the fastest return, so you don't waste effort on the wrong priorities.",
-      "Segmentation strategy to ensure the right message reaches the right person, without guesswork.",
-      "An estimate of what better email could be worth to your business, so you can take action with confidence.",
-      "Tech stack recommendations appropriate for your business, so you avoid wasted spend.",
-      "A plan built with you in real time, not a generic template, tailored for your business.",
-      "A take-away PDF summary of everything covered, so you walk away with something to implement straight away."
+      {
+        "body": "A 60-minute working session of lifecycle mapping, to understand where you are now and where you should be, so you know where untapped revenue lies."
+      },
+      {
+        "body": "Know which flows to build next for the fastest return, so you don't waste effort on the wrong priorities."
+      },
+      {
+        "body": "Segmentation strategy to ensure the right message reaches the right person, without guesswork."
+      },
+      {
+        "body": "An estimate of what better email could be worth to your business, so you can take action with confidence."
+      },
+      {
+        "body": "Tech stack recommendations appropriate for your business, so you avoid wasted spend."
+      },
+      {
+        "body": "A plan built with you in real time, not a generic template, tailored for your business."
+      },
+      {
+        "body": "A take-away PDF summary of everything covered, so you walk away with something to implement straight away."
+      }
     ],
     "ctaText": "Let's map your next move.",
     "ctaHref": "/strategy-session"
