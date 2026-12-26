@@ -7,16 +7,16 @@ import { getAllPosts } from "@/lib/blog";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Email marketing strategy and advice",
+  title: "Marketing strategy and advice",
   description:
-    "Practical thinking on lifecycle automation, deliverability, segmentation, and the metrics that drive email revenue, for Australian businesses.",
+    "Practical advice on SEO, social, email and automation, and the numbers that show what's growing revenue. Written for Australian businesses.",
   alternates: { canonical: "/blog" },
   openGraph: {
     type: "website",
     url: `${site.url}/blog`,
-    title: "Email marketing strategy and advice",
+    title: "Marketing strategy and advice",
     description:
-      "Practical thinking on lifecycle automation, deliverability, segmentation, and the metrics that drive email revenue, for Australian businesses.",
+      "Practical advice on SEO, social, email and automation, and the numbers that show what's growing revenue. Written for Australian businesses.",
   },
 };
 
@@ -28,10 +28,10 @@ export default async function BlogIndexPage() {
       <Hero
         label="Blog"
         pill="Blog"
-        titlePre="Email marketing"
+        titlePre="Marketing"
         titleHighlight="strategy and advice"
         titlePost="."
-        sub="Thinking on lifecycle, automation, deliverability, and the metrics that actually move revenue."
+        sub="Practical advice on SEO, social, email and automation, and the numbers that show what's growing revenue."
       />
 
       <BlogListing
