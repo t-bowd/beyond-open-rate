@@ -463,6 +463,15 @@ body:has(main .bm-hero) .bm-top :focus-visible { outline-color: var(--lime); }
 .bm .quiz-card { gap: 24px; }
 .bm .quiz .strategy-headline { max-width: none; font-size: clamp(56px, 7.4vw, 104px); line-height: .96; }
 .bm .quiz .strategy-prompt { font-size: clamp(40px, 5vw, 64px); line-height: 1; }
+.bm .quiz .strategy-prompt:focus { outline: 0; }
+.bm .strategy-phone { width: 100%; max-width: 420px; text-align: center; }
+.bm .strategy-phone input { text-align: center; }
+.bm .strategy-details { gap: 20px; max-width: 520px; text-align: left; }
+.bm .strategy-details .quiz-select {
+  appearance: none; padding-right: 46px;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23000' stroke-width='2'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 18px center / 12px;
+}
+.bm .strategy-pill-grid.multi .strategy-pill-dot { border-radius: 5px; }
 .bm .strategy-help { margin: -8px 0 0; }
 .bm .strategy-sub { max-width: 560px; text-align: center; }
 .bm .quiz-bullets { margin: 8px 0; }

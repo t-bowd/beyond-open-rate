@@ -11,6 +11,29 @@ export const platformOptions: PillOption[] = [
   { value: "none", label: "Nothing yet" },
 ];
 
+export const NOT_SURE = "not-sure";
+
+/** Values match the service page slugs, so /strategy-session?service=seo preselects one. */
+export const serviceOptions: PillOption[] = [
+  { value: "seo", label: "SEO" },
+  { value: "organic-social", label: "Organic social" },
+  { value: "paid-social", label: "Paid social" },
+  { value: "landing-pages", label: "Landing pages" },
+  { value: "email-lifecycle", label: "Email" },
+  { value: NOT_SURE, label: "Not sure yet" },
+];
+
+const plain = (...labels: string[]): PillOption[] => labels.map((label) => ({ value: label, label }));
+
+/** One question per service, asked only for the services picked. `field` is the payload key. */
+export const followUps = [
+  { service: "seo", field: "seoExperience", question: "Have you done any SEO before?", options: plain("No", "A little", "Yes, it's ongoing") },
+  { service: "organic-social", field: "postingFrequency", question: "How often do you post now?", options: plain("Rarely", "Monthly", "Weekly", "Most days") },
+  { service: "paid-social", field: "adSpend", question: "What do you spend on ads each month?", options: plain("Nothing yet", "Under $2k", "$2k to $10k", "$10k to $50k", "Over $50k") },
+  { service: "landing-pages", field: "trafficSource", question: "Where would the traffic come from?", options: plain("Ads", "Search", "Social", "Email", "Not sure") },
+  { service: "email-lifecycle", field: "platform", question: "Which platform are you sending email from right now?", options: platformOptions },
+];
+
 export const budgetOptions: PillOption[] = [
   { value: "<2k", label: "Under $2k" },
   { value: "2k-5k", label: "$2k – $5k" },

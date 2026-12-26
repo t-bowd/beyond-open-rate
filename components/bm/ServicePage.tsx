@@ -17,12 +17,15 @@ import Vow from "./Vow";
 export default function ServicePage({ slug }: { slug: ServiceSlug }) {
   const { content, schemaName, breadcrumb } = getServicePage(slug);
   const { meta, hero, introHeading, intro, benefits, ways, guarantee, faq } = content;
+  // Opens the booking form with this service already picked
+  const booking = `/strategy-session?service=${slug}`;
+  const bookingHref = (href: string) => (href === "/strategy-session" ? booking : href);
   const titled = benefits.items.some((b) => b.title);
 
   return (
     <div className="bm bm-page">
       <Hero label={hero.label} pill={hero.label} titlePre={hero.titlePre} titleHighlight={hero.titleHighlight} titlePost={hero.titlePost} sub={hero.sub}>
-        <CtaLink className="bm-btn" href="/strategy-session" label="contact_cta" location="hero">{homepageData.closing.ctaText}</CtaLink>
+        <CtaLink className="bm-btn" href={booking} label="contact_cta" location="hero">{homepageData.closing.ctaText}</CtaLink>
       </Hero>
 
       <section data-screen-label={`${breadcrumb} intro`}>
@@ -41,7 +44,7 @@ export default function ServicePage({ slug }: { slug: ServiceSlug }) {
         </ul>
         {benefits.ctaText && (
           <div className="bm-acts">
-            <CtaLink className="bm-btn" href={benefits.ctaHref} label="contact_cta" location="mid_page">{benefits.ctaText}</CtaLink>
+            <CtaLink className="bm-btn" href={bookingHref(benefits.ctaHref)} label="contact_cta" location="mid_page">{benefits.ctaText}</CtaLink>
           </div>
         )}
       </section>
@@ -57,7 +60,7 @@ export default function ServicePage({ slug }: { slug: ServiceSlug }) {
 
       {guarantee && (
         <Vow label="Guarantee" eyebrow={guarantee.eyebrow} heading={guarantee.headline} body={guarantee.body}>
-          <CtaLink className="bm-btn" href={guarantee.ctaHref} label="contact_cta" location="mid_page">{guarantee.ctaText}</CtaLink>
+          <CtaLink className="bm-btn" href={bookingHref(guarantee.ctaHref)} label="contact_cta" location="mid_page">{guarantee.ctaText}</CtaLink>
         </Vow>
       )}
 
@@ -72,7 +75,7 @@ export default function ServicePage({ slug }: { slug: ServiceSlug }) {
         </ul>
       </section>
 
-      <Closing />
+      <Closing href={booking} />
 
       <JsonLd data={serviceSchema({ name: schemaName, description: meta.description, slug })} />
       <JsonLd data={breadcrumbSchema([{ name: "Home", url: site.url }, { name: breadcrumb, url: `${site.url}/${slug}` }])} />

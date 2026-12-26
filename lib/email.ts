@@ -1,3 +1,5 @@
+import { followUps, platformOptions } from "./quiz/strategy-session";
+
 const BREVO_API = "https://api.brevo.com/v3/smtp/email";
 const FROM_LEADS = { name: "Beyond Marketing", email: "leads@ops.beyondopenrate.com.au" };
 const FROM_HELLO = { name: "Beyond Marketing", email: "hello@again.beyondopenrate.com.au" };
@@ -137,6 +139,17 @@ function row(label: string, value: string | null | undefined) {
     </tr>`;
 }
 
+const escapeHtml = (s: string) =>
+  s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+const followUpLabels: Record<string, string> = {
+  seoExperience: "SEO so far",
+  postingFrequency: "Posts on social",
+  adSpend: "Monthly ad spend",
+  trafficSource: "Landing page traffic",
+  platform: "Email platform",
+};
+
 function strategySection(payload: Record<string, unknown> | undefined): string {
   if (!payload || Object.keys(payload).length === 0) return "";
 
@@ -148,8 +161,19 @@ function strategySection(payload: Record<string, unknown> | undefined): string {
     return `$${num}`;
   };
 
+  // Leads from before the services question only have a platform
+  const platform = platformOptions.find((o) => o.value === payload.platform)?.label ?? String(payload.platform ?? "—");
+  const serviceFields: [string, string][] = Array.isArray(payload.services)
+    ? [
+        ["Wants help with", payload.services.join(", ")],
+        ...followUps
+          .filter((f) => payload[f.field])
+          .map((f): [string, string] => [followUpLabels[f.field], f.field === "platform" ? platform : String(payload[f.field])]),
+      ]
+    : [["Platform", platform]];
+
   const fields: [string, string][] = [
-    ["Platform", String(payload.platform ?? "—")],
+    ...serviceFields,
     ["Budget", String(payload.budget ?? "—")],
     ["Current revenue", fmt(payload.currentRevenue)],
     ["Target revenue", fmt(payload.targetRevenue)],
@@ -163,13 +187,13 @@ function strategySection(payload: Record<string, unknown> | undefined): string {
         ${fields.map(([label, val]) => `
         <tr>
           <td style="padding:8px 12px 8px 0;font-size:12px;color:#555;vertical-align:top;width:40%;border-bottom:1px solid #f3e8ff;">${label}</td>
-          <td style="padding:8px 0;font-size:12px;font-weight:600;color:#111;vertical-align:top;border-bottom:1px solid #f3e8ff;">${val}</td>
+          <td style="padding:8px 0;font-size:12px;font-weight:600;color:#111;vertical-align:top;border-bottom:1px solid #f3e8ff;">${escapeHtml(val)}</td>
         </tr>`).join("")}
       </table>
       ${payload.obstacle ? `
       <div style="margin-top:14px;background:#fff;border:1px solid #e9d5ff;border-radius:6px;padding:12px 14px;">
         <p style="margin:0 0 4px;font-size:11px;font-weight:700;color:#6A00CC;text-transform:uppercase;letter-spacing:0.5px;">#1 obstacle</p>
-        <p style="margin:0;font-size:13px;color:#111;line-height:1.55;">${String(payload.obstacle)}</p>
+        <p style="margin:0;font-size:13px;color:#111;line-height:1.55;">${escapeHtml(String(payload.obstacle))}</p>
       </div>` : ""}
     </div>`;
 }
