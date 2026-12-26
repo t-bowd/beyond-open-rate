@@ -19,7 +19,7 @@ export const serviceOptions: PillOption[] = [
   { value: "organic-social", label: "Organic social" },
   { value: "paid-social", label: "Paid social" },
   { value: "landing-pages", label: "Landing pages" },
-  { value: "email-lifecycle", label: "Email" },
+  { value: "email-lifecycle", label: "Email & automation" },
   { value: NOT_SURE, label: "Not sure yet" },
 ];
 
