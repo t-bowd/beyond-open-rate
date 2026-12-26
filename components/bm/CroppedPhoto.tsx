@@ -25,6 +25,8 @@ export default function CroppedPhoto({ person, alt, vw }: Props) {
   const c = p.crop;
   // The whole photo is drawn larger than the visible crop, so request it at that size.
   const [phone, desktop] = vw.map((v) => Math.round(v / c.w));
+  // The pair stops growing at 1200px (.bm-duo), where each photo is about 560px wide
+  const widest = Math.round(560 / c.w);
   return (
     <span className="bm-crop">
       <span className="bm-crop-frame" style={{ aspectRatio: (c.w * p.width) / (c.h * p.height) }}>
@@ -33,7 +35,7 @@ export default function CroppedPhoto({ person, alt, vw }: Props) {
           alt={alt}
           width={p.width}
           height={p.height}
-          sizes={`(max-width: 760px) ${phone}vw, ${desktop}vw`}
+          sizes={`(max-width: 760px) ${phone}vw, (min-width: 1200px) ${widest}px, ${desktop}vw`}
           style={{ width: `${100 / c.w}%`, left: `${(-100 * c.x) / c.w}%`, top: `${(-100 * c.y) / c.h}%` }}
         />
       </span>

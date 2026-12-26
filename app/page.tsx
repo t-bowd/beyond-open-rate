@@ -75,7 +75,7 @@ export default function Page() {
         <div className="bm-duo">
           {([["tim", people.tim], ["tara", people.tara]] as const).map(([id, p]) => (
             <figure key={id}>
-              <div className="bm-photo"><CroppedPhoto person={id} alt={p.photoAlt} vw={[48, 28]} /></div>
+              <div className="bm-photo"><CroppedPhoto person={id} alt={p.photoAlt} vw={[48, 44]} /></div>
               <figcaption><span className="bm-pill">{p.role}</span><h3>{p.name}</h3><p>{p.bio}</p></figcaption>
             </figure>
           ))}

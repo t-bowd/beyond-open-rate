@@ -34,7 +34,7 @@ export default function AboutPage() {
           {team.map((p) => (
             <figure key={p.name}>
               <div className="bm-photo">
-                <CroppedPhoto person={p.name === "Tara" ? "tara" : "tim"} alt={`${p.name}, ${p.role} of Beyond Marketing`} vw={[90, 28]} />
+                <CroppedPhoto person={p.name === "Tara" ? "tara" : "tim"} alt={`${p.name}, ${p.role} of Beyond Marketing`} vw={[90, 44]} />
               </div>
               <figcaption><span className="bm-pill">{p.role}</span><h3>{p.name}</h3><p>{p.bio}</p></figcaption>
             </figure>
