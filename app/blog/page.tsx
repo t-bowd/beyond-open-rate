@@ -25,7 +25,6 @@ export default async function BlogIndexPage() {
     <div className="bm bm-page">
       <Hero
         label="Blog"
-        pill="Blog"
         titlePre="Digital marketing"
         titleHighlight="strategy and advice"
         titlePost="."

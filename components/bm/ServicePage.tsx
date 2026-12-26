@@ -24,7 +24,7 @@ export default function ServicePage({ slug }: { slug: ServiceSlug }) {
 
   return (
     <div className="bm bm-page">
-      <Hero label={hero.label} pill={hero.label} titlePre={hero.titlePre} titleHighlight={hero.titleHighlight} titlePost={hero.titlePost} sub={hero.sub}>
+      <Hero label={breadcrumb} titlePre={hero.titlePre} titleHighlight={hero.titleHighlight} titlePost={hero.titlePost} sub={hero.sub}>
         <CtaLink className="bm-btn" href={booking} label="contact_cta" location="hero">{homepageData.closing.ctaText}</CtaLink>
       </Hero>
 

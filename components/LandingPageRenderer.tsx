@@ -15,7 +15,7 @@ function renderBlock(b: Block, i: number) {
   switch (b._template) {
     case "pageHero":
       return (
-        <Hero key={i} label={b.label || "Hero"} pill={b.label} titlePre={b.titlePre} titleHighlight={b.titleHighlight} titlePost={b.titlePost} sub={b.sub}>
+        <Hero key={i} label="Hero" titlePre={b.titlePre} titleHighlight={b.titleHighlight} titlePost={b.titlePost} sub={b.sub}>
           {button(b.ctaText, b.ctaHref)}
           {b.microCopy && <p className="bm-micro">{b.microCopy}</p>}
         </Hero>

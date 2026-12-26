@@ -19,7 +19,7 @@ const { hero, introHeading, intro, team, philosophy, workWith, wontDo } = pageDa
 export default function AboutPage() {
   return (
     <div className="bm bm-page">
-      <Hero label="About" pill="About" {...hero} />
+      <Hero label="About" {...hero} />
 
       <section data-screen-label="About intro">
         <div className="bm-pitch bm-pitch-service">

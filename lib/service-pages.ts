@@ -9,7 +9,7 @@ import { site } from "./site";
 
 export type ServiceContent = {
   meta: { title: string; description: string };
-  hero: { label: string; titlePre: string; titleHighlight: string; titlePost: string; sub: string };
+  hero: { titlePre: string; titleHighlight: string; titlePost: string; sub: string };
   introHeading: string;
   intro: string[];
   benefits: { heading: string; items: { title?: string; body: string }[]; ctaText?: string; ctaHref: string };

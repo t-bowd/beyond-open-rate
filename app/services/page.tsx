@@ -20,7 +20,6 @@ export default function ServicesPage() {
     <div className="bm bm-page">
       <Hero
         label="Services"
-        pill="Services"
         titlePre="Five channels."
         titleHighlight="One plan."
         sub="SEO, organic social, paid social, landing pages and email, planned together and measured against revenue. Start with the one or two that will make the biggest difference."

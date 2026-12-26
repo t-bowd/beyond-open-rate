@@ -646,7 +646,6 @@ export default defineConfig({
             name: "hero",
             label: "Hero",
             fields: [
-              { type: "string", name: "label", label: "Label (eyebrow)" },
               { type: "string", name: "titlePre", label: "Title (before highlight)" },
               { type: "string", name: "titleHighlight", label: "Title (highlighted phrase)" },
               { type: "string", name: "titlePost", label: "Title (after highlight)" },
@@ -838,7 +837,6 @@ export default defineConfig({
                 name: "pageHero",
                 label: "Page Hero",
                 fields: [
-                  { type: "string", name: "label", label: "Label (eyebrow)" },
                   { type: "string", name: "titlePre", label: "Title (before highlight)" },
                   { type: "string", name: "titleHighlight", label: "Title (highlighted phrase)" },
                   { type: "string", name: "titlePost", label: "Title (after highlight)" },

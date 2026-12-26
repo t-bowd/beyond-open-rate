@@ -340,8 +340,8 @@ body:has(main .bm-hero) .bm-top :focus-visible { outline-color: var(--lime); }
 /* ===========================================================
    Service pages
    =========================================================== */
-.bm-hero-service { min-height: max(560px, 82svh); }
-.bm-hero.bm-hero-service h1 { max-width: 1360px; margin-top: 26px; font-size: clamp(76px, 8.6vw, 156px); line-height: .96; white-space: normal; }
+.bm-hero-service { min-height: max(560px, 82svh); padding-top: 150px; }
+.bm-hero.bm-hero-service h1 { max-width: 1360px; font-size: clamp(76px, 8.6vw, 156px); line-height: .96; white-space: normal; }
 .bm-hero.bm-hero-service.short h1 { font-size: clamp(96px, min(12vw, 17svh), 220px); }
 .bm-hero-service em { font-style: normal; color: var(--lime); }
 
@@ -394,7 +394,6 @@ body:has(main .bm-hero) .bm-top :focus-visible { outline-color: var(--lime); }
 /* ===========================================================
    About, tools and other single pages
    =========================================================== */
-.bm-hero.bm-hero-service h1:first-child { margin-top: 0; }
 .bm-hero.slim { min-height: 0; padding-top: 180px; }
 .bm-hero.bm-hero-service.slim h1 { font-size: clamp(72px, 9vw, 136px); }
 .bm-page section:not(.bm-violet, .bm-black) .bm-btn:hover { background: #000; color: #fff; }

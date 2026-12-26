@@ -28,7 +28,6 @@ export default function ToolsPage() {
     <div className="bm bm-page">
       <Hero
         label="Tools"
-        pill="Tools"
         titleHighlight="Tools"
         titlePost=" to improve your email program."
         sub="Practical diagnostics that show you where your email program stands, and what to actually do about it."

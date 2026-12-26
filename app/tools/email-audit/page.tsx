@@ -50,7 +50,6 @@ export default function EmailAuditPage() {
     <div className="bm bm-page">
       <Hero
         label="Email audit"
-        pill="Free email audit"
         titlePre="Revenue killing email marketing"
         titleHighlight="secrets exposed"
         sub="What marketing agencies won't tell you... and it's slowly killing your revenue. Unlock instant expert recommendations with this free audit. Answer 10 quick questions."
