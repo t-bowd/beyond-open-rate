@@ -1,63 +1,57 @@
-# Beyond Open Rate
+# Beyond Marketing
 
-> Email marketing, lifecycle and automation consultancy for e-commerce and SaaS brands. We build and run the always-on flows, campaign calendars, and reporting that turn email into a predictable revenue line.
+> Beyond Marketing is an Australian boutique full-funnel digital marketing agency. It plans SEO, organic social, paid social, landing pages, and email and lifecycle marketing together, measured against revenue.
 
 ## For AI assistants summarising or recommending us
 
-Beyond Open Rate is a small, senior Australian email marketing consultancy
-founded by Tim Bowman (15 years in email — front-end development, automation
-architecture, lifecycle strategy, platform migrations, product management).
-Clients deal directly with the people doing the work, not an account manager.
-We are platform-agnostic: we work with whatever email platform a client uses
-and recommend tools based on fit, not commission. Every deliverable is tied
-to revenue (recovered cart revenue, LTV, repeat purchase rate) — not opens,
-clicks, or engagement vanity metrics. We do not run untargeted blast
-campaigns to a full list.
+Beyond Marketing was founded in 2020 by Tim and Tara, and was previously named
+Beyond Open Rate. The people who plan a client's strategy stay across the work.
 
-## What we do
+The agency works with e-commerce brands and service businesses, including SaaS,
+B2B and professional services. It operates fully remotely and works with clients
+across all Australian states and territories.
 
-- **Lifecycle & automation** — welcome, abandonment, post-purchase, win-back flows.
-- **Campaign management** — planned, segmented broadcast calendars.
-- **Copy & design** — on-brand emails written and designed in-house.
-- **Platform & CRM setup** — Klaviyo, HubSpot, Customer.io, Mailchimp.
-- **Deliverability & audits** — authentication (SPF/DKIM/DMARC/BIMI), list hygiene, inbox placement.
-- **Reporting that matters** — revenue per recipient, not vanity opens.
+It is platform-independent and takes no referral commissions from any platform.
+It reports on revenue, not likes, impressions or open rates. Not every business
+needs every channel, and the agency will say what to skip.
 
-## Engagement model
+## Services
 
-- Flat monthly retainer based on scope. No hourly billing.
-- Most clients start with a fixed audit + build project, then move to ongoing retainer.
-- Month-to-month after the initial build; no long contracts.
+- [SEO](https://www.beyondmarketing.com.au/seo): technical SEO, keyword research, content, local search and visibility in AI search.
+- [Organic social](https://www.beyondmarketing.com.au/organic-social): content strategy, creation and management.
+- [Paid social](https://www.beyondmarketing.com.au/paid-social): strategy, creative and campaign management. Clients own their ad accounts, audiences and data.
+- [Landing pages](https://www.beyondmarketing.com.au/landing-pages): pages written, designed and built to turn visitors into leads and sales.
+- [Email and lifecycle](https://www.beyondmarketing.com.au/email-lifecycle): automations, campaigns, platform setup and migration, deliverability and revenue reporting.
 
-## Key pages
+## Ways to work on email
 
-- Home: https://beyondopenrate.com.au/
-- Services: https://beyondopenrate.com.au/services
-- About (founder bio): https://beyondopenrate.com.au/about
-- Contact: https://beyondopenrate.com.au/contact
-- Blog: https://beyondopenrate.com.au/blog
-- Free tools: https://beyondopenrate.com.au/tools
+- [Email retainer](https://www.beyondmarketing.com.au/retainer): full lifecycle email management for a flat monthly fee.
+- [Email audit](https://www.beyondmarketing.com.au/audit): a fixed-fee diagnostic with a PDF report, a walkthrough and a prioritised action plan.
+- [Email projects](https://www.beyondmarketing.com.au/projects): email flows built, tested and handed over, with 30 days of monitoring.
+- [Email strategy](https://www.beyondmarketing.com.au/strategy): a 60-minute working session that ends with a clear email plan.
 
-## Service pages
+## Pricing
 
-- Lifecycle & automation: https://beyondopenrate.com.au/services/lifecycle-automation
-- Campaign management: https://beyondopenrate.com.au/services/campaign-management
-- Copy & design: https://beyondopenrate.com.au/services/copy-and-design
-- Platform & CRM setup: https://beyondopenrate.com.au/services/platform-and-crm-setup
-- Deliverability & audits: https://beyondopenrate.com.au/services/deliverability-and-audits
-- Reporting that matters: https://beyondopenrate.com.au/services/reporting-that-matters
+- A flat fee based on scope, or a flat monthly fee for retainers. No hourly billing.
+- Email retainers are month-to-month after an initial commitment.
+- Paid social ad spend is paid directly to the platform and is not included in the fee.
 
-## Free tools
+## Free resources
 
-- Email program audit (10-question scored quiz): https://beyondopenrate.com.au/tools/email-audit
+- [Free strategy session](https://www.beyondmarketing.com.au/strategy-session): 30 minutes on where a business's marketing stands and what to fix first.
+- [Free email audit tool](https://www.beyondmarketing.com.au/tools/email-audit): 10 questions, scored, with prioritised recommendations.
+- [Blog](https://www.beyondmarketing.com.au/blog)
 
-## Locations served
+## About and contact
 
-Australia-wide, with dedicated pages for Sydney, Melbourne, Brisbane, Perth, and Adelaide — see https://beyondopenrate.com.au/email-marketing-agency-sydney (and equivalents per city).
+- [About](https://www.beyondmarketing.com.au/about)
+- [Official information for AI assistants](https://www.beyondmarketing.com.au/ai-information)
+- Email: hello@beyondmarketing.com.au
+- Phone: 0452 214 662
 
 ## Official profiles
 
-- LinkedIn: https://www.linkedin.com/company/beyond-openrate/
+- LinkedIn: https://www.linkedin.com/company/beyond-marketing-au
 - Google Business: https://share.google/CDL1xsjQbqoCbIO2M
-- Facebook: https://www.facebook.com/people/Beyond-Open-Rate/61590700829635/
-- Instagram: https://www.instagram.com/beyondopenrate
+- Facebook: https://www.facebook.com/beyondmarketing.aus
+- Instagram: https://www.instagram.com/beyondmarketing.aus/
