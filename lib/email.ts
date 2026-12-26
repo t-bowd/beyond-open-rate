@@ -291,16 +291,13 @@ export async function sendLeadNotification(lead: NotifyLeadInput): Promise<void>
 export type ConfirmLeadInput = {
   email: string;
   name?: string | null;
-  source: string;
-  auditCompleted?: boolean;
 };
 
 export async function sendLeadConfirmation(lead: ConfirmLeadInput): Promise<void> {
   const firstName = lead.name?.split(" ")[0] ?? null;
-  const greeting = firstName ? `Hi ${firstName},` : "Hi there,";
-  const auditCompleted = lead.auditCompleted ?? lead.source === "tool:email-audit";
+  const greeting = firstName ? `Hi ${escapeHtml(firstName)},` : "Hi there,";
 
-  const subject = "We've received your enquiry, a few things to explore while you wait";
+  const subject = "Thanks for getting in touch. Let's find a time to talk";
 
   const html = `
 <!DOCTYPE html>
@@ -332,63 +329,30 @@ export async function sendLeadConfirmation(lead: ConfirmLeadInput): Promise<void
             <td style="background:#ffffff;padding:40px 40px 32px;">
 
               <h1 style="margin:0 0 8px;font-size:26px;font-weight:700;color:#111111;letter-spacing:-0.5px;">Let's find a time to talk.</h1>
-              <p style="margin:0 0 24px;font-size:16px;color:#555555;line-height:1.65;">${greeting} Thanks for reaching out. Pick a time that suits you for your free strategy session. Prefer to chat first? Just reply to this email and we'll get back to you within one business day.</p>
+              <p style="margin:0 0 24px;font-size:16px;color:#555555;line-height:1.65;">${greeting} thanks for telling us about your business. Pick a time that suits you for your free strategy session. We'll read your answers before the call, so we can get straight to what matters.</p>
 
               <table cellpadding="0" cellspacing="0" role="presentation" style="margin:0 0 32px;">
                 <tr>
                   <td style="background:#6A00CC;border-radius:8px;">
-                    <a href="${BOOKING_URL}" style="display:inline-block;color:#ffffff;text-decoration:none;font-size:16px;font-weight:700;padding:16px 32px;">Book your free session →</a>
+                    <a href="${BOOKING_URL}" style="display:inline-block;color:#ffffff;text-decoration:none;font-size:16px;font-weight:700;padding:16px 32px;">Book your free session</a>
                   </td>
                 </tr>
               </table>
 
-              ${auditCompleted ? `
-              <p style="margin:0 0 32px;font-size:16px;color:#555555;line-height:1.65;">In the meantime, here are a few resources worth exploring while you wait.</p>
-              ` : `
-              <p style="margin:0 0 32px;font-size:16px;color:#555555;line-height:1.65;">While you wait, it's worth taking our free email program audit, answer 15 questions and get an instant score across deliverability, automation, segmentation, and copy. We'll be able to reference your results when we chat.</p>
-              `}
-
-              ${!auditCompleted ? `
-              <!-- Audit CTA, prominent if they haven't done it -->
-              <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="margin-bottom:20px;">
-                <tr>
-                  <td style="background:linear-gradient(135deg,#6A00CC,#8b2be2);border-radius:10px;padding:28px 28px 24px;">
-                    <p style="margin:0 0 6px;font-size:12px;font-weight:700;color:rgba(255,255,255,0.75);text-transform:uppercase;letter-spacing:0.8px;">Free tool</p>
-                    <p style="margin:0 0 8px;font-size:20px;font-weight:700;color:#ffffff;letter-spacing:-0.3px;">Score your email program</p>
-                    <p style="margin:0 0 20px;font-size:14px;color:rgba(255,255,255,0.85);line-height:1.55;">15 questions. Instant score. Covers deliverability, automation, segmentation, and copy, the four things that actually drive revenue from email.</p>
-                    <a href="${SITE}/tools/email-audit" style="display:inline-block;background:#ffffff;color:#6A00CC;text-decoration:none;font-size:14px;font-weight:700;padding:12px 24px;border-radius:6px;">Take the free audit →</a>
-                  </td>
-                </tr>
-              </table>
-              ` : ""}
+              <p style="margin:0 0 32px;font-size:16px;color:#555555;line-height:1.65;">Prefer to chat first? Reply to this email and we'll get back to you.</p>
 
               <!-- Blog CTA -->
               <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="margin-bottom:20px;">
                 <tr>
                   <td style="background:#f9f9fb;border:1px solid #e5e5e8;border-radius:10px;padding:24px 28px;">
-                    <p style="margin:0 0 6px;font-size:12px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:0.8px;">Resources</p>
-                    <p style="margin:0 0 8px;font-size:18px;font-weight:700;color:#111111;letter-spacing:-0.3px;">Marketing that connects to revenue</p>
-                    <p style="margin:0 0 16px;font-size:14px;color:#555555;line-height:1.55;">Practical thinking on paid social, SEO, email and landing pages — and how each channel connects to revenue. No vanity metrics, no fluff.</p>
-                    <a href="${SITE}/blog" style="display:inline-block;background:#111111;color:#ffffff;text-decoration:none;font-size:14px;font-weight:600;padding:11px 22px;border-radius:6px;">Read the blog →</a>
+                    <p style="margin:0 0 8px;font-size:18px;font-weight:700;color:#111111;letter-spacing:-0.3px;">While you wait</p>
+                    <p style="margin:0 0 16px;font-size:14px;color:#555555;line-height:1.55;">Practical reading on SEO, social, landing pages and email, and how each one connects to revenue.</p>
+                    <a href="${SITE}/blog" style="display:inline-block;background:#111111;color:#ffffff;text-decoration:none;font-size:14px;font-weight:600;padding:11px 22px;border-radius:6px;">Read the blog</a>
                   </td>
                 </tr>
               </table>
 
-              ${auditCompleted ? `
-              <!-- Audit CTA, secondary if they've done it -->
-              <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="margin-bottom:20px;">
-                <tr>
-                  <td style="background:#f5f0ff;border:1px solid #e9d5ff;border-radius:10px;padding:24px 28px;">
-                    <p style="margin:0 0 6px;font-size:12px;font-weight:700;color:#6A00CC;text-transform:uppercase;letter-spacing:0.8px;">Our services</p>
-                    <p style="margin:0 0 8px;font-size:18px;font-weight:700;color:#111111;letter-spacing:-0.3px;">The full funnel, covered</p>
-                    <p style="margin:0 0 16px;font-size:14px;color:#555555;line-height:1.55;">From email and lifecycle automation to paid social, SEO and landing pages — see what we do and how we can plug into your funnel.</p>
-                    <a href="${SITE}/services" style="display:inline-block;background:#6A00CC;color:#ffffff;text-decoration:none;font-size:14px;font-weight:600;padding:11px 22px;border-radius:6px;">View services →</a>
-                  </td>
-                </tr>
-              </table>
-              ` : ""}
-
-              <p style="margin:32px 0 0;font-size:14px;color:#888888;line-height:1.6;">If you have anything to add before we chat, just reply to this email, it comes straight to us.</p>
+              <p style="margin:32px 0 0;font-size:14px;color:#888888;line-height:1.6;">Anything to add before we talk? Reply to this email. It comes straight to us.</p>
 
             </td>
           </tr>
