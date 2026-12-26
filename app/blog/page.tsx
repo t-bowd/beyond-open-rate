@@ -6,18 +6,16 @@ import { JsonLd, breadcrumbSchema } from "@/lib/jsonld";
 import { getAllPosts } from "@/lib/blog";
 import { site } from "@/lib/site";
 
+const title = "Digital marketing strategy and advice";
+const description =
+  "Practical advice on SEO, organic social, paid ads, landing pages and email marketing for Australian businesses.";
+
 export const metadata: Metadata = {
-  title: "Digital marketing strategy and advice",
-  description:
-    "Practical advice on SEO, organic social, paid ads, landing pages and email marketing for Australian businesses.",
+  title,
+  description,
   alternates: { canonical: "/blog" },
-  openGraph: {
-    type: "website",
-    url: `${site.url}/blog`,
-    title: "Digital marketing strategy and advice",
-    description:
-      "Practical advice on SEO, organic social, paid ads, landing pages and email marketing for Australian businesses.",
-  },
+  openGraph: { type: "website", url: `${site.url}/blog`, title: `${title} | ${site.name}`, description },
+  twitter: { card: "summary_large_image", title, description },
 };
 
 export default async function BlogIndexPage() {
