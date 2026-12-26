@@ -1,0 +1,181 @@
+/* ===========================================================
+   Beyond Marketing 2027 design system.
+   Everything is scoped to .bm, so pages that still use the old
+   styles in globals.css are unaffected. Wrap a page in
+   <div className="bm bm-page"> to convert it.
+   =========================================================== */
+
+.bm {
+  --violet: #6300D4;
+  --lime: #D6E265;
+  --grey: #767676;
+  --hair: #D9C8F5;
+  --pad: clamp(20px, 2.6vw, 40px);
+  --gap: clamp(84px, 10vw, 152px);
+  --cell: clamp(20px, 3.4vw, 52px);
+  --display: var(--font-league), "Arial Narrow", Impact, sans-serif;
+  --sans: var(--font-hanken), "Helvetica Neue", Arial, sans-serif;
+  font: 400 18px/1.5 var(--sans);
+  color: #000;
+}
+.bm-page { background: #fff; overflow-x: clip; }
+/* Zero-specificity reset, so every class below can override it */
+:where(.bm, .bm *) { margin: 0; min-width: 0; }
+:where(.bm) :where(ul, ol) { list-style: none; padding: 0; }
+:where(.bm) :where(img, svg) { display: block; }
+:where(.bm) :is(h1, h2, h3), .bm-big {
+  font-family: var(--display);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: .008em;
+  text-wrap: balance;
+}
+:where(.bm) h2 { font-size: clamp(68px, 9vw, 136px); line-height: .94; text-align: center; }
+:where(.bm) h3 { font-size: clamp(34px, 3.3vw, 50px); line-height: 1; }
+:where(.bm) section { position: relative; }
+.bm-lead { font-size: clamp(18px, 1.45vw, 21px); }
+.bm :focus-visible { outline: 3px solid var(--violet); outline-offset: 4px; border-radius: 4px; }
+.bm-violet, .bm-black { color: #fff; }
+.bm-violet { background: var(--violet); }
+.bm-black { background: #000; }
+.bm-violet :focus-visible, .bm-black :focus-visible { outline-color: var(--lime); }
+
+/* ---------- Buttons, links, pills, icons ---------- */
+.bm-btn {
+  display: inline-block;
+  background: var(--lime);
+  color: #000;
+  border-radius: 99px;
+  padding: 15px 30px 13px;
+  font: 400 27px/1 var(--display);
+  text-transform: uppercase;
+  letter-spacing: .02em;
+  transition: background .15s;
+}
+.bm-btn:hover { background: #fff; }
+.bm .bm-btn:focus-visible { border-radius: 99px; }
+.bm-under { font-weight: 600; padding: 8px 0; border-bottom: 2px solid currentColor; }
+.bm-under:hover { border-color: var(--lime); }
+.bm-acts { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 16px 30px; margin-top: 32px; }
+.bm-arr { width: 26px; height: 26px; flex: none; fill: currentColor; }
+.bm-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1.5px solid currentColor;
+  border-radius: 99px;
+  padding: 4px 14px 4px 11px;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.bm-pill::before, .bm-menu::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--violet); }
+.bm-violet .bm-pill::before { background: var(--lime); }
+.bm-ast { display: inline-block; width: .35em; height: .35em; margin: 0 .012em; vertical-align: .17em; }
+.bm-ast svg { width: 100%; height: 100%; fill: var(--lime); }
+.bm-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- Header and full-screen menu ---------- */
+.bm-top {
+  position: absolute;
+  z-index: 5;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 92px;
+  padding: 24px var(--pad);
+}
+/* White over the violet or photo heroes, black on pages without one */
+body:has(main .hero, main .bm-hero) .bm-top { color: #fff; }
+body:has(main .hero, main .bm-hero) .bm-top :focus-visible { outline-color: var(--lime); }
+.bm-tel { font-weight: 600; font-size: 16px; padding: 8px 0; }
+.bm-logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 21px; letter-spacing: -.025em; white-space: nowrap; }
+.bm-logo svg { width: 27px; height: 27px; fill: currentColor; }
+.bm-top .bm-logo { position: absolute; left: 50%; transform: translateX(-50%); }
+.bm-menu {
+  position: fixed;
+  z-index: 60;
+  top: 20px;
+  right: var(--pad);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 99px;
+  background: #fff;
+  color: #000;
+  font: 600 16px/1 var(--sans);
+  cursor: pointer;
+}
+.bm-menu:hover { background: var(--lime); }
+.bm .bm-menu:focus-visible { border-radius: 99px; }
+.bm-sheet {
+  position: fixed;
+  z-index: 55;
+  inset: 0;
+  overflow: auto;
+  background: #000;
+  color: #fff;
+  padding: 96px var(--pad) 40px;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 40px;
+  align-items: end;
+  visibility: hidden;
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path .35s cubic-bezier(.7, 0, .2, 1), visibility 0s .35s;
+}
+.bm-sheet.open { visibility: visible; clip-path: inset(0); transition: clip-path .35s cubic-bezier(.7, 0, .2, 1); }
+.bm-sheet .bm-big { font-size: clamp(46px, min(8vw, 11.5vh), 104px); line-height: 1; }
+.bm-sheet .bm-big a { display: inline-block; }
+.bm-sheet a:hover { color: var(--lime); }
+.bm-sheet-side { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 24px; align-items: end; }
+.bm-sheet-side a { display: inline-block; padding: 5px 0; }
+
+/* Unconverted pages keep the 72px clearance from globals.css */
+main#top:has(> .bm-page) { padding-top: 0; }
+/* globals.css offsets anchors for the old fixed header */
+.bm-page section[id] { scroll-margin-top: -84px; }
+
+/* ---------- Footer ---------- */
+.bm-footer { position: relative; overflow: hidden; }
+.bm-foot { display: grid; grid-template-columns: 1.5fr repeat(4, 1fr); gap: 40px; padding: 64px var(--pad) 0; }
+.bm-foot p + p { margin-top: 16px; }
+.bm-foot h3 { font-size: 28px; margin-bottom: 10px; }
+.bm-foot a { display: inline-block; padding: 4px 0; }
+.bm-foot a:hover, .bm-legal a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.bm-mark {
+  font-size: 18.4vw;
+  line-height: .8;
+  white-space: nowrap;
+  text-align: center;
+  margin: clamp(70px, 8vw, 130px) -6vw clamp(56px, 7vw, 110px);
+  transform: rotate(-4deg) skewX(-10deg);
+}
+.bm-legal { display: flex; flex-wrap: wrap; gap: 8px 28px; padding: 0 var(--pad) 32px; font-size: 15px; }
+.bm-legal span { margin-right: auto; }
+
+@media (max-width: 1100px) {
+  .bm-foot { grid-template-columns: repeat(4, 1fr); }
+  .bm-foot-about { grid-column: 1 / -1; }
+  .bm-sheet-side { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .bm { font-size: 17px; }
+  .bm-top { padding-top: 22px; }
+  .bm-top .bm-tel { display: none; }
+  .bm-top .bm-logo { position: static; transform: none; height: 40px; font-size: 19px; }
+  .bm-sheet { grid-template-columns: 1fr; align-content: space-between; }
+  .bm-sheet .bm-big { font-size: min(17vw, 10.5svh); }
+  .bm-sheet-side { grid-template-columns: 1fr 1fr; align-items: start; }
+  .bm-foot { grid-template-columns: 1fr 1fr; gap: 32px 24px; }
+  .bm-legal span { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .bm, .bm *, .bm *::after { transition: none !important; animation: none !important; }
+}

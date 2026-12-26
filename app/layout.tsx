@@ -1,7 +1,8 @@
 import "./globals.css";
+import "./redesign.css";
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import { DM_Sans, Hanken_Grotesk, Space_Mono } from "next/font/google";
+import { DM_Sans, Hanken_Grotesk, League_Gothic, Space_Mono } from "next/font/google";
 import { site } from "@/lib/site";
 import { JsonLd, organizationSchema, websiteSchema } from "@/lib/jsonld";
 import Header from "@/components/Header";
@@ -18,6 +19,13 @@ const hanken = Hanken_Grotesk({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-hanken",
+  display: "swap",
+});
+
+const league = League_Gothic({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-league",
   display: "swap",
 });
 
@@ -62,7 +70,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#6A00CC",
+  themeColor: "#6300D4",
   width: "device-width",
   initialScale: 1,
 };
@@ -71,7 +79,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${dmSans.variable} ${hanken.variable} ${spaceMono.variable}`}
+      className={`${dmSans.variable} ${hanken.variable} ${league.variable} ${spaceMono.variable}`}
     >
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />

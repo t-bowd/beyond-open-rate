@@ -6,6 +6,7 @@ export const site: {
   url: string;
   description: string;
   phone: string;
+  email: string;
   locale: string;
   ogImage: string;
   legalName: string;
@@ -15,3 +16,6 @@ export const site: {
 } = siteJson;
 
 export type SiteConfig = typeof site;
+
+/** International form for tel: links, e.g. +61452214662. */
+export const phoneHref = `tel:${site.phone.replace(/\s/g, "").replace(/^0/, "+61")}`;

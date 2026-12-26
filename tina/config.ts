@@ -223,6 +223,11 @@ export default defineConfig({
           },
           {
             type: "string",
+            name: "email",
+            label: "Contact Email",
+          },
+          {
+            type: "string",
             name: "twitter",
             label: "Twitter / X Handle",
           },
