@@ -268,7 +268,7 @@ body:has(main .bm-hero) .bm-top :focus-visible { outline-color: var(--lime); }
 /* ---------- People ---------- */
 .bm-who { padding: var(--gap) 0; }
 .bm-who > .bm-lead { max-width: 600px; margin: 24px auto 0; padding: 0 20px; text-align: center; }
-.bm-duo { display: grid; grid-template-columns: 1fr 1.25fr 1.25fr 1fr; gap: clamp(20px, 2.4vw, 36px); align-items: end; max-width: 1440px; margin: clamp(48px, 5.6vw, 80px) auto 0; padding: 0 var(--pad); }
+.bm-duo { display: grid; grid-template-columns: 1fr 1.25fr 1.25fr 1fr; gap: clamp(20px, 2.4vw, 36px); align-items: start; max-width: 1440px; margin: clamp(48px, 5.6vw, 80px) auto 0; padding: 0 var(--pad); }
 .bm-photo { position: relative; aspect-ratio: 4 / 5; border-radius: 28px; overflow: hidden; }
 .bm-duo h3 { font-size: clamp(56px, 6vw, 90px); margin-bottom: 12px; }
 .bm-duo .bm-pill { margin-bottom: 18px; }
@@ -276,7 +276,7 @@ body:has(main .bm-hero) .bm-top :focus-visible { outline-color: var(--lime); }
 .bm-duo figure:first-child figcaption { order: 1; }
 .bm-duo figure:first-child .bm-photo { order: 2; }
 .bm-duo figure:last-child .bm-photo { order: 3; }
-.bm-duo figure:last-child figcaption { order: 4; align-self: start; }
+.bm-duo figure:last-child figcaption { order: 4; }
 
 /* ---------- Questions ---------- */
 .bm-faq { border-top: 1px solid var(--hair); display: grid; grid-template-columns: 1fr 1.6fr; }
