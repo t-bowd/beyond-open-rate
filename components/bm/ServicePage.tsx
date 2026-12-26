@@ -15,6 +15,14 @@ function unbroken(text: string) {
   return text.split(/(\S+-\S+)/).map((part, i) => (i % 2 ? <span className="bm-nobr" key={i}>{part}</span> : part));
 }
 
+/** Turns [text](https://...) into a link, for source notes. */
+function withLinks(text: string) {
+  return text.split(/(\[[^\]]+\]\([^)]+\))/).map((part, i) => {
+    const link = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+    return link ? <a href={link[2]} key={i}>{link[1]}</a> : part;
+  });
+}
+
 /** Every service page. Text comes from content/pages/services. */
 export default function ServicePage({ slug }: { slug: ServiceSlug }) {
   const { content, schemaName, breadcrumb } = getServicePage(slug);
@@ -36,7 +44,7 @@ export default function ServicePage({ slug }: { slug: ServiceSlug }) {
       <section data-screen-label={`${breadcrumb} intro`}>
         <div className="bm-pitch bm-pitch-service">
           <Heading text={introHeading} />
-          <div className="bm-lead">{intro.map((p) => <p key={p}>{p}</p>)}</div>
+          <div className="bm-lead">{intro.map((p) => <p key={p}>{withLinks(p)}</p>)}</div>
         </div>
       </section>
 

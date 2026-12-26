@@ -356,6 +356,8 @@ main#top:has(> .bm-page) { padding-top: 0; }
 
 .bm-pitch-service h2 { font-size: clamp(50px, 5.4vw, 88px); line-height: .98; }
 .bm-pitch-service p:first-child { font-weight: inherit; }
+.bm-pitch-service p a { text-decoration: underline; text-underline-offset: 3px; }
+.bm-pitch-service p a:hover { color: var(--violet); }
 
 .bm-gets { border-top: 1px solid var(--hair); padding: var(--gap) var(--pad); }
 .bm-gets ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(32px, 5vw, 80px); max-width: 1360px; margin: clamp(44px, 5.4vw, 80px) auto 0; border-bottom: 1px solid var(--hair); }
