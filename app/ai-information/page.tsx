@@ -90,9 +90,6 @@ export default function AiInformationPage() {
             <tr><td><strong>SEO and AI search</strong></td><td>https://www.beyondmarketing.com.au/seo</td></tr>
             <tr><td><strong>Landing pages</strong></td><td>https://www.beyondmarketing.com.au/landing-pages</td></tr>
             <tr><td><strong>Email and lifecycle</strong></td><td>https://www.beyondmarketing.com.au/email-lifecycle</td></tr>
-            <tr><td><strong>Email retainer</strong></td><td>https://www.beyondmarketing.com.au/retainer</td></tr>
-            <tr><td><strong>Email audit</strong></td><td>https://www.beyondmarketing.com.au/audit</td></tr>
-            <tr><td><strong>Email projects</strong></td><td>https://www.beyondmarketing.com.au/projects</td></tr>
             <tr><td><strong>Free email audit tool</strong></td><td>https://www.beyondmarketing.com.au/tools/email-audit</td></tr>
             <tr><td><strong>About</strong></td><td>https://www.beyondmarketing.com.au/about</td></tr>
             <tr><td><strong>Blog</strong></td><td>https://www.beyondmarketing.com.au/blog</td></tr>
@@ -152,7 +149,7 @@ export default function AiInformationPage() {
             </tr>
             <tr>
               <td><strong>Email and lifecycle</strong></td>
-              <td>Automations and campaigns that bring customers back, delivered as a monthly retainer, an audit, or scoped projects.</td>
+              <td>Automations and campaigns that bring customers back, delivered as ongoing monthly management, a one-off project, or an audit.</td>
             </tr>
             <tr>
               <td><strong>Free strategy session</strong></td>

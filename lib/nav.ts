@@ -9,12 +9,6 @@ export const serviceLinks: NavLink[] = [
   { href: "/email-lifecycle", label: "Email and lifecycle" },
 ];
 
-export const emailLinks: NavLink[] = [
-  { href: "/retainer", label: "Retainer" },
-  { href: "/audit", label: "Audit" },
-  { href: "/projects", label: "Projects" },
-];
-
 export const companyLinks: NavLink[] = [
   { href: "/about", label: "About" },
   { href: "/blog", label: "Blog" },

@@ -55,6 +55,23 @@
     "ctaText": "",
     "ctaHref": "/strategy-session"
   },
+  "ways": {
+    "heading": "Three ways\nto work with us",
+    "items": [
+      {
+        "title": "Ongoing",
+        "body": "Full lifecycle email management for one flat monthly fee: flows, campaigns, copy, design, deliverability and reporting. You also get a monthly strategy call."
+      },
+      {
+        "title": "One-off project",
+        "body": "The flows your business needs, such as welcome, abandoned cart, post-purchase and win-back, built, tested and handed over. Most projects take three to four weeks from kickoff."
+      },
+      {
+        "title": "Audit",
+        "body": "What’s working, what’s broken and what to fix first. You get a PDF report, a 45-minute walkthrough and a prioritised action plan, for a fixed fee."
+      }
+    ]
+  },
   "faq": [
     {
       "q": "Which email platforms do you work with?",
@@ -75,6 +92,18 @@
     {
       "q": "What access do you need?",
       "a": "Access to your email platform, and ideally your ecommerce or CRM data. Read-only is fine for the audit phase. We'll tell you exactly what we need before we start."
+    },
+    {
+      "q": "How does retainer pricing work?",
+      "a": "A flat monthly fee scoped to your program. No per-email charges, no hourly billing, no surprise extras. You know exactly what you're paying before we start, and it doesn't change unless the scope does, which we'd discuss with you first."
+    },
+    {
+      "q": "Is there a lock-in contract?",
+      "a": "There's an initial commitment to give the program enough time to compound, email isn't a switch you flip. After that, it's month-to-month. We'd rather keep clients because the results are there than because they're contractually stuck."
+    },
+    {
+      "q": "What happens after an audit?",
+      "a": "That's up to you. Some clients take the report and implement it themselves or with their team. Others ask us to do it, which we can quote as a project or a retainer, depending on scope. There's no obligation to continue, and we won't upsell you during the audit itself."
     }
   ]
 }

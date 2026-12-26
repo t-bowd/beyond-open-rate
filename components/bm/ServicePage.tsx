@@ -26,7 +26,7 @@ function withLinks(text: string) {
 /** Every service page. Text comes from content/pages/services. */
 export default function ServicePage({ slug }: { slug: ServiceSlug }) {
   const { content, schemaName, breadcrumb } = getServicePage(slug);
-  const { meta, hero, introHeading, intro, benefits, guarantee, faq } = content;
+  const { meta, hero, introHeading, intro, benefits, ways, guarantee, faq } = content;
   const headlineLength = (hero.titlePre + hero.titleHighlight + hero.titlePost).length;
   const titled = benefits.items.some((b) => b.title);
 
@@ -61,6 +61,15 @@ export default function ServicePage({ slug }: { slug: ServiceSlug }) {
           </div>
         )}
       </section>
+
+      {ways && (
+        <section className="bm-ways" data-screen-label={`${breadcrumb} options`}>
+          <Heading text={ways.heading} />
+          <ul>
+            {ways.items.map((w) => <li key={w.title}><h3>{w.title}</h3><p>{w.body}</p></li>)}
+          </ul>
+        </section>
+      )}
 
       {guarantee && (
         <section className="bm-vow bm-violet" data-screen-label="Guarantee">

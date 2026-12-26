@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import CtaLink from "@/components/CtaLink";
 import { LogoBars } from "@/components/bm/Icons";
-import { companyLinks, emailLinks, menuLinks, serviceLinks } from "@/lib/nav";
+import { companyLinks, menuLinks, serviceLinks } from "@/lib/nav";
 import { phoneHref, site } from "@/lib/site";
 
 export default function Header() {
@@ -73,7 +73,7 @@ export default function Header() {
             </ul>
             <div className="bm-sheet-side">
               <ul>
-                {[...serviceLinks, ...emailLinks].map((l) => (
+                {serviceLinks.map((l) => (
                   <li key={l.href}><Link href={l.href} onClick={close}>{l.label}</Link></li>
                 ))}
               </ul>

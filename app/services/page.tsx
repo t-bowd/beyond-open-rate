@@ -5,7 +5,7 @@ import ArrowIcon from "@/components/ArrowIcon";
 import Contact from "@/components/Contact";
 import PageHero from "@/components/PageHero";
 import { JsonLd, breadcrumbSchema } from "@/lib/jsonld";
-import { services } from "@/lib/content";
+import homepageData from "@/content/homepage/homepage.json";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -37,11 +37,11 @@ export default function ServicesPage() {
       <section className="section" id="services">
         <div className="wrap">
           <ul className="svc-grid" style={{ listStyle: "none", margin: 0, padding: 0 }}>
-            {services.map((s) => (
-              <Reveal as="li" key={s.slug}>
-                <Link href={s.href ?? `/services/${s.slug}`} className="svc-card svc-card-linked">
-                  <h2 className="svc-card-title">{s.title}</h2>
-                  <p>{s.description}</p>
+            {homepageData.services.items.map((s) => (
+              <Reveal as="li" key={s.href}>
+                <Link href={s.href} className="svc-card svc-card-linked">
+                  <h2 className="svc-card-title">{s.name}</h2>
+                  <p>{s.body}</p>
                   <span className="svc-card-link">Learn more →</span>
                 </Link>
               </Reveal>

@@ -629,7 +629,7 @@ export default defineConfig({
         format: "json",
         ui: {
           allowedActions: { create: false, delete: false },
-          router: ({ document }) => (document._sys.filename === "foundations" ? "/projects" : `/${document._sys.filename}`),
+          router: ({ document }) => `/${document._sys.filename}`,
         },
         fields: [
           {
@@ -692,6 +692,25 @@ export default defineConfig({
               },
               { type: "string", name: "ctaText", label: "CTA Button Text (leave empty for no button)" },
               { type: "string", name: "ctaHref", label: "CTA Link" },
+            ],
+          },
+          {
+            type: "object",
+            name: "ways",
+            label: "Ways to work with us (optional)",
+            fields: [
+              { type: "string", name: "heading", label: "Heading", ui: { component: "textarea" } },
+              {
+                type: "object",
+                name: "items",
+                label: "Options",
+                list: true,
+                ui: { itemProps: (item) => ({ label: item?.title ?? "Option" }) },
+                fields: [
+                  { type: "string", name: "title", label: "Title", required: true },
+                  { type: "string", name: "body", label: "Text", ui: { component: "textarea" }, required: true },
+                ],
+              },
             ],
           },
           {

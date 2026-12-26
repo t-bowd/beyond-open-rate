@@ -20,14 +20,17 @@ const nextConfig = {
     return [
       // /contact is kept for old external links and goes to the booking page
       { source: "/contact", destination: "/strategy-session", permanent: false },
-      { source: "/services/lifecycle-automation", destination: "/retainer", permanent: true },
-      { source: "/services/campaign-management", destination: "/audit", permanent: true },
-      { source: "/services/copy-and-design", destination: "/projects", permanent: true },
+      { source: "/services/lifecycle-automation", destination: "/email-lifecycle", permanent: true },
+      { source: "/services/campaign-management", destination: "/email-lifecycle", permanent: true },
+      { source: "/services/copy-and-design", destination: "/email-lifecycle", permanent: true },
       { source: "/services/platform-and-crm-setup", destination: "/strategy-session", permanent: true },
       // The email strategy page was removed in favour of the free session
       { source: "/strategy", destination: "/strategy-session", permanent: true },
-      // Foundations renamed to Projects
-      { source: "/foundations", destination: "/projects", permanent: true },
+      // The separate email service pages were merged into one
+      { source: "/retainer", destination: "/email-lifecycle", permanent: true },
+      { source: "/audit", destination: "/email-lifecycle", permanent: true },
+      { source: "/projects", destination: "/email-lifecycle", permanent: true },
+      { source: "/foundations", destination: "/email-lifecycle", permanent: true },
     ];
   },
 };

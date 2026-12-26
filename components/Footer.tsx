@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import homepageData from "@/content/homepage/homepage.json";
-import { companyLinks, emailLinks, legalLinks, serviceLinks, type NavLink } from "@/lib/nav";
+import { companyLinks, legalLinks, serviceLinks, type NavLink } from "@/lib/nav";
 import { phoneHref, site } from "@/lib/site";
 
 const { footer } = homepageData;
@@ -37,7 +37,6 @@ export default function Footer() {
           </p>
         </div>
         <Column heading="Services" links={serviceLinks} />
-        <Column heading="Email" links={emailLinks} />
         <Column heading="Beyond Marketing" links={companyLinks} />
         <div>
           <h3>Follow</h3>

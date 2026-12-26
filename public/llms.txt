@@ -25,9 +25,11 @@ needs every channel, and the agency will say what to skip.
 
 ## Ways to work on email
 
-- [Email retainer](https://www.beyondmarketing.com.au/retainer): full lifecycle email management for a flat monthly fee.
-- [Email audit](https://www.beyondmarketing.com.au/audit): a fixed-fee diagnostic with a PDF report, a walkthrough and a prioritised action plan.
-- [Email projects](https://www.beyondmarketing.com.au/projects): email flows built, tested and handed over, with 30 days of monitoring.
+All three are described on the [email and lifecycle page](https://www.beyondmarketing.com.au/email-lifecycle).
+
+- Ongoing: full lifecycle email management for a flat monthly fee.
+- One-off project: email flows built, tested and handed over.
+- Audit: a fixed-fee diagnostic with a PDF report, a walkthrough and a prioritised action plan. This is separate from the free email audit tool.
 
 ## Pricing
 
