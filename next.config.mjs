@@ -23,7 +23,9 @@ const nextConfig = {
       { source: "/services/lifecycle-automation", destination: "/retainer", permanent: true },
       { source: "/services/campaign-management", destination: "/audit", permanent: true },
       { source: "/services/copy-and-design", destination: "/projects", permanent: true },
-      { source: "/services/platform-and-crm-setup", destination: "/strategy", permanent: true },
+      { source: "/services/platform-and-crm-setup", destination: "/strategy-session", permanent: true },
+      // The email strategy page was removed in favour of the free session
+      { source: "/strategy", destination: "/strategy-session", permanent: true },
       // Foundations renamed to Projects
       { source: "/foundations", destination: "/projects", permanent: true },
     ];

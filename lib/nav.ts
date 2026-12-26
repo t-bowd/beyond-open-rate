@@ -13,7 +13,6 @@ export const emailLinks: NavLink[] = [
   { href: "/retainer", label: "Retainer" },
   { href: "/audit", label: "Audit" },
   { href: "/projects", label: "Projects" },
-  { href: "/strategy", label: "Strategy" },
 ];
 
 export const companyLinks: NavLink[] = [

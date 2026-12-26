@@ -8,7 +8,6 @@ import organicSocial from "@/content/pages/services/organic-social.json";
 import paidSocial from "@/content/pages/services/paid-social.json";
 import retainer from "@/content/pages/services/retainer.json";
 import seo from "@/content/pages/services/seo.json";
-import strategy from "@/content/pages/services/strategy.json";
 import { site } from "./site";
 
 export type ServiceContent = {
@@ -33,7 +32,6 @@ const PAGES = {
   "audit": { content: audit, schemaName: "Email marketing audit", breadcrumb: "Email audit" },
   // Projects used to be called Foundations, and its content file still is
   "projects": { content: projects, schemaName: "Email projects", breadcrumb: "Email projects" },
-  "strategy": { content: strategy, schemaName: "Email strategy session", breadcrumb: "Email strategy" },
 } satisfies Record<string, ServicePage>;
 
 export type ServiceSlug = keyof typeof PAGES;
@@ -48,7 +46,7 @@ export function serviceMetadata(slug: ServiceSlug): Metadata {
   return { title, description, alternates: { canonical: url }, openGraph: { type: "website", url, title, description } };
 }
 
-const EMAIL_PAGES: ServiceSlug[] = ["retainer", "audit", "projects", "strategy"];
+const EMAIL_PAGES: ServiceSlug[] = ["retainer", "audit", "projects"];
 
 /** Channels link to the other channels. Email pages link to the other ways to work on email. */
 export function relatedServices(slug: ServiceSlug) {

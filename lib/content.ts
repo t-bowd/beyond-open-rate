@@ -39,17 +39,6 @@ export const services: Service[] = [
       "If you don't know where your email program really stands, then you're making decisions in the dark. We go through everything: flows, campaigns, list health, deliverability, copy. We tell you what it's costing you and what fixing it is worth.",
   },
 
-  {
-    slug: "platform-and-crm-setup",
-    href: "/strategy",
-    num: "04",
-    title: "Strategy session",
-    blurb:
-      "Stop guessing what to build. A working session that maps your lifecycle, identifies the highest-impact opportunities, and leaves you with a plan you can act on.",
-    description:
-      "Not sure what to build next? What to fix first? Whether what you have is worth keeping? Spend a working session with us defining a clear plan, an action list, and an estimate of what better email is worth to your business. No pitch, just direction.",
-  },
-
 ];
 
 export type ProcessStep = { num: string; title: string; description: string };

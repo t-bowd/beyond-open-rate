@@ -52,7 +52,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: u("/retainer"),            lastModified: lastModified("app/retainer/page.tsx"),               changeFrequency: "monthly", priority: 0.8 },
     { url: u("/audit"),               lastModified: lastModified("app/audit/page.tsx"),                  changeFrequency: "monthly", priority: 0.8 },
     { url: u("/projects"),            lastModified: lastModified("app/projects/page.tsx"),               changeFrequency: "monthly", priority: 0.8 },
-    { url: u("/strategy"),            lastModified: lastModified("app/strategy/page.tsx"),               changeFrequency: "monthly", priority: 0.8 },
     { url: u("/ai-information"),      lastModified: lastModified("app/ai-information/page.tsx"),         changeFrequency: "monthly", priority: 0.5 },
   ];
 
