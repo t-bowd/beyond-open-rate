@@ -507,7 +507,6 @@ body:has(main .bm-hero) .bm-top :focus-visible { outline-color: var(--lime); }
 /* ---------- Blog list ---------- */
 .bm-filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding: clamp(48px, 5vw, 80px) var(--pad); }
 .bm-filters button { min-height: 44px; padding: 0 18px; border: 1.5px solid #000; border-radius: 99px; background: none; color: #000; font: 600 16px/1 var(--sans); cursor: pointer; }
-.bm-filters button::first-letter { text-transform: uppercase; }
 .bm-filters button:hover { background: #F1E8FD; }
 .bm-filters button[aria-pressed="true"] { background: var(--violet); border-color: var(--violet); color: #fff; }
 .bm .bm-filters button:focus-visible { border-radius: 99px; }

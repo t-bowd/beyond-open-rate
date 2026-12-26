@@ -73,6 +73,8 @@ export default defineConfig({
             type: "string",
             name: "tags",
             label: "Tags",
+            description:
+              "These decide which blog filter a post shows under: seo, organic social, paid social or landing pages. Add email marketing if it also covers email. A post with none of these shows under Email.",
             list: true,
           },
           {

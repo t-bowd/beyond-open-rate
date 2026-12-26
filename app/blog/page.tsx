@@ -4,6 +4,7 @@ import Closing from "@/components/bm/Closing";
 import Hero from "@/components/bm/Hero";
 import { JsonLd, breadcrumbSchema } from "@/lib/jsonld";
 import { getAllPosts } from "@/lib/blog";
+import { topicsFor } from "@/lib/blog-topics";
 import { site } from "@/lib/site";
 
 const title = "Digital marketing strategy and advice";
@@ -37,7 +38,7 @@ export default async function BlogIndexPage() {
           title: p.title,
           description: p.description,
           publishedAt: p.publishedAt,
-          tags: p.tags,
+          topics: topicsFor(p.tags),
         }))}
       />
 

@@ -1,8 +1,9 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { unbroken } from "@/components/bm/RichText";
+import { TOPICS, type Topic } from "@/lib/blog-topics";
 import { formatDate } from "@/lib/format";
 
 type ListPost = {
@@ -10,26 +11,20 @@ type ListPost = {
   title: string;
   description: string;
   publishedAt: string;
-  tags?: string[];
+  topics: Topic[];
 };
 
-/** Topics with fewer posts than this don't get their own filter button. */
-const MIN_POSTS = 3;
-
 export default function BlogListing({ posts }: { posts: ListPost[] }) {
-  const tags = useMemo(() => {
-    const counts = new Map<string, number>();
-    posts.forEach((p) => p.tags?.forEach((t) => counts.set(t, (counts.get(t) ?? 0) + 1)));
-    return Array.from(counts).filter(([, n]) => n >= MIN_POSTS).map(([t]) => t).sort();
-  }, [posts]);
+  // A service with no posts yet doesn't get a button
+  const topics = TOPICS.filter((t) => posts.some((p) => p.topics.includes(t)));
 
-  const [active, setActive] = useState<string | null>(null);
-  const filtered = active ? posts.filter((p) => p.tags?.includes(active)) : posts;
+  const [active, setActive] = useState<Topic | null>(null);
+  const filtered = active ? posts.filter((p) => p.topics.includes(active)) : posts;
 
   return (
     <section className="bm-blog" data-screen-label="Posts">
-      <div className="bm-filters" role="group" aria-label="Filter posts by topic">
-        {[null, ...tags].map((t) => (
+      <div className="bm-filters" role="group" aria-label="Filter posts by service">
+        {[null, ...topics].map((t) => (
           <button key={t ?? "all"} type="button" aria-pressed={active === t} onClick={() => setActive(t)}>
             {t ?? "All"}
           </button>
