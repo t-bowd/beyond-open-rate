@@ -199,18 +199,8 @@ main#top:has(> .bm-page) { padding-top: 0; }
 }
 .bm-hero h1 { font-size: clamp(96px, 14.6vw, 290px); line-height: .95; letter-spacing: .002em; white-space: nowrap; }
 .bm-hero h1 > span { display: block; }
-.bm-slot {
-  display: inline-block;
-  position: relative;
-  width: .975em;
-  height: .738em;
-  border-radius: .1em;
-  overflow: hidden;
-  vertical-align: -.012em;
-  margin: 0 .04em;
-}
-.bm-slot .bm-crop + .bm-crop { animation: bm-swap 5s steps(1) infinite; }
-@keyframes bm-swap { 0% { opacity: 0; } 50%, 100% { opacity: 1; } }
+/* Line 1 is shorter, so it is set larger to match the width of line 2 */
+.bm-hero h1 > span:first-child { font-size: 1.2em; }
 .bm-hero .bm-ast svg { animation: bm-spin 1.1s cubic-bezier(.2, .8, .2, 1) both; }
 .bm-hero .bm-ast + .bm-ast svg { animation-delay: .12s; }
 @keyframes bm-spin { from { transform: rotate(-300deg) scale(0); } }
@@ -330,8 +320,8 @@ main#top:has(> .bm-page) { padding-top: 0; }
 @media (max-width: 760px) {
   .bm-hero { padding: 144px 16px 60px; }
   .bm-hero h1 { font-size: min(23.5vw, 19svh); line-height: .93; }
+  .bm-hero h1 > span:first-child { font-size: 1em; }
   .bm-hero h1 .m { display: block; }
-  .bm-slot { width: .92em; }
   .bm-pitch, .bm-faq, .bm-steps ol, .bm-posts ul, .bm-stairs { grid-template-columns: 1fr; }
   .bm-pitch > div, .bm-faq > div { border-left: 0; }
   .bm-pitch h2 { padding-bottom: 0; }

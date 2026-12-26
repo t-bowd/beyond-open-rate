@@ -328,8 +328,8 @@ export default defineConfig({
             name: "hero",
             label: "Opening",
             fields: [
-              { type: "string", name: "line1Start", label: "Headline line 1, before the photo" },
-              { type: "string", name: "line1End", label: "Headline line 1, after the photo" },
+              { type: "string", name: "line1Start", label: "Headline line 1, first word" },
+              { type: "string", name: "line1End", label: "Headline line 1, second word" },
               { type: "string", name: "line2Start", label: "Headline line 2, first part" },
               { type: "string", name: "line2End", label: "Headline line 2, last part (* = lime asterisk)" },
               { type: "string", name: "subheadline", label: "Subheadline", ui: { component: "textarea" } },
@@ -504,7 +504,6 @@ export default defineConfig({
               { type: "string", name: "headline", label: "Headline (new line = line break, * = lime asterisk)", ui: { component: "textarea" } },
               { type: "string", name: "body", label: "Body", ui: { component: "textarea" } },
               { type: "string", name: "ctaText", label: "Button text" },
-              { type: "string", name: "secondaryText", label: "Second link text" },
             ],
           },
           {

@@ -29,13 +29,7 @@ export default function Page() {
       <section className="bm-hero bm-violet" data-screen-label="Hero">
         <h1 aria-label={headline}>
           <span>
-            <span className="m">
-              {hero.line1Start}{" "}
-              <span className="bm-slot">
-                <CroppedPhoto person="tim" crop="wide" alt="" vw={[22, 15]} priority />
-                <CroppedPhoto person="tara" crop="wide" alt="" vw={[22, 15]} priority />
-              </span>
-            </span>{" "}
+            <span className="m">{hero.line1Start}</span>{" "}
             <span className="m">{hero.line1End}</span>
           </span>{" "}
           <span>
@@ -101,7 +95,7 @@ export default function Page() {
         <div className="bm-duo">
           {([["tim", people.tim], ["tara", people.tara]] as const).map(([id, p]) => (
             <figure key={id}>
-              <div className="bm-photo"><CroppedPhoto person={id} crop="portrait" alt={p.photoAlt} vw={[48, 28]} /></div>
+              <div className="bm-photo"><CroppedPhoto person={id} alt={p.photoAlt} vw={[48, 28]} /></div>
               <figcaption><span className="bm-pill">{p.role}</span><h3>{p.name}</h3><p>{p.bio}</p></figcaption>
             </figure>
           ))}
@@ -138,7 +132,6 @@ export default function Page() {
         <p className="bm-lead">{closing.body}</p>
         <div className="bm-acts">
           <CtaLink className="bm-btn" href="/strategy-session" label="contact_cta" location="footer">{closing.ctaText}</CtaLink>
-          <CtaLink className="bm-under" href="/tools/email-audit" label="audit_cta" location="footer">{closing.secondaryText}</CtaLink>
         </div>
       </section>
 

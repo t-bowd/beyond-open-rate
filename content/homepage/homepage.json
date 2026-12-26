@@ -4,7 +4,7 @@
     "line1End": "Marketing",
     "line2Start": "without the",
     "line2End": "bulls**t",
-    "subheadline": "SEO, social, ads, landing pages and email, planned together and judged on one question. Is it making you money?",
+    "subheadline": "SEO, social, ads, landing pages and email, planned together and judged on one question. Is it growing your business?",
     "ctaText": "Book a free session",
     "secondaryText": "See what we do"
   },
@@ -53,7 +53,7 @@
     ]
   },
   "translated": {
-    "headline": "The bulls**t,\ntranslated",
+    "headline": "Agency bulls**t,\ntranslated",
     "items": [
       {
         "phrase": "Impressions are up",
@@ -72,8 +72,8 @@
         "meaning": "It stopped working and we don’t know why."
       },
       {
-        "phrase": "Your dedicated account team",
-        "meaning": "The junior you didn’t meet in the pitch."
+        "phrase": "Trust the process",
+        "meaning": "Please stop asking about results."
       }
     ]
   },
@@ -121,7 +121,7 @@
   },
   "people": {
     "headline": "You’ll deal\nwith us",
-    "intro": "Big agencies put a senior in the pitch and a junior on your account. Here, the people who plan your strategy stay across the work.",
+    "intro": "We plan your strategy and answer for the results. Specialists in each channel do the hands-on work.",
     "tim": {
       "role": "Co-founder",
       "name": "Tim",
@@ -186,8 +186,7 @@
   "closing": {
     "headline": "30 minutes.\nStraight answers.",
     "body": "Book a free strategy session. We’ll look at where your marketing stands and tell you what we’d fix first.",
-    "ctaText": "Book a free session",
-    "secondaryText": "Take the free email audit"
+    "ctaText": "Book a free session"
   },
   "splitOffer": {
     "eyebrow": "Current offers",
@@ -267,7 +266,7 @@
     "ctaHref": "/strategy-session"
   },
   "footer": {
-    "taglineLine1": "Your marketing owes you money.",
-    "taglineLine2": "We help you find it."
+    "taglineLine1": "Digital marketing",
+    "taglineLine2": "without the bulls**t"
   }
 }
