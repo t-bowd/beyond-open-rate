@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import {
   questions,
   scoreAnswers,
@@ -27,6 +27,9 @@ export default function EmailAudit() {
   const [hp, setHp] = useState("");
   const [result, setResult] = useState<ScoreResult | null>(null);
   const [leadId, setLeadId] = useState<string | null>(null);
+
+  // A retry after a failed send is still the same completion
+  const completed = useRef(false);
 
   const q = questions[step];
   const total = questions.length;
@@ -79,7 +82,10 @@ export default function EmailAudit() {
       return;
     }
     setPhase("submitting");
-    track("audit_quiz_complete");
+    if (!completed.current) {
+      completed.current = true;
+      track("audit_quiz_complete");
+    }
 
     const scored = scoreAnswers(answers);
 

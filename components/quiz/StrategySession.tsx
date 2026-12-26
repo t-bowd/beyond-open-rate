@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
   platformOptions,
@@ -67,6 +67,9 @@ export default function StrategySession() {
   const [error, setError] = useState<string | null>(null);
   const [serverError, setServerError] = useState<string | null>(null);
 
+  // A retry after a failed send is still the same completion
+  const completed = useRef(false);
+
   const stepId: StepId = STEP_IDS[stepIndex];
   const firstName = values.name.trim().split(/\s+/)[0] || "";
 
@@ -126,7 +129,10 @@ export default function StrategySession() {
   async function submit() {
     setPhase("submitting");
     setServerError(null);
-    track("strategy_session_complete");
+    if (!completed.current) {
+      completed.current = true;
+      track("strategy_session_complete");
+    }
 
     try {
       const res = await fetch("/api/lead", {
@@ -178,7 +184,7 @@ export default function StrategySession() {
         <div className="quiz-card strategy-intro">
           <h1 className="strategy-headline">Free 30-minute strategy session</h1>
           <p className="strategy-sub">
-            If you’re serious about finding out where your email program is costing you money, then this session is for you. No obligation, 100% free, PLUS strategies to implement first.
+            Find out where your marketing is costing you money, and what to fix first. No obligation, 100% free.
           </p>
           <button className="bm-btn" onClick={start}>
             Get started
