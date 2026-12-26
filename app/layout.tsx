@@ -2,18 +2,11 @@ import "./globals.css";
 import "./redesign.css";
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import { DM_Sans, Hanken_Grotesk, League_Gothic, Space_Mono } from "next/font/google";
+import { Hanken_Grotesk, League_Gothic } from "next/font/google";
 import { site } from "@/lib/site";
 import { JsonLd, organizationSchema, websiteSchema } from "@/lib/jsonld";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-bricolage",
-  display: "swap",
-});
 
 const hanken = Hanken_Grotesk({
   subsets: ["latin"],
@@ -26,13 +19,6 @@ const league = League_Gothic({
   subsets: ["latin"],
   weight: "400",
   variable: "--font-league",
-  display: "swap",
-});
-
-const spaceMono = Space_Mono({
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  variable: "--font-space-mono",
   display: "swap",
 });
 
@@ -79,15 +65,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${dmSans.variable} ${hanken.variable} ${league.variable} ${spaceMono.variable}`}
+      className={`${hanken.variable} ${league.variable}`}
     >
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap"
-          rel="stylesheet"
-        />
         <Script
           id="gtm-script"
           strategy="afterInteractive"

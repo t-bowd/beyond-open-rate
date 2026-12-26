@@ -1,8 +1,7 @@
 /* ===========================================================
    Beyond Marketing 2027 design system.
-   Everything is scoped to .bm, so pages that still use the old
-   styles in globals.css are unaffected. Wrap a page in
-   <div className="bm bm-page"> to convert it.
+   Everything is scoped to .bm. Wrap each page in
+   <div className="bm bm-page">.
    =========================================================== */
 
 .bm {
@@ -91,9 +90,9 @@
 }
 /* The booking page is white, unlike the off-white body behind it */
 .bm-top-flow { background: #fff; }
-/* White over the violet or photo heroes, black on pages without one */
-body:has(main .hero, main .bm-hero) .bm-top { color: #fff; }
-body:has(main .hero, main .bm-hero) .bm-top :focus-visible { outline-color: var(--lime); }
+/* White over the violet heroes, black on pages without one */
+body:has(main .bm-hero) .bm-top { color: #fff; }
+body:has(main .bm-hero) .bm-top :focus-visible { outline-color: var(--lime); }
 .bm-tel { font-weight: 600; font-size: 16px; padding: 8px 0; }
 .bm-logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 21px; letter-spacing: -.025em; white-space: nowrap; }
 .bm-logo svg { width: 27px; height: 27px; fill: currentColor; }
@@ -141,8 +140,6 @@ body:has(main .hero, main .bm-hero) .bm-top :focus-visible { outline-color: var(
 .bm-sheet-side a { display: inline-block; padding: 5px 0; }
 .bm-sheet-side p { grid-column: 1 / -1; }
 
-/* Unconverted pages keep the 72px clearance from globals.css */
-main#top:has(> .bm-page) { padding-top: 0; }
 /* globals.css offsets anchors for the old fixed header */
 .bm-page section[id] { scroll-margin-top: -84px; }
 
