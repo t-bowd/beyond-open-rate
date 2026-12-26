@@ -209,7 +209,7 @@
   },
   "narrative": {
     "paragraphs": [
-      "You already know email is supposed to be your highest-returning channel. The data says $36 back for every dollar in. So why does it feel like yours is barely covering its own weight?",
+      "You already know email is supposed to be your highest-returning channel. So why does it feel like yours is barely covering its own weight?",
       "Here's what we see constantly: businesses sending campaigns that land in spam, automation that hasn't been touched since setup day, and a list full of people who stopped caring months ago.",
       "Nobody flagged it. Nobody fixed it. Every month, that's revenue you didn't see and can't get back.",
       "Most agencies will sell you on open rates and design. We don't. We care about one thing: whether your email program is making you money. If it isn't, we find out why, and we fix it."
@@ -227,12 +227,6 @@
     "headline": "Your email program is either making you money or costing you money. There's no middle ground.",
     "subheadline": "Most brands treat email like an afterthought. The businesses growing fastest on email aren't doing anything exotic. They're just doing it properly.",
     "stats": [
-      {
-        "target": 36,
-        "prefix": "$",
-        "suffix": "",
-        "label": "Returned for every $1 spent. No other marketing channel comes close."
-      },
       {
         "target": 40,
         "prefix": "",

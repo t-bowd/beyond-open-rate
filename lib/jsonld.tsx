@@ -73,6 +73,7 @@ export function serviceSchema(args: {
   };
 }
 
+/** Answers may contain [text](url) links; the schema keeps only the text. */
 export function faqSchema(items: { q: string; a: string }[]) {
   return {
     "@context": "https://schema.org",
@@ -80,7 +81,7 @@ export function faqSchema(items: { q: string; a: string }[]) {
     mainEntity: items.map((it) => ({
       "@type": "Question",
       name: it.q,
-      acceptedAnswer: { "@type": "Answer", text: it.a },
+      acceptedAnswer: { "@type": "Answer", text: it.a.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1") },
     })),
   };
 }
