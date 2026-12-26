@@ -299,77 +299,82 @@ export async function sendLeadConfirmation(lead: ConfirmLeadInput): Promise<void
 
   const subject = "Thanks for getting in touch. Let's find a time to talk";
 
+  // Many email apps ignore web fonts, so the fallbacks have to look right too
+  const display = "font-family:'League Gothic',Impact,'Arial Narrow','AvenirNextCondensed-Bold','sans-serif-condensed',sans-serif;font-weight:400;text-transform:uppercase;";
+  const sans = "font-family:'Hanken Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif;";
+
   const html = `
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light only">
+  <meta name="supported-color-schemes" content="light only">
   <title>We'll be in touch</title>
+  <!--[if !mso]><!-->
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&amp;family=League+Gothic&amp;display=swap" rel="stylesheet">
+  <!--<![endif]-->
+  <style>
+    :root { color-scheme: light only; supported-color-schemes: light only; }
+    @media (max-width: 480px) {
+      .pad { padding-left: 24px !important; padding-right: 24px !important; }
+      .h1 { font-size: 54px !important; line-height: 52px !important; }
+      .first a { font-size: 24px !important; line-height: 24px !important; padding-left: 26px !important; padding-right: 26px !important; }
+    }
+  </style>
 </head>
-<body style="margin:0;padding:0;background:#f0f0f2;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;">
-
-  <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="background:#f0f0f2;padding:40px 16px;">
+<body class="page" style="margin:0;padding:0;background-color:#ffffff;">
+  <table class="page" width="100%" cellpadding="0" cellspacing="0" border="0" role="presentation" bgcolor="#ffffff" style="background-color:#ffffff;">
     <tr>
       <td align="center">
-        <table width="600" cellpadding="0" cellspacing="0" role="presentation" style="max-width:600px;width:100%;">
-
-          <!-- Header -->
+        <!--[if mso]><table width="600" cellpadding="0" cellspacing="0" role="presentation"><tr><td><![endif]-->
+        <table width="100%" cellpadding="0" cellspacing="0" border="0" role="presentation" style="max-width:600px;">
           <tr>
-            <td style="background:#ffffff;padding:28px 40px 24px;border-radius:12px 12px 0 0;border-bottom:1px solid #eeeeee;" align="center">
-              <a href="${SITE}" style="text-decoration:none;display:inline-flex;align-items:center;gap:12px;">
-                <img src="${SITE}/favicon.png" alt="Beyond Marketing" width="32" height="32" style="display:block;width:32px;height:32px;" />
-                <span style="font-size:18px;font-weight:700;color:#111111;letter-spacing:-0.4px;">Beyond&nbsp;Marketing</span>
+            <td class="pad" bgcolor="#6300D4" style="background-color:#6300D4;padding:28px 40px 44px;">
+              <a href="${SITE}" style="text-decoration:none;color:#ffffff;">
+                <table cellpadding="0" cellspacing="0" border="0" role="presentation"><tr>
+                  <td valign="bottom" style="vertical-align:bottom;padding-right:3px;line-height:0;font-size:0;"><div style="width:5px;height:9px;background-color:#ffffff;border-radius:3px;line-height:0;font-size:0;">&nbsp;</div></td><td valign="bottom" style="vertical-align:bottom;padding-right:3px;line-height:0;font-size:0;"><div style="width:5px;height:14px;background-color:#ffffff;border-radius:3px;line-height:0;font-size:0;">&nbsp;</div></td><td valign="bottom" style="vertical-align:bottom;padding-right:3px;line-height:0;font-size:0;"><div style="width:5px;height:19px;background-color:#ffffff;border-radius:3px;line-height:0;font-size:0;">&nbsp;</div></td><td valign="bottom" style="vertical-align:bottom;padding-right:3px;line-height:0;font-size:0;"><div style="width:5px;height:25px;background-color:#ffffff;border-radius:3px;line-height:0;font-size:0;">&nbsp;</div></td>
+                  <td valign="bottom" style="padding-left:7px;${sans}font-size:19px;line-height:22px;font-weight:600;color:#ffffff;">Beyond&nbsp;Marketing</td>
+                </tr></table>
               </a>
+              <h1 class="h1" style="margin:44px 0 0;${display}font-size:80px;line-height:76px;letter-spacing:.008em;color:#ffffff;">Let's find <br>a time to talk.</h1>
             </td>
           </tr>
-
-          <!-- Body -->
           <tr>
-            <td style="background:#ffffff;padding:40px 40px 32px;">
-
-              <h1 style="margin:0 0 8px;font-size:26px;font-weight:700;color:#111111;letter-spacing:-0.5px;">Let's find a time to talk.</h1>
-              <p style="margin:0 0 24px;font-size:16px;color:#555555;line-height:1.65;">${greeting} thanks for telling us about your business. Pick a time that suits you for your free strategy session. We'll read your answers before the call, so we can get straight to what matters.</p>
-
-              <table cellpadding="0" cellspacing="0" role="presentation" style="margin:0 0 32px;">
-                <tr>
-                  <td style="background:#6A00CC;border-radius:8px;">
-                    <a href="${BOOKING_URL}" style="display:inline-block;color:#ffffff;text-decoration:none;font-size:16px;font-weight:700;padding:16px 32px;">Book your free session</a>
-                  </td>
-                </tr>
-              </table>
-
-              <p style="margin:0 0 32px;font-size:16px;color:#555555;line-height:1.65;">Prefer to chat first? Reply to this email and we'll get back to you.</p>
-
-              <!-- Blog CTA -->
-              <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="margin-bottom:20px;">
-                <tr>
-                  <td style="background:#f9f9fb;border:1px solid #e5e5e8;border-radius:10px;padding:24px 28px;">
-                    <p style="margin:0 0 8px;font-size:18px;font-weight:700;color:#111111;letter-spacing:-0.3px;">While you wait</p>
-                    <p style="margin:0 0 16px;font-size:14px;color:#555555;line-height:1.55;">Practical reading on SEO, social, landing pages and email, and how each one connects to revenue.</p>
-                    <a href="${SITE}/blog" style="display:inline-block;background:#111111;color:#ffffff;text-decoration:none;font-size:14px;font-weight:600;padding:11px 22px;border-radius:6px;">Read the blog</a>
-                  </td>
-                </tr>
-              </table>
-
-              <p style="margin:32px 0 0;font-size:14px;color:#888888;line-height:1.6;">Anything to add before we talk? Reply to this email. It comes straight to us.</p>
-
+            <td class="pad body" bgcolor="#ffffff" style="background-color:#ffffff;padding:36px 40px 40px;">
+              <p class="ink" style="margin:0 0 28px;${sans}font-size:18px;line-height:27px;color:#000000;">${greeting} thanks for telling us about your business. Pick a time that suits you for your free strategy session. We'll read your answers before the call, so we can get straight to what matters.</p>
+              <table cellpadding="0" cellspacing="0" border="0" role="presentation"><tr>
+                <td class="first" bgcolor="#D6E265" style="background-color:#D6E265;border-radius:99px;mso-padding-alt:15px 30px 13px;">
+                  <a href="${BOOKING_URL}" style="display:inline-block;padding:15px 30px 13px;${display}font-size:27px;line-height:27px;letter-spacing:.02em;color:#000000;text-decoration:none;"><span style="color:#000000;">Book your free session</span></a>
+                </td>
+              </tr></table>
+              <p class="ink" style="margin:28px 0 36px;${sans}font-size:18px;line-height:27px;color:#000000;">Prefer to chat first? Reply to this email and we'll get back to you.</p>
+              <table width="100%" cellpadding="0" cellspacing="0" border="0" role="presentation"><tr>
+                <td class="panel" bgcolor="#F1E8FD" style="background-color:#F1E8FD;padding:28px;">
+                  <h2 class="ink" style="margin:0 0 10px;${display}font-size:36px;line-height:36px;letter-spacing:.008em;color:#000000;">While you wait</h2>
+                  <p class="ink" style="margin:0 0 20px;${sans}font-size:17px;line-height:25px;color:#000000;">Practical reading on SEO, social, landing pages and email, and how each one connects to revenue.</p>
+                  <table cellpadding="0" cellspacing="0" border="0" role="presentation"><tr>
+                <td class="second" bgcolor="#000000" style="background-color:#000000;border-radius:99px;mso-padding-alt:15px 30px 13px;">
+                  <a href="${SITE}/blog" style="display:inline-block;padding:15px 30px 13px;${display}font-size:22px;line-height:22px;letter-spacing:.02em;color:#ffffff;text-decoration:none;"><span style="color:#ffffff;">Read the blog</span></a>
+                </td>
+              </tr></table>
+                </td>
+              </tr></table>
+              <p class="ink" style="margin:32px 0 0;${sans}font-size:16px;line-height:24px;color:#000000;">Anything to add before we talk? Reply to this email. It comes straight to us.</p>
             </td>
           </tr>
-
-          <!-- Footer -->
           <tr>
-            <td style="background:#f5f5f7;padding:20px 40px;border-radius:0 0 12px 12px;border-top:1px solid #e5e5e8;" align="center">
-              <p style="margin:0 0 4px;font-size:12px;color:#999999;">Beyond Marketing · <a href="${SITE}" style="color:#999;text-decoration:none;">beyondmarketing.com.au</a></p>
-              <p style="margin:0;font-size:12px;color:#bbbbbb;">You received this because you submitted an enquiry on our website.</p>
+            <td class="pad" bgcolor="#000000" style="background-color:#000000;padding:24px 40px 26px;">
+              <p style="margin:0 0 4px;${sans}font-size:14px;line-height:21px;color:#ffffff;">Beyond Marketing · <a href="${SITE}" style="color:#ffffff;text-decoration:underline;">beyondmarketing.com.au</a></p>
+              <p style="margin:0;${sans}font-size:14px;line-height:21px;color:#ffffff;">You received this because you submitted an enquiry on our website.</p>
             </td>
           </tr>
-
         </table>
+        <!--[if mso]></td></tr></table><![endif]-->
       </td>
     </tr>
   </table>
-
 </body>
 </html>`;
 
