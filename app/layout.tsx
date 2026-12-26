@@ -2,21 +2,22 @@ import "./globals.css";
 import "./redesign.css";
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import { Hanken_Grotesk, League_Gothic } from "next/font/google";
+import localFont from "next/font/local";
 import { site } from "@/lib/site";
 import { JsonLd, organizationSchema, websiteSchema } from "@/lib/jsonld";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
-const hanken = Hanken_Grotesk({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+// Stored with the site so a build never depends on Google's font service
+const hanken = localFont({
+  src: "./fonts/hanken-grotesk-latin.woff2",
+  weight: "400 700",
   variable: "--font-hanken",
   display: "swap",
 });
 
-const league = League_Gothic({
-  subsets: ["latin"],
+const league = localFont({
+  src: "./fonts/league-gothic-latin.woff2",
   weight: "400",
   variable: "--font-league",
   display: "swap",
