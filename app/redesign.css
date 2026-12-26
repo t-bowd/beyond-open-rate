@@ -87,6 +87,8 @@
   min-height: 92px;
   padding: 24px var(--pad);
 }
+/* The booking page is white, unlike the off-white body behind it */
+.bm-top-flow { background: #fff; }
 /* White over the violet or photo heroes, black on pages without one */
 body:has(main .hero, main .bm-hero) .bm-top { color: #fff; }
 body:has(main .hero, main .bm-hero) .bm-top :focus-visible { outline-color: var(--lime); }

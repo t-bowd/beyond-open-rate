@@ -41,7 +41,7 @@ export default function Header() {
 
   return (
     <div className="bm">
-      <header className="bm-top">
+      <header className={`bm-top ${isFlow ? "bm-top-flow" : ""}`}>
         {!isFlow && <a className="bm-tel" href={phoneHref}>{site.phone}</a>}
         <Link href="/" className="bm-logo" aria-label="Beyond Marketing home">
           <LogoBars />
