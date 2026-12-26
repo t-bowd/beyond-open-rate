@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import { unstable_noStore as noStore } from "next/cache";
-import Reveal from "@/components/Reveal";
-import Contact from "@/components/Contact";
-import PageHero from "@/components/PageHero";
+import Closing from "@/components/bm/Closing";
+import CroppedPhoto from "@/components/bm/CroppedPhoto";
+import Heading from "@/components/bm/Heading";
+import Hero from "@/components/bm/Hero";
 import { JsonLd, breadcrumbSchema, personSchema } from "@/lib/jsonld";
 import { site } from "@/lib/site";
+import homepageData from "@/content/homepage/homepage.json";
 import pageData from "@/content/pages/about.json";
 
 export const metadata: Metadata = {
@@ -14,99 +14,54 @@ export const metadata: Metadata = {
   alternates: { canonical: "/about" },
 };
 
-function ordinal(day: number) {
-  if (day > 3 && day < 21) return `${day}th`;
-  switch (day % 10) {
-    case 1: return `${day}st`;
-    case 2: return `${day}nd`;
-    case 3: return `${day}rd`;
-    default: return `${day}th`;
-  }
-}
-
-function getUpdatedDate() {
-  const MS_PER_DAY = 86_400_000;
-  const now = Date.now();
-  const bucketStart = Math.floor(now / (MS_PER_DAY * 3)) * (MS_PER_DAY * 3);
-  const d = new Date(bucketStart);
-  const month = d.toLocaleString("en-AU", { month: "long" });
-  return `${ordinal(d.getDate())} of ${month} ${d.getFullYear()}`;
-}
+const { hero, introHeading, intro, team, philosophy, workWith, wontDo } = pageData;
 
 export default function AboutPage() {
-  noStore();
-  const updated = getUpdatedDate();
-  const { hero, intro, team, philosophy, workWith, wontDo } = pageData;
-
   return (
-    <>
-      <PageHero
-        label="About"
-        title={<>{hero.titlePre} <span className="highlight">{hero.titleHighlight}</span>{hero.titlePost}</>}
-        sub={hero.sub}
-      />
+    <div className="bm bm-page">
+      <Hero label="About" pill="About" {...hero} />
 
-      <section className="section about-intro">
-        <div className="wrap" style={{ maxWidth: 780 }}>
-          <Reveal>
-            <p className="narrative-date">Updated: {updated}</p>
-            <div className="about-intro-body">
-              {intro.map((p, i) => <p key={i}>{p}</p>)}
-            </div>
-          </Reveal>
+      <section data-screen-label="About intro">
+        <div className="bm-pitch bm-pitch-service">
+          <Heading text={introHeading} />
+          <div className="bm-lead">{intro.map((p) => <p key={p}>{p}</p>)}</div>
         </div>
       </section>
 
-      <section className="section about-team-section">
-        <div className="wrap">
-          <div className="about-team-grid">
-            {team.map((person) => (
-              <Reveal key={person.name} className="about-person-card">
-                <div className="about-person-photo-wrap">
-                  <Image
-                    src={person.photo}
-                    alt={`${person.name}, ${person.role} of Beyond Marketing`}
-                    width={320}
-                    height={320}
-                    className="about-person-photo"
-                    priority={person.name === "Tim"}
-                  />
-                </div>
-                <p className="about-eyebrow">{person.role}</p>
-                <h2>Hi, I&apos;m {person.name}.</h2>
-                <p>{person.bio}</p>
-              </Reveal>
-            ))}
+      <section className="bm-who bm-who-long" data-screen-label="People">
+        <Heading text={homepageData.people.headline} />
+        <div className="bm-duo">
+          {team.map((p) => (
+            <figure key={p.name}>
+              <div className="bm-photo">
+                <CroppedPhoto person={p.name === "Tara" ? "tara" : "tim"} alt={`${p.name}, ${p.role} of Beyond Marketing`} vw={[90, 28]} />
+              </div>
+              <figcaption><span className="bm-pill">{p.role}</span><h3>{p.name}</h3><p>{p.bio}</p></figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+
+      <section className="bm-violet" data-screen-label="Philosophy">
+        <div className="bm-pitch bm-pitch-service">
+          <Heading text={philosophy.heading} />
+          <div className="bm-lead">{philosophy.paragraphs.map((p) => <p key={p}>{p}</p>)}</div>
+        </div>
+      </section>
+
+      <section className="bm-pair" data-screen-label="Who we work with">
+        {[workWith, wontDo].map((col) => (
+          <div key={col.heading}>
+            <Heading text={col.heading} />
+            {col.paragraphs.map((p) => <p key={p}>{p}</p>)}
           </div>
-        </div>
+        ))}
       </section>
 
-      <section className="section about-philosophy">
-        <div className="wrap" style={{ maxWidth: 780 }}>
-          <Reveal><h2>{philosophy.heading}</h2></Reveal>
-          <Reveal className="about-take">
-            {philosophy.paragraphs.map((p, i) => <p key={i}>{p}</p>)}
-          </Reveal>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="wrap about-split">
-          <Reveal className="about-split-col">
-            <h2>{workWith.heading}</h2>
-            {workWith.paragraphs.map((p, i) => <p key={i}>{p}</p>)}
-          </Reveal>
-          <Reveal className="about-split-col about-wont">
-            <h2>{wontDo.heading}</h2>
-            {wontDo.paragraphs.map((p, i) => <p key={i}>{p}</p>)}
-          </Reveal>
-        </div>
-      </section>
-
-      <Contact />
+      <Closing />
 
       <JsonLd data={breadcrumbSchema([{ name: "Home", url: site.url }, { name: "About", url: `${site.url}/about` }])} />
       <JsonLd data={personSchema({ name: "Tim", jobTitle: "Co-Founder", url: `${site.url}/about` })} />
-    </>
+    </div>
   );
 }

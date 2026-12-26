@@ -7,13 +7,9 @@ import { getServicePage, relatedServices, type ServiceSlug } from "@/lib/service
 import { site } from "@/lib/site";
 import Closing from "./Closing";
 import Heading from "./Heading";
+import Hero from "./Hero";
 import { DiagonalArrow } from "./Icons";
 import Questions from "./Questions";
-
-/** Stops hyphenated words such as "first-time" splitting across lines. */
-function unbroken(text: string) {
-  return text.split(/(\S+-\S+)/).map((part, i) => (i % 2 ? <span className="bm-nobr" key={i}>{part}</span> : part));
-}
 
 /** Turns [text](https://...) into a link, for source notes. */
 function withLinks(text: string) {
@@ -27,19 +23,13 @@ function withLinks(text: string) {
 export default function ServicePage({ slug }: { slug: ServiceSlug }) {
   const { content, schemaName, breadcrumb } = getServicePage(slug);
   const { meta, hero, introHeading, intro, benefits, ways, guarantee, faq } = content;
-  const headlineLength = (hero.titlePre + hero.titleHighlight + hero.titlePost).length;
   const titled = benefits.items.some((b) => b.title);
 
   return (
     <div className="bm bm-page">
-      <section className={`bm-hero bm-hero-service bm-violet${headlineLength < 50 ? " short" : ""}`} data-screen-label={hero.label}>
-        <p className="bm-pill">{hero.label}</p>
-        <h1>{unbroken(hero.titlePre)} <em>{hero.titleHighlight}</em>{hero.titlePost}</h1>
-        <p className="bm-lead">{hero.sub}</p>
-        <div className="bm-acts">
-          <CtaLink className="bm-btn" href="/strategy-session" label="contact_cta" location="hero">{homepageData.closing.ctaText}</CtaLink>
-        </div>
-      </section>
+      <Hero label={hero.label} pill={hero.label} titlePre={hero.titlePre} titleHighlight={hero.titleHighlight} titlePost={hero.titlePost} sub={hero.sub}>
+        <CtaLink className="bm-btn" href="/strategy-session" label="contact_cta" location="hero">{homepageData.closing.ctaText}</CtaLink>
+      </Hero>
 
       <section data-screen-label={`${breadcrumb} intro`}>
         <div className="bm-pitch bm-pitch-service">

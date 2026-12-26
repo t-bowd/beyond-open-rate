@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import PageHero from "@/components/PageHero";
+import Hero from "@/components/bm/Hero";
 
 export const metadata: Metadata = {
-  title: "Website Terms of Use | Beyond Marketing",
+  title: "Website Terms of Use",
   description: "The terms that govern your use of the Beyond Marketing website.",
   alternates: { canonical: "/terms-of-use" },
 };
@@ -12,15 +12,11 @@ export default function TermsOfUse() {
   const updated = "22 October 2026";
 
   return (
-    <>
-      <PageHero
-        label="Terms of Use"
-        title="Terms of Use"
-        sub="The terms that apply when you use our website."
-      />
+    <div className="bm bm-page">
+      <Hero slim label="Terms of Use" titlePre="Terms of Use" sub="The terms that apply when you use our website." />
 
-      <section className="section">
-        <div className="wrap prose" style={{ maxWidth: 740 }}>
+      <section>
+        <div className="bm-text">
           <p><em>Last updated: {updated}</em></p>
 
           <h2>1. About these Terms</h2>
@@ -105,6 +101,6 @@ export default function TermsOfUse() {
           </p>
         </div>
       </section>
-    </>
+    </div>
   );
 }

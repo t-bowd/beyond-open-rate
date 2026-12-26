@@ -759,6 +759,7 @@ export default defineConfig({
               { type: "string", name: "sub", label: "Subheadline", ui: { component: "textarea" } },
             ],
           },
+          { type: "string", name: "introHeading", label: "Intro heading (new line = line break)", ui: { component: "textarea" } },
           {
             type: "string",
             name: "intro",
@@ -775,14 +776,13 @@ export default defineConfig({
             fields: [
               { type: "string", name: "role", label: "Role" },
               { type: "string", name: "name", label: "Name" },
-              { type: "image", name: "photo", label: "Photo" },
               { type: "string", name: "bio", label: "Bio", ui: { component: "textarea" } },
             ],
           },
           {
             type: "object",
             name: "philosophy",
-            label: "Our Take on Email",
+            label: "Our Take on Marketing",
             fields: [
               { type: "string", name: "heading", label: "Heading" },
               { type: "string", name: "paragraphs", label: "Paragraphs", list: true, ui: { component: "textarea" } },

@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Reveal from "@/components/Reveal";
-import ArrowIcon from "@/components/ArrowIcon";
-import Contact from "@/components/Contact";
-import PageHero from "@/components/PageHero";
+import Closing from "@/components/bm/Closing";
+import Heading from "@/components/bm/Heading";
+import Hero from "@/components/bm/Hero";
 import { JsonLd, breadcrumbSchema } from "@/lib/jsonld";
 import { site } from "@/lib/site";
 
@@ -21,37 +20,33 @@ const tools = [
     description:
       "Ten quick questions on your current setup. We score where you are and give you a tailored set of next moves.",
     cta: "Take the audit",
-    icon: "✦",
   },
 ];
 
 export default function ToolsPage() {
   return (
-    <>
-      <PageHero
+    <div className="bm bm-page">
+      <Hero
         label="Tools"
-        title={<><span className="highlight">Tools</span> to improve your email program.</>}
+        pill="Tools"
+        titleHighlight="Tools"
+        titlePost=" to improve your email program."
         sub="Practical diagnostics that show you where your email program stands, and what to actually do about it."
       />
 
-      <section className="section">
-        <div className="wrap" style={{ maxWidth: 900 }}>
-          <div className="tool-grid">
-            {tools.map((t) => (
-              <Reveal key={t.slug} className="tool-card">
-                <span className="tool-icon" aria-hidden="true">{t.icon}</span>
-                <h2>{t.title}</h2>
-                <p>{t.description}</p>
-                <Link href={`/tools/${t.slug}`} className="btn btn-primary btn-arrow">
-                  {t.cta} <ArrowIcon />
-                </Link>
-              </Reveal>
-            ))}
+      {tools.map((t) => (
+        <section key={t.slug} data-screen-label={t.title}>
+          <div className="bm-pitch bm-pitch-service">
+            <Heading text={t.title} />
+            <div className="bm-lead">
+              <p>{t.description}</p>
+              <div className="bm-acts bm-acts-left"><Link href={`/tools/${t.slug}`} className="bm-btn">{t.cta}</Link></div>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      ))}
 
-      <Contact />
+      <Closing />
 
       <JsonLd
         data={breadcrumbSchema([
@@ -59,6 +54,6 @@ export default function ToolsPage() {
           { name: "Tools", url: `${site.url}/tools` },
         ])}
       />
-    </>
+    </div>
   );
 }

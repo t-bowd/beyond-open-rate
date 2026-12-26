@@ -9,7 +9,6 @@ import {
   timelineOptions,
 } from "@/lib/quiz/strategy-session";
 import { track } from "@/lib/analytics";
-import ArrowIcon from "@/components/ArrowIcon";
 
 const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const STEP_IDS = [
@@ -177,22 +176,13 @@ export default function StrategySession() {
     <div className="quiz strategy-quiz">
       {phase === "intro" && (
         <div className="quiz-card strategy-intro">
-          <span className="strategy-wave" aria-hidden="true">👋</span>
-  
-          <h1 className="strategy-headline">Free 30-minute strategy session (valued at $500)</h1>
+          <h1 className="strategy-headline">Free 30-minute strategy session</h1>
           <p className="strategy-sub">
             If you’re serious about finding out where your email program is costing you money, then this session is for you. No obligation, 100% free, PLUS strategies to implement first.
-<br /><br />
-Session availability is limited, claim yours now or join the waitlist.
-
           </p>
-          <button className="btn btn-primary btn-lg btn-arrow" onClick={start}>
+          <button className="bm-btn" onClick={start}>
             Get started
-            <ArrowIcon />
           </button>
-          <p className="audit-note-stars">
-            {/*<span aria-hidden="true">★★★★★</span> 5.0 stars from 100 reviews*/}
-          </p>
         </div>
       )}
 
@@ -375,11 +365,11 @@ Session availability is limited, claim yours now or join the waitlist.
             {serverError && <p className="form-error" role="alert">{serverError}</p>}
 
             <div className="quiz-actions">
-              <button className="btn btn-ghost" onClick={back} disabled={phase === "submitting"}>
+              <button className="bm-back" onClick={back} disabled={phase === "submitting"}>
                 ← Back
               </button>
               <button
-                className="btn btn-primary btn-lg"
+                className="bm-btn"
                 onClick={next}
                 disabled={!canAdvance || phase === "submitting"}
               >

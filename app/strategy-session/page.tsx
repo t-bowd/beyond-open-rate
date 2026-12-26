@@ -11,12 +11,12 @@ export const metadata: Metadata = {
 
 export default function StrategySessionPage() {
   return (
-    <section className="section strategy-session-section" data-screen-label="Strategy session">
-      <div className="wrap" style={{ maxWidth: 640 }}>
+    <div className="bm bm-page">
+      <section className="bm-quiz bm-quiz-page" data-screen-label="Strategy session">
         <Suspense fallback={null}>
           <StrategySession />
         </Suspense>
-      </div>
-    </section>
+      </section>
+    </div>
   );
 }

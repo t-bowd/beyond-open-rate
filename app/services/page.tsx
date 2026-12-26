@@ -1,56 +1,35 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import Reveal from "@/components/Reveal";
-import ArrowIcon from "@/components/ArrowIcon";
-import Contact from "@/components/Contact";
-import PageHero from "@/components/PageHero";
+import CtaLink from "@/components/CtaLink";
+import Channels from "@/components/bm/Channels";
+import Closing from "@/components/bm/Closing";
+import Hero from "@/components/bm/Hero";
+import Steps from "@/components/bm/Steps";
 import { JsonLd, breadcrumbSchema } from "@/lib/jsonld";
 import homepageData from "@/content/homepage/homepage.json";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Email marketing services, Australia",
+  title: "Digital marketing services, Australia",
   description:
-    "Full-service email marketing for Australian businesses. Lifecycle automation, Klaviyo, campaign management, copy, deliverability, and reporting, end to end.",
+    "SEO, organic social, paid social, landing pages and email for Australian businesses. Planned together and measured against revenue. Start with one channel or run all five.",
   alternates: { canonical: "/services" },
 };
 
 export default function ServicesPage() {
   return (
-    <>
-      <PageHero
+    <div className="bm bm-page">
+      <Hero
         label="Services"
-        title={<>There's revenue sitting in your email list right now. <span className="highlight">The question is whether you're getting it</span>.</>}
-        sub="From one-off audits to full lifecycle management: we specialise in finding what's been missing and making sure it doesn't stay that way."
-        actions={
-          <>
-            <Link href="/strategy-session" className="btn btn-primary btn-lg btn-arrow">
-              Claim your free strategy session <ArrowIcon />
-            </Link>
-            <Link href="#services" className="btn btn-ghost btn-lg">
-              Explore our services
-            </Link>
-          </>
-        }
-      />
-
-      <section className="section" id="services">
-        <div className="wrap">
-          <ul className="svc-grid" style={{ listStyle: "none", margin: 0, padding: 0 }}>
-            {homepageData.services.items.map((s) => (
-              <Reveal as="li" key={s.href}>
-                <Link href={s.href} className="svc-card svc-card-linked">
-                  <h2 className="svc-card-title">{s.name}</h2>
-                  <p>{s.body}</p>
-                  <span className="svc-card-link">Learn more →</span>
-                </Link>
-              </Reveal>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <Contact />
+        pill="Services"
+        titlePre="Five channels."
+        titleHighlight="One plan."
+        sub="SEO, organic social, paid social, landing pages and email, planned together and measured against revenue. Start with the one or two that will make the biggest difference."
+      >
+        <CtaLink className="bm-btn" href="/strategy-session" label="contact_cta" location="hero">{homepageData.closing.ctaText}</CtaLink>
+      </Hero>
+      <Channels />
+      <Steps />
+      <Closing />
 
       <JsonLd
         data={breadcrumbSchema([
@@ -58,6 +37,6 @@ export default function ServicesPage() {
           { name: "Services", url: `${site.url}/services` },
         ])}
       />
-    </>
+    </div>
   );
 }

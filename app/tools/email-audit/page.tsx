@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import EmailAudit from "@/components/quiz/EmailAudit";
-import Faq from "@/components/Faq";
-import PageHero from "@/components/PageHero";
+import Hero from "@/components/bm/Hero";
+import Questions from "@/components/bm/Questions";
 import { JsonLd, breadcrumbSchema, faqSchema } from "@/lib/jsonld";
 import { site } from "@/lib/site";
 
@@ -37,41 +37,30 @@ export default function EmailAuditPage() {
     "@type": "HowTo",
     name: "Audit your email marketing program",
     description:
-      "A nine-question self-assessment that scores your email program and returns a tailored set of next moves.",
+      "A ten-question self-assessment that scores your email program and returns a tailored set of next moves.",
     totalTime: "PT3M",
     step: [
-      { "@type": "HowToStep", position: 1, name: "Answer nine questions on your current setup, platform, and flows" },
+      { "@type": "HowToStep", position: 1, name: "Answer ten questions on your current setup, platform, and flows" },
       { "@type": "HowToStep", position: 2, name: "Enter your email to receive your scored results" },
       { "@type": "HowToStep", position: 3, name: "Get a personalised list of next-move recommendations" },
     ],
   };
 
   return (
-    <>
-      <PageHero
+    <div className="bm bm-page">
+      <Hero
         label="Email audit"
-        title={<>Revenue killing email marketing <span className="highlight">secrets exposed</span></>}
-        sub={<>
-          What marketing agencies won't tell you...and it's slowly killing your revenue.{" "}
- Unlock instant expert recommendations with this free audit - just answer 10 quick questions.
-
-        </>}
+        pill="Free email audit"
+        titlePre="Revenue killing email marketing"
+        titleHighlight="secrets exposed"
+        sub="What marketing agencies won't tell you... and it's slowly killing your revenue. Unlock instant expert recommendations with this free audit. Answer 10 quick questions."
       />
 
-      <section className="section">
-        <div className="wrap" style={{ maxWidth: 720 }}>
-          <EmailAudit />
-        </div>
+      <section className="bm-quiz" data-screen-label="Audit quiz">
+        <EmailAudit />
       </section>
 
-      <section className="section">
-        <div className="wrap" style={{ maxWidth: 720 }}>
-          <div className="section-head">
-            <h2>How it works</h2>
-          </div>
-          <Faq items={faqs} standalone={false} />
-        </div>
-      </section>
+      <Questions heading="How it works" items={faqs} />
 
       <JsonLd data={howTo} />
       <JsonLd data={faqSchema(faqs)} />
@@ -82,6 +71,6 @@ export default function EmailAuditPage() {
           { name: "Email audit", url: `${site.url}/tools/email-audit` },
         ])}
       />
-    </>
+    </div>
   );
 }

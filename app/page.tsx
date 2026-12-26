@@ -1,7 +1,7 @@
-import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import CtaLink from "@/components/CtaLink";
+import Channels from "@/components/bm/Channels";
 import Closing from "@/components/bm/Closing";
 import CroppedPhoto from "@/components/bm/CroppedPhoto";
 import DisplayText from "@/components/bm/DisplayText";
@@ -9,10 +9,11 @@ import Heading from "@/components/bm/Heading";
 import { DiagonalArrow } from "@/components/bm/Icons";
 import JargonList from "@/components/bm/JargonList";
 import Questions from "@/components/bm/Questions";
+import Steps from "@/components/bm/Steps";
 import { JsonLd, faqSchema } from "@/lib/jsonld";
 import homepageData from "@/content/homepage/homepage.json";
 
-const { hero, problem, services, translated, howWeWork, promises, people, questions, articles } = homepageData;
+const { hero, problem, translated, promises, people, questions, articles } = homepageData;
 
 export const metadata: Metadata = {
   title: "Beyond Marketing — Full-funnel digital marketing agency, Australia",
@@ -50,34 +51,14 @@ export default function Page() {
         </div>
       </section>
 
-      <section className="bm-serv" id="services" data-screen-label="Services">
-        <Heading text={services.headline} />
-        <ul className="bm-stairs">
-          {services.items.map((s, i) => (
-            <li key={s.href}>
-              <Link href={s.href} style={{ "--i": i } as CSSProperties}>
-                <h3><span>{s.lead}</span> {s.name}</h3>
-                <p>{s.body}</p>
-                <DiagonalArrow />
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <Channels />
 
       <section className="bm-trans bm-black" data-screen-label="Agency talk translated">
         <Heading text={translated.headline} />
         <JargonList items={translated.items} />
       </section>
 
-      <section className="bm-steps" id="work" data-screen-label="How we work">
-        <Heading text={howWeWork.headline} />
-        <ol>
-          {howWeWork.steps.map((s, i) => (
-            <li key={s.label}><b aria-hidden="true">{i + 1}</b><h3>{s.label}</h3><p>{s.body}</p></li>
-          ))}
-        </ol>
-      </section>
+      <Steps />
 
       <section className="bm-prom bm-violet" data-screen-label="Promises">
         <Heading text={promises.headline} />

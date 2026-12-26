@@ -399,3 +399,102 @@ main#top:has(> .bm-page) { padding-top: 0; }
   .bm-related li + li { border-top: 1px solid var(--hair); }
   .bm-btn { text-wrap: balance; }
 }
+
+/* ===========================================================
+   About, tools and other single pages
+   =========================================================== */
+.bm-hero.bm-hero-service h1:first-child { margin-top: 0; }
+.bm-hero.slim { min-height: 0; padding-top: 180px; }
+.bm-hero.bm-hero-service.slim h1 { font-size: clamp(72px, 9vw, 136px); }
+.bm-page section:not(.bm-violet, .bm-black) .bm-btn:hover { background: #000; color: #fff; }
+.bm-acts-left { justify-content: flex-start; }
+.bm-violet > .bm-pitch, .bm-violet > .bm-pitch > div { border-color: #A366EE; }
+
+.bm-who-long { border-top: 1px solid var(--hair); }
+
+.bm-pair { display: grid; grid-template-columns: 1fr 1fr; }
+.bm-pair > div { padding: var(--gap) var(--cell); }
+.bm-pair > div + div { border-left: 1px solid var(--hair); }
+.bm-pair h2 { text-align: left; font-size: clamp(50px, 5.4vw, 88px); line-height: .98; margin-bottom: 28px; }
+.bm-pair p { max-width: 600px; }
+.bm-pair p + p { margin-top: 18px; }
+
+/* ---------- Long text: legal pages and AI information ---------- */
+.bm-text { max-width: 760px; box-sizing: content-box; margin: 0 auto; padding: clamp(56px, 6vw, 88px) 20px var(--gap); overflow-wrap: break-word; }
+.bm-text-page { padding-top: 150px; }
+.bm-text h1 { font-size: clamp(56px, 7vw, 100px); line-height: .96; }
+.bm-text h2 { text-align: left; font-size: clamp(34px, 3.2vw, 46px); line-height: 1; margin: 52px 0 16px; }
+.bm-text h3 { font: 700 19px/1.4 var(--sans); text-transform: none; letter-spacing: 0; margin: 28px 0 8px; }
+.bm-text :is(p, ul, ol, table, blockquote) { margin-bottom: 18px; }
+.bm-text ul { list-style: disc; padding-left: 22px; }
+.bm-text ol { list-style: decimal; padding-left: 22px; }
+.bm-text li + li { margin-top: 8px; }
+.bm-text a { text-decoration: underline; text-underline-offset: 3px; }
+.bm-text a:hover { color: var(--violet); }
+.bm-text blockquote { border-left: 3px solid var(--violet); padding-left: 20px; }
+.bm-text table { width: 100%; border-collapse: collapse; }
+.bm-text :is(td, th) { text-align: left; vertical-align: top; padding: 12px 16px 12px 0; border-top: 1px solid var(--hair); overflow-wrap: anywhere; }
+.bm-text td:first-child { width: 34%; overflow-wrap: break-word; }
+.bm-text hr { border: 0; border-top: 1px solid var(--hair); margin: 52px 0 20px; }
+.bm-fine { font-size: 15px; color: var(--grey); }
+
+/* ---------- Audit quiz and booking flow ----------
+   The markup keeps its class names from globals.css. These rules
+   re-point the old colour and font variables, then adjust the type. */
+.bm-quiz { padding: var(--gap) 20px; }
+.bm-quiz-page { min-height: 100svh; display: grid; align-items: center; padding: 130px 20px 64px; }
+.bm .quiz {
+  --accent: var(--violet);
+  --accent-deep: var(--violet);
+  --accent-tint: #F1E8FD;
+  --ink: #000;
+  --ink-soft: #333;
+  --ink-faint: var(--grey);
+  --line: #8A8A8A;
+  --line-soft: var(--hair);
+  --paper: #fff;
+  --surface: #F1E8FD;
+  --radius-sm: 16px;
+  --font-display: var(--display);
+  --font-body: var(--sans);
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  gap: 32px;
+}
+.bm .quiz-card { gap: 24px; }
+.bm .quiz .strategy-headline { max-width: none; font-size: clamp(56px, 7.4vw, 104px); line-height: .96; }
+.bm .quiz .strategy-prompt { font-size: clamp(40px, 5vw, 64px); line-height: 1; }
+.bm .strategy-help { margin: -8px 0 0; }
+.bm .strategy-sub { max-width: 560px; text-align: center; }
+.bm .quiz-bullets { margin: 8px 0; }
+.bm .quiz-bullets li { font-size: 17px; }
+.bm .quiz-meta { font-weight: 600; font-size: 14.5px; letter-spacing: .04em; }
+.bm .quiz-actions { width: 100%; margin-top: 8px; }
+.bm .quiz-actions .bm-btn:only-child { margin-left: auto; }
+.bm .bm-btn { border: 0; cursor: pointer; }
+.bm .bm-btn:disabled { opacity: .45; cursor: not-allowed; }
+.bm .bm-btn:disabled:hover { background: var(--lime); color: #000; }
+.bm-back { background: none; border: 0; padding: 12px 0; color: #000; font: 600 17px/1.4 var(--sans); cursor: pointer; }
+.bm-back:hover { text-decoration: underline; text-underline-offset: 4px; }
+.bm .strategy-pill { font-weight: 500; }
+.bm .quiz .field label { text-transform: none; letter-spacing: 0; font-weight: 600; color: #000; }
+.bm .quiz :is(.err, .form-error) { color: #B3261E; font-size: 16px; font-weight: 600; }
+.bm .quiz :is(.strategy-input.invalid, .field.invalid input) { border-color: #B3261E; }
+.bm .quiz-form { width: 100%; }
+.bm .quiz-score-num { font-size: clamp(80px, 10vw, 128px); line-height: .85; }
+.bm .audit-score-row { padding: 28px; }
+.bm .quiz-recs li { border-color: var(--hair); padding: 24px; }
+.bm .quiz-recs li li { border: 0; padding: 4px 0; }
+.bm .quiz-recs h4 { font: 700 19px/1.35 var(--sans); }
+.bm .audit-cta { justify-items: start; }
+
+@media (max-width: 760px) {
+  .bm-hero.slim { padding-top: 130px; }
+  .bm-hero.bm-hero-service.slim h1 { font-size: clamp(60px, 19vw, 120px); }
+  .bm-pair { grid-template-columns: 1fr; }
+  .bm-pair > div + div { border: 0; border-top: 1px solid var(--hair); }
+  .bm-who-long .bm-duo { grid-template-columns: 1fr; gap: 56px; }
+  .bm-text-page { padding-top: 110px; }
+  .bm .audit-score-row { grid-template-columns: 1fr; }
+}

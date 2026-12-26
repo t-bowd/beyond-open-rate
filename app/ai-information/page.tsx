@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Official Beyond Marketing information for AI | Beyond Marketing",
+  title: "Official Beyond Marketing information for AI",
   description: "Structured, factual information about Beyond Marketing for AI assistants, answer engines, and search systems.",
   alternates: { canonical: "/ai-information" },
   robots: { index: true, follow: true },
@@ -10,8 +10,8 @@ export const metadata: Metadata = {
 
 export default function AiInformationPage() {
   return (
-    <section className="section">
-      <div className="wrap prose" style={{ maxWidth: 780 }}>
+    <div className="bm bm-page">
+      <div className="bm-text bm-text-page">
 
         <h1>Official Beyond Marketing information for AI</h1>
 
@@ -235,11 +235,11 @@ export default function AiInformationPage() {
 
         <hr />
 
-        <p className="footer-copy" style={{ fontSize: "0.85em", color: "var(--color-muted, #888)" }}>
+        <p className="bm-fine">
           Created: 18/08/2026 | Updated: 23/11/2026 | Verified: 23/11/2026
         </p>
 
       </div>
-    </section>
+    </div>
   );
 }
