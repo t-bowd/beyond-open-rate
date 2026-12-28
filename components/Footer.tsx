@@ -36,7 +36,7 @@ export default function Footer() {
             <a href={`mailto:${site.email}`}>{site.email}</a>
           </p>
         </div>
-        <Column heading="Services" links={[...serviceLinks, { href: "/services", label: "All services" }]} />
+        <Column heading="Services" links={serviceLinks} />
         <Column heading="Beyond Marketing" links={companyLinks} />
         <div>
           <h3>Follow</h3>

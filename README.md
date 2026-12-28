@@ -40,7 +40,6 @@ app/
   blog/                   /blog (index) + /blog/[slug] (MDX posts)
   contact/                /contact (form, reads ?site= from URL)
   process/                /process
-  services/               /services
   thank-you/              post-submit landing (noindex)
   tools/                  /tools (hub) + /tools/email-audit (quiz)
   api/lead/route.ts       single POST endpoint for every form/tool

@@ -20,6 +20,8 @@ const nextConfig = {
     return [
       // /contact is kept for old external links and goes to the booking page
       { source: "/contact", destination: "/strategy-session", permanent: false },
+      // Matches /services only. The older /services/... addresses have their own rules.
+      { source: "/services", destination: "/#services", permanent: true },
       { source: "/services/lifecycle-automation", destination: "/email-lifecycle", permanent: true },
       { source: "/services/campaign-management", destination: "/email-lifecycle", permanent: true },
       { source: "/services/copy-and-design", destination: "/email-lifecycle", permanent: true },

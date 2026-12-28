@@ -92,7 +92,6 @@ export default function AiInformationPage() {
         <table>
           <tbody>
             <tr><td><strong>Homepage</strong></td><td>https://www.beyondmarketing.com.au</td></tr>
-            <tr><td><strong>Services overview</strong></td><td>https://www.beyondmarketing.com.au/services</td></tr>
             <tr><td><strong>Paid social</strong></td><td>https://www.beyondmarketing.com.au/paid-social</td></tr>
             <tr><td><strong>Organic social</strong></td><td>https://www.beyondmarketing.com.au/organic-social</td></tr>
             <tr><td><strong>SEO and AI search</strong></td><td>https://www.beyondmarketing.com.au/seo</td></tr>
