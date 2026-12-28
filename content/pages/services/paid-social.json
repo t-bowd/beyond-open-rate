@@ -1,13 +1,13 @@
 {
   "meta": {
     "title": "Paid Social Advertising — Beyond Marketing, Australia",
-    "description": "Paid social campaigns built around the funnel behind them, so traffic turns into customers and customers come back. Strategy, creative and campaign management."
+    "description": "Paid social campaigns built around the whole customer journey, so traffic turns into customers and customers come back. Strategy, creative and campaign management."
   },
   "hero": {
     "titlePre": "Is your ad spend making you money or",
     "titleHighlight": "feeding the algorithm",
     "titlePost": "?",
-    "sub": "Paid social campaigns built around the funnel behind it, so traffic turns into customers, and customers come back."
+    "sub": "Paid social campaigns built around the whole customer journey, so traffic turns into customers, and customers come back."
   },
   "introHeading": "Most businesses running paid social are paying for attention they can't keep.",
   "intro": [
@@ -18,7 +18,7 @@
   "guarantee": {
     "eyebrow": "Our commitment",
     "headline": "You own everything, always.",
-    "body": "Your ad accounts, audiences and data stay with you. If we ever part ways, everything we built is yours. No lock-in.",
+    "body": "Your ad accounts, audiences and data stay with you. If we ever part ways, everything we built is yours. We don't gatekeep.",
     "ctaText": "Book your free session",
     "ctaHref": "/strategy-session"
   },
@@ -39,7 +39,7 @@
       },
       {
         "title": "Ad copy and creative direction written to sell",
-        "body": "Using the same direct-response approach that drives our email programs."
+        "body": "Every ad gives people a clear reason to click, and a clear next step."
       },
       {
         "title": "Campaigns connected to your landing pages and email",
@@ -55,7 +55,7 @@
       },
       {
         "title": "Monthly reporting tied to revenue and cost per acquisition",
-        "body": "You see what each dollar returned, not how many people liked a post."
+        "body": "You see what each dollar returned, and where to put the next one."
       }
     ],
     "ctaText": "",
@@ -72,7 +72,7 @@
     },
     {
       "q": "How much do we need to spend on ads?",
-      "a": "It depends on your goals, margins and what a customer is worth to you. We'll recommend a starting budget in your strategy session, and if paid social isn't the right move yet, we'll tell you."
+      "a": "It depends on your goals, margins and what a customer is worth to you. We'll recommend a starting budget when we scope your requirements, and if paid social isn't the right move yet, we'll tell you."
     },
     {
       "q": "How long before we see results?",
@@ -84,7 +84,7 @@
     },
     {
       "q": "Can you run our ads without touching email or landing pages?",
-      "a": "Yes. If your landing page or follow-up is where the money's leaking, though, you'll hear it from us, because fixing it makes your ad spend go further."
+      "a": "Yes, but a strong landing page is critical to campaign success. If your landing page or follow-up is losing you money, we'll harp on about it. Fixing it is crucial for making your ad spend go further."
     }
   ]
 }

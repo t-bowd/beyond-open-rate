@@ -81,16 +81,16 @@
     "headline": "How it works\nwith us",
     "steps": [
       {
-        "label": "Find the leaks",
+        "label": "Find the gaps",
         "body": "We start with your goals and where you’re leaving money on the table, before you spend another cent on attention."
       },
       {
         "label": "Plan what fits",
-        "body": "You won’t need every channel. We recommend what will pay off at your stage and tell you what to skip."
+        "body": "You might not need every channel. We recommend what will pay off at your stage and tell you what to skip."
       },
       {
         "label": "Run it, measure it, fix it",
-        "body": "Every channel reports against revenue. If something’s underperforming, you’ll hear it from us first."
+        "body": "Our full-funnel approach means every channel works together, from first click to repeat sale, and reports against revenue. If something’s underperforming, you’ll hear it from us first."
       }
     ]
   },
@@ -99,13 +99,13 @@
     "items": [
       {
         "tag": "Email retainers",
-        "title": "Better results in 90 days, or we work for free",
-        "body": "We’ll beat your current email benchmarks within 90 days, or work for free until we do."
+        "title": "Better results in 90 days, or we work for free*",
+        "body": "We’ll beat your current email benchmarks within 90 days, or work for free until we do*."
       },
       {
         "tag": "Paid social",
         "title": "You own everything, always",
-        "body": "Your ad accounts, audiences and data stay with you. No lock-in."
+        "body": "Your ad accounts, audiences and data stay with you. We don’t gatekeep."
       },
       {
         "tag": "SEO",
@@ -114,24 +114,24 @@
       },
       {
         "tag": "Reporting",
-        "title": "No padding",
-        "body": "You’ll see what your marketing brought in, not how many people liked a post."
+        "title": "No fluff",
+        "body": "You’ll see what your marketing brought in, and where the opportunities lie, so you know what’s next."
       }
     ]
   },
   "people": {
     "headline": "Meet\nthe founders",
-    "intro": "Big agencies win you over, then hand you over. Here, the people who plan your strategy stay across the work.",
+    "intro": "Big agencies win you over, then hand you over. Here, the people who plan your strategy stay across your work.",
     "tim": {
       "role": "Co-founder",
       "name": "Tim",
-      "bio": "Over 15 years in email and CRM, at companies from fast-growing start-ups to some of the largest consumer brands in the world.",
+      "bio": "Over 15 years in email and CRM, working with leading agencies and companies, from fast-growing start-ups to some of the largest consumer brands in the world. He’s seen what works, and what doesn’t.",
       "photoAlt": "Tim, co-founder, leaning on the back of a chair"
     },
     "tara": {
       "role": "Co-founder",
       "name": "Tara",
-      "bio": "Creative, marketing and senior leadership roles across health, education, hospitality and entertainment. Hard to impress with surface-level metrics.",
+      "bio": "Creative, marketing and senior leadership roles across advertising, entertainment, hospitality, education and health. Hard to impress with surface-level metrics.",
       "photoAlt": "Tara, co-founder, looking at the camera"
     }
   },
@@ -144,11 +144,11 @@
       },
       {
         "q": "Can you run one channel on its own?",
-        "a": "Yes. We’ll also tell you if another part of your funnel is wasting that spend."
+        "a": "Yes. But if something else is costing you sales, like a slow website or no follow-up emails, we’ll tell you, so you’re not paying for clicks that go nowhere."
       },
       {
         "q": "Which platforms do you work with?",
-        "a": "All the major ad, social and email platforms, plus newer specialists. How it’s set up matters more than which one you pick."
+        "a": "All the major search, social, ad and email platforms. If you already have a setup, we’ll work with it. If you’re still choosing, we’ll recommend what suits your business, because the platform matters and so does how it’s set up."
       },
       {
         "q": "Do you only work with ecommerce?",
@@ -156,12 +156,12 @@
       },
       {
         "q": "How are you priced?",
-        "a": "A flat fee based on scope, or monthly for retainers. Book a free session and we’ll scope it with you."
+        "a": "Every quote is tailored to your business and your goals. Depending on your requirements, it’ll either be a flat-fee project or a monthly retainer. Book a free session and we’ll scope it with you."
       }
     ]
   },
   "articles": {
-    "headline": "Free advice",
+    "headline": "Free sh*t",
     "items": [
       {
         "tag": "Email",
@@ -184,8 +184,8 @@
     ]
   },
   "closing": {
-    "headline": "30 minutes.\nStraight answers.",
-    "body": "Book a free strategy session. We’ll look at where your marketing stands and tell you what we’d fix first.",
+    "headline": "30 minutes.\nStraight talk.",
+    "body": "Book a free strategy session. We’ll look at where your marketing stands and tell you what we’d do first.",
     "ctaText": "Book a free session"
   },
   "splitOffer": {
@@ -249,8 +249,8 @@
   },
   "guarantee": {
     "eyebrow": "Our commitment",
-    "headline": "Results guaranteed or we'll work for free.",
-    "body": "We don't do vanity metrics, because vanity metrics don't pay salaries. We'll beat your current benchmarks within 90 days, or we'll work for free until we do.",
+    "headline": "Results guaranteed or we'll work for free*.",
+    "body": "We don't do vanity metrics, because vanity metrics don't pay. We'll beat your current benchmarks within 90 days, or we'll work for free until we do*.",
     "ctaText": "Book your free session",
     "ctaHref": "/strategy-session"
   },

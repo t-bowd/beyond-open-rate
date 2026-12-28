@@ -770,18 +770,6 @@ export default defineConfig({
           },
           {
             type: "object",
-            name: "team",
-            label: "Team Members",
-            list: true,
-            ui: { itemProps: (item) => ({ label: item?.name ?? "Person" }) },
-            fields: [
-              { type: "string", name: "role", label: "Role" },
-              { type: "string", name: "name", label: "Name" },
-              { type: "string", name: "bio", label: "Bio", ui: { component: "textarea" } },
-            ],
-          },
-          {
-            type: "object",
             name: "philosophy",
             label: "Our Take on Marketing",
             fields: [

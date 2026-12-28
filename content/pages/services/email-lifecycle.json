@@ -6,7 +6,7 @@
   "hero": {
     "titlePre": "Your emails",
     "titleHighlight": "owe you money",
-    "titlePost": "",
+    "titlePost": ".",
     "sub": "The money in your email program isn't going to find itself. We make it simpler, faster and genuinely profitable."
   },
   "introHeading": "You already know email is supposed to be your highest-returning channel.",
@@ -18,8 +18,8 @@
   ],
   "guarantee": {
     "eyebrow": "Our retainer promise",
-    "headline": "Results guaranteed or we'll work for free.",
-    "body": "We don't do vanity metrics, because vanity metrics don't pay salaries. We'll beat your current email benchmarks within 90 days, or we'll work for free until we do.",
+    "headline": "Results guaranteed or we'll work for free*.",
+    "body": "We don't do vanity metrics, because vanity metrics don't pay. We'll beat your current email benchmarks within 90 days, or we'll work for free until we do*.",
     "ctaText": "Book your free session",
     "ctaHref": "/strategy-session"
   },
@@ -59,11 +59,11 @@
     "items": [
       {
         "title": "Ongoing",
-        "body": "Full lifecycle email management for one flat monthly fee: flows, campaigns, copy, design, deliverability and reporting. You also get a monthly strategy call."
+        "body": "Full lifecycle email management for a monthly fee: flows, campaigns, copy, design, deliverability and reporting. You also get a monthly strategy call to keep your email on track with your business goals."
       },
       {
         "title": "One-off project",
-        "body": "The flows your business needs, such as welcome, abandoned cart, post-purchase and win-back, built, tested and handed over. Most projects take three to four weeks from kickoff, and you own everything we build."
+        "body": "A platform migration or setup, or the flows your business needs, such as welcome, abandoned cart, post-purchase and win-back. Built, tested and handed over, and you own everything we build. Most flow projects take three to four weeks from kickoff."
       },
       {
         "title": "Audit",

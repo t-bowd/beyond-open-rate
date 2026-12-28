@@ -5,6 +5,7 @@ import Channels from "@/components/bm/Channels";
 import Closing from "@/components/bm/Closing";
 import CroppedPhoto from "@/components/bm/CroppedPhoto";
 import DisplayText from "@/components/bm/DisplayText";
+import GuaranteeNote from "@/components/bm/GuaranteeNote";
 import Heading from "@/components/bm/Heading";
 import { DiagonalArrow } from "@/components/bm/Icons";
 import JargonList from "@/components/bm/JargonList";
@@ -64,9 +65,10 @@ export default function Page() {
         <Heading text={promises.headline} />
         <ul>
           {promises.items.map((p) => (
-            <li key={p.title}><span className="bm-pill">{p.tag}</span><h3>{p.title}</h3><p>{p.body}</p></li>
+            <li key={p.title}><span className="bm-pill">{p.tag}</span><h3><DisplayText text={p.title} /></h3><p>{p.body}</p></li>
           ))}
         </ul>
+        {promises.items.some((p) => p.body.includes("*")) && <GuaranteeNote />}
       </section>
 
       <section className="bm-who" id="people" data-screen-label="People">

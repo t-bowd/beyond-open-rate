@@ -75,6 +75,8 @@
 .bm-violet .bm-pill::before { background: var(--lime); }
 .bm-ast { display: inline-block; width: .35em; height: .35em; margin: 0 .012em; vertical-align: .17em; }
 .bm-ast svg { width: 100%; height: 100%; fill: var(--lime); }
+/* Lime is too pale on white */
+.bm-posts .bm-ast svg { fill: var(--violet); }
 .bm-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* ---------- Header and full-screen menu ---------- */
@@ -196,7 +198,8 @@ body:has(main .bm-hero) .bm-top :focus-visible { outline-color: var(--lime); }
   text-align: center;
   padding: 120px var(--pad) 72px;
 }
-.bm-hero h1 { font-size: clamp(96px, 14.6vw, 290px); line-height: .95; letter-spacing: .002em; white-space: nowrap; }
+/* Headlines stop growing at about the width of a MacBook screen */
+.bm-hero h1 { font-size: clamp(96px, 14.6vw, 221px); line-height: .95; letter-spacing: .002em; white-space: nowrap; }
 .bm-hero:not(.bm-hero-service) h1 > span { display: block; }
 /* Line 1 is shorter, so it is set larger to match the width of line 2 */
 .bm-hero:not(.bm-hero-service) h1 > span:first-child { font-size: 1.2em; }
@@ -341,8 +344,8 @@ body:has(main .bm-hero) .bm-top :focus-visible { outline-color: var(--lime); }
    Service pages
    =========================================================== */
 .bm-hero-service { min-height: max(560px, 82svh); padding-top: 150px; }
-.bm-hero.bm-hero-service h1 { max-width: 1360px; font-size: clamp(76px, 8.6vw, 156px); line-height: .96; white-space: normal; }
-.bm-hero.bm-hero-service.short h1 { font-size: clamp(96px, min(12vw, 17svh), 220px); }
+.bm-hero.bm-hero-service h1 { max-width: 1360px; font-size: clamp(76px, 8.6vw, 130px); line-height: .96; white-space: normal; }
+.bm-hero.bm-hero-service.short h1 { font-size: clamp(96px, min(12vw, 17svh), 181.5px); }
 .bm-hero-service em { font-style: normal; color: var(--lime); }
 
 .bm-pitch-service h2 { font-size: clamp(50px, 5.4vw, 88px); line-height: .98; }
@@ -364,6 +367,8 @@ body:has(main .bm-hero) .bm-top :focus-visible { outline-color: var(--lime); }
 .bm-vow { text-align: center; padding: clamp(96px, 11vw, 168px) var(--pad); }
 .bm-vow h2 { max-width: 1280px; margin: 26px auto 0; }
 .bm-vow .bm-lead { max-width: 640px; margin: 28px auto 0; }
+.bm-note { max-width: 640px; margin: 32px auto 0; font-size: 15px; line-height: 1.5; text-align: center; }
+.bm-note a { text-decoration: underline; text-underline-offset: 3px; }
 .bm-vow + section .bm-faq { border-top: 0; }
 
 .bm-ways { border-top: 1px solid var(--hair); padding-top: var(--gap); }
@@ -520,7 +525,7 @@ body:has(main .bm-hero) .bm-top :focus-visible { outline-color: var(--lime); }
 .bm-post-meta { font-size: 16px; font-weight: 600; }
 
 /* ---------- Articles ---------- */
-.bm-hero.bm-hero-service.bm-post-top h1 { max-width: 1120px; margin: 22px 0 26px; font-size: clamp(56px, 6.6vw, 104px); line-height: .98; }
+.bm-hero.bm-hero-service.bm-post-top h1 { max-width: 1120px; margin: 22px 0 26px; font-size: clamp(56px, 6.6vw, 100px); line-height: .98; }
 .bm-post-top a { font-weight: 600; padding: 10px 0; }
 .bm-post-top a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .bm-article { max-width: 700px; font-size: 19px; line-height: 1.65; }

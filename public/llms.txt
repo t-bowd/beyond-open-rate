@@ -28,7 +28,7 @@ needs every channel, and the agency will say what to skip.
 All three are described on the [email and lifecycle page](https://www.beyondmarketing.com.au/email-lifecycle).
 
 - Ongoing: full lifecycle email management for a flat monthly fee.
-- One-off project: email flows built, tested and handed over.
+- One-off project: email flows, or a platform setup or migration, built, tested and handed over.
 - Audit: a fixed-fee diagnostic with a PDF report, a walkthrough and a prioritised action plan. This is separate from the free email audit tool.
 
 ## Pricing
@@ -39,7 +39,7 @@ All three are described on the [email and lifecycle page](https://www.beyondmark
 
 ## Free resources
 
-- [Free strategy session](https://www.beyondmarketing.com.au/strategy-session): 30 minutes on where a business's marketing stands and what to fix first.
+- [Free strategy session](https://www.beyondmarketing.com.au/strategy-session): 30 minutes on where a business's marketing stands and what to do first.
 - [Free email audit tool](https://www.beyondmarketing.com.au/tools/email-audit): 10 questions, scored, with prioritised recommendations.
 - [Blog](https://www.beyondmarketing.com.au/blog)
 

@@ -220,7 +220,7 @@ export default function StrategySession() {
         <div className="quiz-card strategy-intro">
           <h1 className="strategy-headline">Free 30-minute strategy session</h1>
           <p className="strategy-sub">
-            Find out where your marketing is costing you money, and what to fix first. No obligation, 100% free.
+            Find out where your marketing is costing you money, and what to do first. No obligation, 100% free.
           </p>
           <button className="bm-btn" onClick={start}>
             Get started

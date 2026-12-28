@@ -14,7 +14,9 @@ export const metadata: Metadata = {
   alternates: { canonical: "/about" },
 };
 
-const { hero, introHeading, intro, team, philosophy, workWith, wontDo } = pageData;
+// The bios are the homepage ones, so the two pages always match
+const { people } = homepageData;
+const { hero, introHeading, intro, philosophy, workWith, wontDo } = pageData;
 
 export default function AboutPage() {
   return (
@@ -29,12 +31,12 @@ export default function AboutPage() {
       </section>
 
       <section className="bm-who bm-who-long" data-screen-label="People">
-        <Heading text={homepageData.people.headline} />
+        <Heading text={people.headline} />
         <div className="bm-duo">
-          {team.map((p) => (
-            <figure key={p.name}>
+          {([["tim", people.tim], ["tara", people.tara]] as const).map(([id, p]) => (
+            <figure key={id}>
               <div className="bm-photo">
-                <CroppedPhoto person={p.name === "Tara" ? "tara" : "tim"} alt={`${p.name}, ${p.role} of Beyond Marketing`} vw={[90, 44]} />
+                <CroppedPhoto person={id} alt={p.photoAlt} vw={[90, 44]} />
               </div>
               <figcaption><span className="bm-pill">{p.role}</span><h3>{p.name}</h3><p>{p.bio}</p></figcaption>
             </figure>

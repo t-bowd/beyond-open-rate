@@ -9,14 +9,14 @@
     "titlePost": ".",
     "sub": "We write, design and build landing pages with one job: turning visitors into leads and sales."
   },
-  "introHeading": "Most businesses spend thousands getting people to a page, but that page was never built to sell.",
+  "introHeading": "Most businesses pay for traffic to a page that was never built to sell.",
   "intro": [
     "A homepage with six competing messages. A form that asks for everything but a blood type. A page that looks great on desktop and falls apart on mobile. No clear offer, no reason to act now, and no way to follow up with anyone who leaves.",
     "Every visitor who bounces is money you've already spent. We write and build landing pages with one job each: turn the traffic you're paying for into leads and sales, and capture the people who aren't ready yet, so they don't disappear for good."
   ],
   "guarantee": {
     "eyebrow": "Our project promise",
-    "headline": "Every page ships live and fully tested.",
+    "headline": "Every page goes live fully tested.",
     "body": "If something we built doesn't work as it should, we fix it at no extra cost. Ongoing testing and improvement is available as part of a retainer.",
     "ctaText": "Book your free session",
     "ctaHref": "/strategy-session"
@@ -33,8 +33,8 @@
         "body": "We help shape what you're offering so visitors have a clear reason to act now, not 'sometime later'."
       },
       {
-        "title": "Conversion copy built on a proven direct-response structure",
-        "body": "It speaks to your customer's problem, answers their objections, and asks for the action."
+        "title": "Copy written to turn visitors into customers",
+        "body": "It names your customer's problem, shows how you solve it, answers their doubts, then asks them to take one clear step."
       },
       {
         "title": "Design that fits your brand and keeps attention on one action",

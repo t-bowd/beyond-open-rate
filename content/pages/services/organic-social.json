@@ -6,14 +6,14 @@
   "hero": {
     "titlePre": "Your followers aren't",
     "titleHighlight": "paying the bills",
-    "titlePost": ". Yet.",
+    "titlePost": "...yet.",
     "sub": "Organic social built to turn attention into customers, and followers into an audience you actually own."
   },
   "introHeading": "Most businesses treat organic social like a chore.",
   "intro": [
     "Post something, anything, three times a week, and hope it adds up.",
     "It rarely does. The content has no plan behind it. Followers never hear about your offers. People who engage never get asked to join your list, so when the algorithm shifts, your audience goes with it. Hours go in every week, and nothing measurable comes out.",
-    "Organic social has two jobs: keep you front of mind, and move people closer to buying. We plan every post against both, and we connect your social to your email list, so the audience you build is one you own."
+    "Organic social has two jobs: keep you front of mind, and move people closer to buying. We plan every post against both, and we encourage your followers to join your email list, so the audience you build is one you own."
   ],
   "guarantee": {
     "eyebrow": "Our commitment",
@@ -42,12 +42,12 @@
         "body": "No more scrambling for something to post at 9pm."
       },
       {
-        "title": "Captions and creative direction written to sell without sounding salesy",
-        "body": "The same direct-response thinking behind our email programs."
+        "title": "Captions and creative direction written to sell, in your tone of voice",
+        "body": "Every caption gives people a reason to act, and still sounds like you."
       },
       {
-        "title": "Comment and message management",
-        "body": "Enquiries get answered promptly, instead of sitting in an inbox for three days."
+        "title": "Comment and message management (optional)",
+        "body": "Too busy to deal with it? Flick it to us, and enquiries will be answered promptly. No more sitting in an inbox for three days."
       },
       {
         "title": "Content that grows your email list",
@@ -55,11 +55,11 @@
       },
       {
         "title": "Coordination with your other channels",
-        "body": "Your best-performing organic posts get backed with budget, so proven content does the heavy lifting."
+        "body": "Your social, email and website back each other up, so people hear the same message wherever they find you."
       },
       {
         "title": "Monthly reporting tied to enquiries, traffic and sales",
-        "body": "You see what your content brought in, not just how many people double-tapped it."
+        "body": "Not just how many people double-tapped a post. Learn how your content moves people closer to buying, and what it brought in."
       }
     ],
     "ctaText": "",
@@ -67,7 +67,7 @@
   },
   "faq": [
     {
-      "q": "Which platforms do you manage?",
+      "q": "Which platforms do you manage or recommend?",
       "a": "We recommend platforms based on where your customers spend their time. Two channels done well will outperform five done badly, so we won't spread you thin for the sake of it."
     },
     {
@@ -76,7 +76,7 @@
     },
     {
       "q": "Will you grow our follower count?",
-      "a": "We track it, but we don't chase it. A smaller audience that buys is worth more than a big one that scrolls past."
+      "a": "We track followers as a key metric, but our focus is getting them to spend. A smaller audience that buys is worth more than a large audience that scrolls."
     },
     {
       "q": "Can you run organic social without paid ads?",
