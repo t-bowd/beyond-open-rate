@@ -47,6 +47,12 @@ export default defineConfig({
           },
           {
             type: "string",
+            name: "searchTitle",
+            label: "Search Title",
+            description: "Optional. Shown in Google results instead of the title. Aim for 60 characters or fewer.",
+          },
+          {
+            type: "string",
             name: "description",
             label: "Meta Description",
             ui: { component: "textarea" },

@@ -8,6 +8,8 @@ export type Faq = { q: string; a: string };
 
 export type PostFrontmatter = {
   title: string;
+  /** Shorter title for search results only. The page itself keeps `title`. */
+  searchTitle?: string;
   description: string;
   publishedAt: string;
   updatedAt?: string;

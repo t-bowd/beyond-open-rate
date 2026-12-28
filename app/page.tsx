@@ -18,7 +18,7 @@ const { hero, problem, translated, promises, people, questions, articles } = hom
 export const metadata: Metadata = {
   title: "Beyond Marketing, full-funnel digital marketing agency, Australia",
   description:
-    "Most businesses pour budget into ads and never fix what happens after the click. We oversee the whole funnel — email, paid social, SEO, landing pages — so the traffic you earn turns into revenue.",
+    "Most businesses never fix what happens after the click. We plan SEO, social, ads, landing pages and email together, so more traffic turns into revenue.",
   alternates: { canonical: "https://www.beyondmarketing.com.au/" },
 };
 

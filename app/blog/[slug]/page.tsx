@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!post) return {};
   const url = `${site.url}/blog/${post.slug}`;
   return {
-    title: post.title,
+    title: { absolute: post.searchTitle ?? post.title },
     description: post.description,
     alternates: { canonical: url },
     ...shareTags(
