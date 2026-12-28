@@ -20,7 +20,7 @@ export default function CtaLink({ href, className, label, location = "hero", chi
     <Link
       href={href}
       className={className}
-      onClick={() => track("cta_click", { label, location, destination: href })}
+      onClick={() => track("cta_click", { label, location, destination: href.split("?")[0] })}
     >
       {children}
     </Link>

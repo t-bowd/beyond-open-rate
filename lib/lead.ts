@@ -88,8 +88,6 @@ export async function captureLead(
         sendLeadConfirmation({
           email: lead.email,
           name: lead.name,
-          source: lead.source,
-          auditCompleted: false,
         }),
       );
     }

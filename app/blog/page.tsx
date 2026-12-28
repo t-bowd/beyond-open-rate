@@ -1,59 +1,46 @@
 import type { Metadata } from "next";
-import Reveal from "@/components/Reveal";
-import Contact from "@/components/Contact";
-import PageHero from "@/components/PageHero";
 import BlogListing from "@/components/BlogListing";
+import Closing from "@/components/bm/Closing";
+import Hero from "@/components/bm/Hero";
 import { JsonLd, breadcrumbSchema } from "@/lib/jsonld";
 import { getAllPosts } from "@/lib/blog";
+import { topicsFor } from "@/lib/blog-topics";
 import { site } from "@/lib/site";
 
+const title = "Digital marketing blog";
+const description =
+  "Practical reads on SEO, organic social, paid ads, landing pages and email marketing for Australian businesses.";
+
 export const metadata: Metadata = {
-  title: "Email marketing strategy and advice",
-  description:
-    "Practical thinking on lifecycle automation, deliverability, segmentation, and the metrics that drive email revenue, for Australian businesses.",
+  title,
+  description,
   alternates: { canonical: "/blog" },
-  openGraph: {
-    type: "website",
-    url: `${site.url}/blog`,
-    title: "Email marketing strategy and advice",
-    description:
-      "Practical thinking on lifecycle automation, deliverability, segmentation, and the metrics that drive email revenue, for Australian businesses.",
-  },
+  openGraph: { type: "website", url: `${site.url}/blog`, title: `${title} | ${site.name}`, description },
+  twitter: { card: "summary_large_image", title, description },
 };
 
 export default async function BlogIndexPage() {
   const posts = await getAllPosts();
 
   return (
-    <>
-      <PageHero
+    <div className="bm bm-page">
+      <Hero
         label="Blog"
-        title={<>Email marketing <span className="highlight">strategy and advice</span>.</>}
-        sub="Thinking on lifecycle, automation, deliverability, and the metrics
-          that actually move revenue."
+        titlePre="Free s**t"
+        sub="Practical reads on SEO, social, paid ads, landing pages and email, and how to turn them into revenue."
       />
 
-      <section className="section">
-        <div className="wrap">
-          {posts.length === 0 ? (
-            <Reveal>
-              <p style={{ color: "var(--ink-soft)" }}>First posts coming soon.</p>
-            </Reveal>
-          ) : (
-            <BlogListing
-              posts={posts.map((p) => ({
-                slug: p.slug,
-                title: p.title,
-                description: p.description,
-                publishedAt: p.publishedAt,
-                tags: p.tags,
-              }))}
-            />
-          )}
-        </div>
-      </section>
+      <BlogListing
+        posts={posts.map((p) => ({
+          slug: p.slug,
+          title: p.title,
+          description: p.description,
+          publishedAt: p.publishedAt,
+          topics: topicsFor(p.tags),
+        }))}
+      />
 
-      <Contact />
+      <Closing />
 
       <JsonLd
         data={breadcrumbSchema([
@@ -61,6 +48,6 @@ export default async function BlogIndexPage() {
           { name: "Blog", url: `${site.url}/blog` },
         ])}
       />
-    </>
+    </div>
   );
 }

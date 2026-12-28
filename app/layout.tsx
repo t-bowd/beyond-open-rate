@@ -1,37 +1,32 @@
 import "./globals.css";
+import "./redesign.css";
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import { DM_Sans, Hanken_Grotesk, Space_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { site } from "@/lib/site";
 import { JsonLd, organizationSchema, websiteSchema } from "@/lib/jsonld";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-bricolage",
-  display: "swap",
-});
-
-const hanken = Hanken_Grotesk({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+// Stored with the site so a build never depends on Google's font service
+const hanken = localFont({
+  src: "./fonts/hanken-grotesk-latin.woff2",
+  weight: "400 700",
   variable: "--font-hanken",
   display: "swap",
 });
 
-const spaceMono = Space_Mono({
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  variable: "--font-space-mono",
+const league = localFont({
+  src: "./fonts/league-gothic-latin.woff2",
+  weight: "400",
+  variable: "--font-league",
   display: "swap",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name}, Full-funnel digital marketing agency, Australia`,
+    default: `${site.name}, Full-funnel digital marketing company, Australia`,
     template: `%s | ${site.name}`,
   },
   description: site.description,
@@ -41,14 +36,14 @@ export const metadata: Metadata = {
     type: "website",
     url: site.url,
     siteName: site.name,
-    title: `${site.name}, Full-funnel digital marketing agency, Australia`,
+    title: `${site.name}, Full-funnel digital marketing company, Australia`,
     description: site.description,
     locale: site.locale,
   },
   twitter: {
     card: "summary_large_image",
     title: {
-      default: `${site.name}, Full-funnel digital marketing agency, Australia`,
+      default: `${site.name}, Full-funnel digital marketing company, Australia`,
       template: `%s | ${site.name}`,
     },
     description: site.description,
@@ -62,7 +57,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#6A00CC",
+  themeColor: "#6300D4",
   width: "device-width",
   initialScale: 1,
 };
@@ -71,15 +66,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${dmSans.variable} ${hanken.variable} ${spaceMono.variable}`}
+      className={`${hanken.variable} ${league.variable}`}
     >
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap"
-          rel="stylesheet"
-        />
         <Script
           id="gtm-script"
           strategy="afterInteractive"

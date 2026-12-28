@@ -73,6 +73,8 @@ export default defineConfig({
             type: "string",
             name: "tags",
             label: "Tags",
+            description:
+              "These decide which blog filter a post shows under: seo, organic social, paid social or landing pages. Add email marketing if it also covers email. A post with none of these shows under Email.",
             list: true,
           },
           {
@@ -223,6 +225,11 @@ export default defineConfig({
           },
           {
             type: "string",
+            name: "email",
+            label: "Contact Email",
+          },
+          {
+            type: "string",
             name: "twitter",
             label: "Twitter / X Handle",
           },
@@ -321,13 +328,184 @@ export default defineConfig({
           {
             type: "object",
             name: "hero",
-            label: "Hero",
+            label: "Opening",
             fields: [
-              { type: "string", name: "headlinePre", label: "Headline (before highlight)" },
-              { type: "string", name: "headlineHighlight", label: "Headline (highlighted phrase)" },
+              { type: "string", name: "line1Start", label: "Headline line 1, first word" },
+              { type: "string", name: "line1End", label: "Headline line 1, second word" },
+              { type: "string", name: "line2Start", label: "Headline line 2, first part" },
+              { type: "string", name: "line2End", label: "Headline line 2, last part (* = lime asterisk)" },
               { type: "string", name: "subheadline", label: "Subheadline", ui: { component: "textarea" } },
-              { type: "string", name: "ctaText", label: "CTA Button Text" },
-              { type: "string", name: "noteWitty", label: "Note below form" },
+              { type: "string", name: "ctaText", label: "Button text" },
+              { type: "string", name: "secondaryText", label: "Second link text" },
+            ],
+          },
+          {
+            type: "object",
+            name: "problem",
+            label: "The Problem",
+            fields: [
+              { type: "string", name: "headline", label: "Headline (new line = line break, * = lime asterisk)", ui: { component: "textarea" } },
+              { type: "string", name: "paragraphs", label: "Paragraphs", list: true, ui: { component: "textarea" } },
+            ],
+          },
+          {
+            type: "object",
+            name: "services",
+            label: "Services",
+            fields: [
+              { type: "string", name: "headline", label: "Headline (new line = line break, * = lime asterisk)", ui: { component: "textarea" } },
+              {
+                type: "object",
+                name: "items",
+                label: "Services",
+                list: true,
+                ui: { itemProps: (item) => ({ label: item?.name ?? "Item" }) },
+                fields: [
+                  { type: "string", name: "lead", label: "Lead-in (grey)" },
+                  { type: "string", name: "name", label: "Service name" },
+                  { type: "string", name: "href", label: "Link" },
+                  { type: "string", name: "body", label: "Body", ui: { component: "textarea" } },
+                ],
+              },
+            ],
+          },
+          {
+            type: "object",
+            name: "translated",
+            label: "Agency Talk, Translated",
+            fields: [
+              { type: "string", name: "headline", label: "Headline (new line = line break, * = lime asterisk)", ui: { component: "textarea" } },
+              {
+                type: "object",
+                name: "items",
+                label: "Phrases",
+                list: true,
+                ui: { itemProps: (item) => ({ label: item?.phrase ?? "Item" }) },
+                fields: [
+                  { type: "string", name: "phrase", label: "What agencies say" },
+                  { type: "string", name: "meaning", label: "What it means", ui: { component: "textarea" } },
+                ],
+              },
+            ],
+          },
+          {
+            type: "object",
+            name: "howWeWork",
+            label: "How It Works",
+            fields: [
+              { type: "string", name: "headline", label: "Headline (new line = line break, * = lime asterisk)", ui: { component: "textarea" } },
+              {
+                type: "object",
+                name: "steps",
+                label: "Steps",
+                list: true,
+                ui: { itemProps: (item) => ({ label: item?.label ?? "Item" }) },
+                fields: [
+                  { type: "string", name: "label", label: "Step name" },
+                  { type: "string", name: "body", label: "Body", ui: { component: "textarea" } },
+                ],
+              },
+            ],
+          },
+          {
+            type: "object",
+            name: "promises",
+            label: "Promises",
+            fields: [
+              { type: "string", name: "headline", label: "Headline (new line = line break, * = lime asterisk)", ui: { component: "textarea" } },
+              {
+                type: "object",
+                name: "items",
+                label: "Promises",
+                list: true,
+                ui: { itemProps: (item) => ({ label: item?.title ?? "Item" }) },
+                fields: [
+                  { type: "string", name: "tag", label: "Label" },
+                  { type: "string", name: "title", label: "Title" },
+                  { type: "string", name: "body", label: "Body", ui: { component: "textarea" } },
+                ],
+              },
+            ],
+          },
+          {
+            type: "object",
+            name: "people",
+            label: "Tim and Tara",
+            fields: [
+              { type: "string", name: "headline", label: "Headline (new line = line break, * = lime asterisk)", ui: { component: "textarea" } },
+              { type: "string", name: "intro", label: "Intro", ui: { component: "textarea" } },
+              {
+                type: "object",
+                name: "tim",
+                label: "Tim",
+                fields: [
+                  { type: "string", name: "role", label: "Role" },
+                  { type: "string", name: "name", label: "Name" },
+                  { type: "string", name: "bio", label: "Bio", ui: { component: "textarea" } },
+                  { type: "string", name: "photoAlt", label: "Photo description (for screen readers)" },
+                ],
+              },
+              {
+                type: "object",
+                name: "tara",
+                label: "Tara",
+                fields: [
+                  { type: "string", name: "role", label: "Role" },
+                  { type: "string", name: "name", label: "Name" },
+                  { type: "string", name: "bio", label: "Bio", ui: { component: "textarea" } },
+                  { type: "string", name: "photoAlt", label: "Photo description (for screen readers)" },
+                ],
+              },
+            ],
+          },
+          {
+            type: "object",
+            name: "questions",
+            label: "Questions",
+            fields: [
+              { type: "string", name: "headline", label: "Headline (new line = line break, * = lime asterisk)", ui: { component: "textarea" } },
+              {
+                type: "object",
+                name: "items",
+                label: "Questions",
+                list: true,
+                ui: { itemProps: (item) => ({ label: item?.q ?? "Item" }) },
+                fields: [
+                  { type: "string", name: "q", label: "Question" },
+                  { type: "string", name: "a", label: "Answer", ui: { component: "textarea" } },
+                ],
+              },
+            ],
+          },
+          {
+            type: "object",
+            name: "articles",
+            label: "Articles",
+            fields: [
+              { type: "string", name: "headline", label: "Headline (new line = line break, * = lime asterisk)", ui: { component: "textarea" } },
+              {
+                type: "object",
+                name: "items",
+                label: "Articles",
+                list: true,
+                ui: { itemProps: (item) => ({ label: item?.title ?? "Item" }) },
+                fields: [
+                  { type: "string", name: "tag", label: "Label" },
+                  { type: "string", name: "title", label: "Title" },
+                  { type: "string", name: "slug", label: "Blog post address (the part after /blog/)" },
+                  { type: "string", name: "body", label: "Summary", ui: { component: "textarea" } },
+                ],
+              },
+            ],
+          },
+          {
+            type: "object",
+            name: "closing",
+            label: "Closing Invitation",
+            fields: [
+              { type: "string", name: "headline", label: "Headline (new line = line break, * = lime asterisk)", ui: { component: "textarea" } },
+              { type: "string", name: "body", label: "Body", ui: { component: "textarea" } },
+              { type: "string", name: "ctaText", label: "Button text" },
             ],
           },
           {
@@ -470,13 +648,13 @@ export default defineConfig({
             name: "hero",
             label: "Hero",
             fields: [
-              { type: "string", name: "label", label: "Label (eyebrow)" },
               { type: "string", name: "titlePre", label: "Title (before highlight)" },
               { type: "string", name: "titleHighlight", label: "Title (highlighted phrase)" },
               { type: "string", name: "titlePost", label: "Title (after highlight)" },
               { type: "string", name: "sub", label: "Subheadline", ui: { component: "textarea" } },
             ],
           },
+          { type: "string", name: "introHeading", label: "Intro heading", ui: { component: "textarea" } },
           {
             type: "string",
             name: "intro",
@@ -502,9 +680,38 @@ export default defineConfig({
             label: "Benefits",
             fields: [
               { type: "string", name: "heading", label: "Heading" },
-              { type: "string", name: "items", label: "Items", list: true, ui: { component: "textarea" } },
-              { type: "string", name: "ctaText", label: "CTA Button Text" },
+              {
+                type: "object",
+                name: "items",
+                label: "Items",
+                list: true,
+                ui: { itemProps: (item) => ({ label: item?.title || item?.body || "Item" }) },
+                fields: [
+                  { type: "string", name: "title", label: "Title (optional)" },
+                  { type: "string", name: "body", label: "Text", ui: { component: "textarea" }, required: true },
+                ],
+              },
+              { type: "string", name: "ctaText", label: "CTA Button Text (leave empty for no button)" },
               { type: "string", name: "ctaHref", label: "CTA Link" },
+            ],
+          },
+          {
+            type: "object",
+            name: "ways",
+            label: "Ways to work with us (optional)",
+            fields: [
+              { type: "string", name: "heading", label: "Heading", ui: { component: "textarea" } },
+              {
+                type: "object",
+                name: "items",
+                label: "Options",
+                list: true,
+                ui: { itemProps: (item) => ({ label: item?.title ?? "Option" }) },
+                fields: [
+                  { type: "string", name: "title", label: "Title", required: true },
+                  { type: "string", name: "body", label: "Text", ui: { component: "textarea" }, required: true },
+                ],
+              },
             ],
           },
           {
@@ -553,6 +760,7 @@ export default defineConfig({
               { type: "string", name: "sub", label: "Subheadline", ui: { component: "textarea" } },
             ],
           },
+          { type: "string", name: "introHeading", label: "Intro heading (new line = line break)", ui: { component: "textarea" } },
           {
             type: "string",
             name: "intro",
@@ -562,21 +770,8 @@ export default defineConfig({
           },
           {
             type: "object",
-            name: "team",
-            label: "Team Members",
-            list: true,
-            ui: { itemProps: (item) => ({ label: item?.name ?? "Person" }) },
-            fields: [
-              { type: "string", name: "role", label: "Role" },
-              { type: "string", name: "name", label: "Name" },
-              { type: "image", name: "photo", label: "Photo" },
-              { type: "string", name: "bio", label: "Bio", ui: { component: "textarea" } },
-            ],
-          },
-          {
-            type: "object",
             name: "philosophy",
-            label: "Our Take on Email",
+            label: "Our Take on Marketing",
             fields: [
               { type: "string", name: "heading", label: "Heading" },
               { type: "string", name: "paragraphs", label: "Paragraphs", list: true, ui: { component: "textarea" } },
@@ -632,7 +827,6 @@ export default defineConfig({
                 name: "pageHero",
                 label: "Page Hero",
                 fields: [
-                  { type: "string", name: "label", label: "Label (eyebrow)" },
                   { type: "string", name: "titlePre", label: "Title (before highlight)" },
                   { type: "string", name: "titleHighlight", label: "Title (highlighted phrase)" },
                   { type: "string", name: "titlePost", label: "Title (after highlight)" },
@@ -708,6 +902,23 @@ export default defineConfig({
               },
             ],
           },
+        ],
+      },
+
+      // ── Service pages: shared headings (singleton) ─────────────────────
+      {
+        name: "servicePagesShared",
+        label: "Service Pages: Shared Headings",
+        path: "content/settings",
+        format: "json",
+        match: { include: "service-pages" },
+        ui: {
+          allowedActions: { create: false, delete: false },
+          global: true,
+        },
+        fields: [
+          { type: "string", name: "questionsHeading", label: "Questions heading", ui: { component: "textarea" } },
+          { type: "string", name: "relatedHeading", label: "Related services heading", ui: { component: "textarea" } },
         ],
       },
 

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import PageHero from "@/components/PageHero";
+import Hero from "@/components/bm/Hero";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | Beyond Marketing",
+  title: "Privacy Policy",
   description: "How Beyond Marketing collects, uses, and protects your personal information under the Australian Privacy Act 1988.",
   alternates: { canonical: "/privacy-policy" },
 };
@@ -11,20 +11,16 @@ export default function PrivacyPolicy() {
   const updated = "16 October 2026";
 
   return (
-    <>
-      <PageHero
-        label="Privacy Policy"
-        title="Privacy Policy"
-        sub="How we collect, use, and protect your personal information."
-      />
+    <div className="bm bm-page">
+      <Hero slim label="Privacy Policy" titlePre="Privacy Policy" sub="How we collect, use, and protect your personal information." />
 
-      <section className="section">
-        <div className="wrap prose" style={{ maxWidth: 740 }}>
+      <section>
+        <div className="bm-text">
           <p><em>Last updated: {updated}</em></p>
 
           <h2>1. About us</h2>
           <p>
-            Beyond Marketing Australia Pty Ltd (ABN 71 703 925 357), trading as Beyond Marketing (formerly Beyond Open Rate), is an Australian digital marketing agency. We operate the website beyondmarketing.com.au and provide paid social, organic social, SEO, landing page, and email and lifecycle marketing services to businesses.
+            Beyond Marketing Australia Pty Ltd (ABN 71 703 925 357), trading as Beyond Marketing (formerly Beyond Open Rate), is an Australian digital marketing company. We operate the website beyondmarketing.com.au and provide paid social, organic social, SEO, landing page, and email and lifecycle marketing services to businesses.
           </p>
           <p>
             We are committed to protecting your privacy and handling your personal information in accordance with the <em>Privacy Act 1988</em> (Cth) and the Australian Privacy Principles (APPs).
@@ -128,6 +124,6 @@ export default function PrivacyPolicy() {
           </p>
         </div>
       </section>
-    </>
+    </div>
   );
 }

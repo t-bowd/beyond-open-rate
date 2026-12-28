@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import {
   questions,
   scoreAnswers,
@@ -8,7 +8,6 @@ import {
   type ScoreResult,
 } from "@/lib/quiz/email-audit";
 import { track } from "@/lib/analytics";
-import ArrowIcon from "@/components/ArrowIcon";
 
 const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -28,6 +27,9 @@ export default function EmailAudit() {
   const [hp, setHp] = useState("");
   const [result, setResult] = useState<ScoreResult | null>(null);
   const [leadId, setLeadId] = useState<string | null>(null);
+
+  // A retry after a failed send is still the same completion
+  const completed = useRef(false);
 
   const q = questions[step];
   const total = questions.length;
@@ -80,7 +82,10 @@ export default function EmailAudit() {
       return;
     }
     setPhase("submitting");
-    track("audit_quiz_complete");
+    if (!completed.current) {
+      completed.current = true;
+      track("audit_quiz_complete");
+    }
 
     const scored = scoreAnswers(answers);
 
@@ -156,9 +161,8 @@ export default function EmailAudit() {
             <li>Have you been doing authentication wrong? Or at all?!</li>
             <li>Have you been tracking metrics wrong? (And it really does matter)</li>
           </ul>
-          <button className="btn btn-primary btn-lg btn-arrow" onClick={start}>
+          <button className="bm-btn" onClick={start}>
             Start the audit
-            <ArrowIcon />
           </button>
         </div>
       )}
@@ -220,9 +224,9 @@ export default function EmailAudit() {
 
           <div className="quiz-actions">
             {step > 0 && (
-              <button className="btn btn-ghost" onClick={back}>← Back</button>
+              <button className="bm-back" onClick={back}>← Back</button>
             )}
-            <button className="btn btn-primary" onClick={next} disabled={!canAdvance}>
+            <button className="bm-btn" onClick={next} disabled={!canAdvance}>
               {step === total - 1 ? "See my results →" : "Next →"}
             </button>
           </div>
@@ -284,8 +288,8 @@ export default function EmailAudit() {
           </div>
 
           <div className="quiz-actions">
-            <button className="btn btn-ghost" onClick={back} disabled={phase === "submitting"}>← Back</button>
-            <button className="btn btn-primary btn-lg" onClick={submit} disabled={phase === "submitting"}>
+            <button className="bm-back" onClick={back} disabled={phase === "submitting"}>← Back</button>
+            <button className="bm-btn" onClick={submit} disabled={phase === "submitting"}>
               {phase === "submitting" ? "Scoring…" : "See my results →"}
             </button>
           </div>
@@ -316,11 +320,10 @@ export default function EmailAudit() {
           </ul>
 
           <div className="audit-cta">
-            <p>Want to know how these gaps are killing your revenue? Claim your free 30-minute strategy session (worth $500). We can only book so many, so be quick!</p>
-            <button className="btn btn-primary btn-lg" onClick={requestAudit}>
-              Claim your free 30-minute strategy session (worth $500)
+            <p>Want to know how these gaps are killing your revenue? Claim your free 30-minute strategy session.</p>
+            <button className="bm-btn" onClick={requestAudit}>
+              Claim your free 30-minute strategy session
             </button>
-            <p className="audit-cta-micro">Limited sessions available</p>
           </div>
         </div>
       )}

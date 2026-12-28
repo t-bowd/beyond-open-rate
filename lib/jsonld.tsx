@@ -19,8 +19,8 @@ export function organizationSchema() {
     "@type": ["Organization", "ProfessionalService"],
     name: site.legalName,
     url: site.url,
-    logo: `${site.url}/icon.png`,
-    image: `${site.url}/icon.png`,
+    logo: `${site.url}/favicon.png`,
+    image: `${site.url}/favicon.png`,
     description: site.description,
     foundingDate: site.founded,
     areaServed: { "@type": "Country", name: "Australia" },
@@ -69,10 +69,11 @@ export function serviceSchema(args: {
     description: args.description,
     provider: { "@type": "Organization", name: site.legalName, url: site.url },
     areaServed: args.areaServed ?? "Australia",
-    ...(args.slug ? { url: `${site.url}/services/${args.slug}` } : {}),
+    ...(args.slug ? { url: `${site.url}/${args.slug}` } : {}),
   };
 }
 
+/** Answers may contain [text](url) links; the schema keeps only the text. */
 export function faqSchema(items: { q: string; a: string }[]) {
   return {
     "@context": "https://schema.org",
@@ -80,7 +81,7 @@ export function faqSchema(items: { q: string; a: string }[]) {
     mainEntity: items.map((it) => ({
       "@type": "Question",
       name: it.q,
-      acceptedAnswer: { "@type": "Answer", text: it.a },
+      acceptedAnswer: { "@type": "Answer", text: it.a.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1") },
     })),
   };
 }
@@ -116,7 +117,7 @@ export function articleSchema(args: {
     publisher: {
       "@type": "Organization",
       name: site.legalName,
-      logo: { "@type": "ImageObject", url: `${site.url}/icon.png` },
+      logo: { "@type": "ImageObject", url: `${site.url}/favicon.png` },
     },
   };
 }

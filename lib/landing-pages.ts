@@ -5,7 +5,6 @@ const LANDING_DIR = join(process.cwd(), "content", "landing");
 
 export type PageHeroBlock = {
   _template: "pageHero";
-  label?: string;
   titlePre: string;
   titleHighlight: string;
   titlePost?: string;
