@@ -43,7 +43,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: u("/organic-social"),      lastModified: lastModified("app/organic-social/page.tsx"),         changeFrequency: "monthly", priority: 0.9 },
     { url: u("/seo"),                 lastModified: lastModified("app/seo/page.tsx"),                    changeFrequency: "monthly", priority: 0.9 },
     { url: u("/landing-pages"),       lastModified: lastModified("app/landing-pages/page.tsx"),          changeFrequency: "monthly", priority: 0.9 },
-    { url: u("/services"),            lastModified: lastModified("app/services/page.tsx"),               changeFrequency: "monthly", priority: 0.6 },
     { url: u("/tools"),               lastModified: lastModified("app/tools/page.tsx"),                  changeFrequency: "monthly", priority: 0.8 },
     { url: u("/tools/email-audit"),   lastModified: lastModified("app/tools/email-audit/page.tsx"),      changeFrequency: "monthly", priority: 0.9 },
     { url: u("/blog"),                lastModified: lastModified("app/blog/page.tsx"),                   changeFrequency: "weekly",  priority: 0.7 },

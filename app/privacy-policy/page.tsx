@@ -1,10 +1,16 @@
 import type { Metadata } from "next";
 import Hero from "@/components/bm/Hero";
+import { shareTags } from "@/lib/share";
+
+const title = "Privacy Policy";
+const description =
+  "How Beyond Marketing collects, uses, and protects your personal information under the Australian Privacy Act 1988.";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy",
-  description: "How Beyond Marketing collects, uses, and protects your personal information under the Australian Privacy Act 1988.",
+  title,
+  description,
   alternates: { canonical: "/privacy-policy" },
+  ...shareTags({ title, description, path: "/privacy-policy" }),
 };
 
 export default function PrivacyPolicy() {

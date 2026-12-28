@@ -5,6 +5,7 @@ import landingPages from "@/content/pages/services/landing-pages.json";
 import organicSocial from "@/content/pages/services/organic-social.json";
 import paidSocial from "@/content/pages/services/paid-social.json";
 import seo from "@/content/pages/services/seo.json";
+import { shareTags } from "./share";
 import { site } from "./site";
 
 export type ServiceContent = {
@@ -30,6 +31,8 @@ const PAGES = {
 
 export type ServiceSlug = keyof typeof PAGES;
 
+export const serviceSlugs = Object.keys(PAGES);
+
 export function getServicePage(slug: ServiceSlug): ServicePage {
   return PAGES[slug];
 }
@@ -37,7 +40,7 @@ export function getServicePage(slug: ServiceSlug): ServicePage {
 export function serviceMetadata(slug: ServiceSlug): Metadata {
   const { title, description } = PAGES[slug].content.meta;
   const url = `${site.url}/${slug}`;
-  return { title, description, alternates: { canonical: url }, openGraph: { type: "website", url, title, description } };
+  return { title, description, alternates: { canonical: url }, ...shareTags({ title, description, path: `/${slug}` }) };
 }
 
 /** The other channels, using their names and summaries from the homepage. */

@@ -1,4 +1,7 @@
-import { site } from "./site";
+import { shareImage } from "./share";
+import { company, phoneHref, site } from "./site";
+
+const logo = `${site.url}/logo.png`;
 
 export function JsonLd({ data }: { data: object }) {
   return (
@@ -17,10 +20,15 @@ export function organizationSchema() {
     // signalling a real service business with a defined service area,
     // not just a generic publisher/organization.
     "@type": ["Organization", "ProfessionalService"],
-    name: site.legalName,
+    name: site.name,
+    legalName: company.name,
+    alternateName: "Beyond Open Rate",
+    identifier: { "@type": "PropertyValue", propertyID: "ABN", value: company.abn },
     url: site.url,
-    logo: `${site.url}/favicon.png`,
-    image: `${site.url}/favicon.png`,
+    telephone: phoneHref.replace("tel:", ""),
+    email: site.email,
+    logo: { "@type": "ImageObject", url: logo, width: 512, height: 512 },
+    image: shareImage.url,
     description: site.description,
     foundingDate: site.founded,
     areaServed: { "@type": "Country", name: "Australia" },
@@ -88,9 +96,9 @@ export function faqSchema(items: { q: string; a: string }[]) {
 
 // Named writers on the team, used to attribute Article authorship to a
 // real Person (better for E-E-A-T) instead of just the brand Organization.
-const TEAM = {
-  Tim: { jobTitle: "Founder", url: `${site.url}/about` },
-  Tara: { jobTitle: "Email strategist" },
+export const TEAM = {
+  Tim: { jobTitle: "Strategic Director", url: `${site.url}/about` },
+  Tara: { jobTitle: "Account and Creative Director", url: `${site.url}/about` },
 } as const;
 
 export function articleSchema(args: {
@@ -117,7 +125,7 @@ export function articleSchema(args: {
     publisher: {
       "@type": "Organization",
       name: site.legalName,
-      logo: { "@type": "ImageObject", url: `${site.url}/favicon.png` },
+      logo: { "@type": "ImageObject", url: logo },
     },
   };
 }

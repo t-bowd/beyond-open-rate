@@ -5,12 +5,17 @@ import Heading from "@/components/bm/Heading";
 import Hero from "@/components/bm/Hero";
 import { JsonLd, breadcrumbSchema } from "@/lib/jsonld";
 import { site } from "@/lib/site";
+import { shareTags } from "@/lib/share";
+
+const title = "Free email marketing tools for Australian businesses";
+const description =
+  "Free diagnostic tools to audit your email program. See where your automations, deliverability, and segmentation are losing you revenue.";
 
 export const metadata: Metadata = {
-  title: "Free email marketing tools for Australian businesses",
-  description:
-    "Free diagnostic tools to audit your email program. See where your automations, deliverability, and segmentation are losing you revenue.",
+  title,
+  description,
   alternates: { canonical: "/tools" },
+  ...shareTags({ title, description, path: "/tools" }),
 };
 
 const tools = [

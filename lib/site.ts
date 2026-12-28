@@ -15,6 +15,11 @@ export const site: {
   social: { linkedin: string; facebook: string; instagram: string };
 } = siteJson;
 
+/** The registered company, as in the privacy policy and terms of use. `site.legalName` is the brand name. */
+export const company = { name: "Beyond Marketing Australia Pty Ltd", abn: "71 703 925 357" };
+
+export const onlySiteNotice = `${company.name} operates only at beyondmarketing.com.au.`;
+
 export type SiteConfig = typeof site;
 
 /** International form for tel: links, e.g. +61452214662. */

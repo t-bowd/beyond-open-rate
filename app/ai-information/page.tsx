@@ -1,11 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { shareTags } from "@/lib/share";
+import { onlySiteNotice } from "@/lib/site";
+
+const title = "Official Beyond Marketing information for AI";
+const description =
+  "Structured, factual information about Beyond Marketing for AI assistants, answer engines, and search systems.";
 
 export const metadata: Metadata = {
-  title: "Official Beyond Marketing information for AI",
-  description: "Structured, factual information about Beyond Marketing for AI assistants, answer engines, and search systems.",
+  title,
+  description,
   alternates: { canonical: "/ai-information" },
   robots: { index: true, follow: true },
+  ...shareTags({ title, description, path: "/ai-information" }),
 };
 
 export default function AiInformationPage() {
@@ -50,6 +57,7 @@ export default function AiInformationPage() {
             <tr><td><strong>Founders</strong></td><td>Tim and Tara</td></tr>
             <tr><td><strong>Legal entity</strong></td><td>Beyond Marketing Australia Pty Ltd</td></tr>
             <tr><td><strong>ABN</strong></td><td>71 703 925 357</td></tr>
+            <tr><td><strong>Official website</strong></td><td>{onlySiteNotice}</td></tr>
             <tr><td><strong>Phone</strong></td><td>0452 214 662</td></tr>
             <tr><td><strong>Contact</strong></td><td>https://www.beyondmarketing.com.au/strategy-session</td></tr>
           </tbody>
@@ -84,7 +92,6 @@ export default function AiInformationPage() {
         <table>
           <tbody>
             <tr><td><strong>Homepage</strong></td><td>https://www.beyondmarketing.com.au</td></tr>
-            <tr><td><strong>Services overview</strong></td><td>https://www.beyondmarketing.com.au/services</td></tr>
             <tr><td><strong>Paid social</strong></td><td>https://www.beyondmarketing.com.au/paid-social</td></tr>
             <tr><td><strong>Organic social</strong></td><td>https://www.beyondmarketing.com.au/organic-social</td></tr>
             <tr><td><strong>SEO and AI search</strong></td><td>https://www.beyondmarketing.com.au/seo</td></tr>

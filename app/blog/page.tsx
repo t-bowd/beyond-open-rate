@@ -5,6 +5,7 @@ import Hero from "@/components/bm/Hero";
 import { JsonLd, breadcrumbSchema } from "@/lib/jsonld";
 import { getAllPosts } from "@/lib/blog";
 import { topicsFor } from "@/lib/blog-topics";
+import { shareTags } from "@/lib/share";
 import { site } from "@/lib/site";
 
 const title = "Digital marketing blog";
@@ -15,8 +16,7 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: "/blog" },
-  openGraph: { type: "website", url: `${site.url}/blog`, title: `${title} | ${site.name}`, description },
-  twitter: { card: "summary_large_image", title, description },
+  ...shareTags({ title: `${title} | ${site.name}`, description, path: "/blog" }),
 };
 
 export default async function BlogIndexPage() {

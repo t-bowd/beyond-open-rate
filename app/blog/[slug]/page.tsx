@@ -4,6 +4,7 @@ import Link from "next/link";
 import Article from "@/components/bm/Article";
 import Closing from "@/components/bm/Closing";
 import Questions from "@/components/bm/Questions";
+import Related from "@/components/bm/Related";
 import { unbroken } from "@/components/bm/RichText";
 import {
   JsonLd,
@@ -13,6 +14,7 @@ import {
 } from "@/lib/jsonld";
 import { getAllPosts, getPostBySlug } from "@/lib/blog";
 import { formatDate } from "@/lib/format";
+import { shareTags } from "@/lib/share";
 import { site } from "@/lib/site";
 
 type PageProps = { params: Promise<{ slug: string }> };
@@ -31,16 +33,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title: post.title,
     description: post.description,
     alternates: { canonical: url },
-    openGraph: {
-      type: "article",
-      url,
-      title: post.title,
-      description: post.description,
-      publishedTime: post.publishedAt,
-      modifiedTime: post.updatedAt ?? post.publishedAt,
-      authors: post.author ? [post.author] : undefined,
-      tags: post.tags,
-    },
+    ...shareTags(
+      { title: post.title, description: post.description, path: `/blog/${post.slug}` },
+      {
+        publishedTime: post.publishedAt,
+        modifiedTime: post.updatedAt ?? post.publishedAt,
+        authors: post.author ? [post.author] : undefined,
+        tags: post.tags,
+      },
+    ),
   };
 }
 
@@ -66,6 +67,8 @@ export default async function PostPage({ params }: PageProps) {
       </article>
 
       {post.faq && post.faq.length > 0 && <Questions heading="Frequently asked" items={post.faq} />}
+
+      <Related slug={slug} />
 
       <Closing />
 

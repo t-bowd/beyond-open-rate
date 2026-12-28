@@ -87,7 +87,6 @@ function urlToFile(url) {
   if (path === "/") return { file: "app/page.tsx", type: "tsx" };
   if (path === "/about") return { file: "app/about/page.tsx", type: "tsx" };
   if (path === "/blog") return { file: "app/blog/page.tsx", type: "tsx" };
-  if (path === "/services") return { file: "app/services/page.tsx", type: "tsx" };
   if (path === "/tools") return { file: "app/tools/page.tsx", type: "tsx" };
   if (path === "/tools/email-audit") return { file: "app/tools/email-audit/page.tsx", type: "tsx" };
   if (path.startsWith("/blog/")) return { file: `content/blog/${path.replace("/blog/", "")}.mdx`, type: "mdx" };

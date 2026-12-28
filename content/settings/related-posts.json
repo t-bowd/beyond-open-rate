@@ -1,0 +1,337 @@
+{
+  "services": {
+    "/ecommerce-email-marketing-australia": "Email marketing for ecommerce brands",
+    "/email-automation-agency-australia": "Email automation",
+    "/activecampaign-consultant-australia": "ActiveCampaign consulting",
+    "/email-deliverability-consultant-australia": "Email deliverability",
+    "/email-lifecycle": "Email and lifecycle marketing",
+    "/email-marketing-audit-australia": "Email marketing audits",
+    "/seo": "SEO",
+    "/klaviyo-agency-australia": "Klaviyo strategy and management",
+    "/mailchimp-to-klaviyo-migration": "Mailchimp to Klaviyo migration",
+    "/organic-social": "Organic social",
+    "/paid-social": "Paid social"
+  },
+  "posts": {
+    "abandoned-cart-email-benchmarks": {
+      "service": "/ecommerce-email-marketing-australia",
+      "posts": [
+        "abandoned-cart-email-strategy",
+        "email-marketing-automation-workflows-ecommerce",
+        "email-automation-best-practices-conversion"
+      ]
+    },
+    "abandoned-cart-email-strategy": {
+      "service": "/email-automation-agency-australia",
+      "posts": [
+        "abandoned-cart-email-benchmarks",
+        "email-segmentation-strategies",
+        "post-purchase-email-flow"
+      ]
+    },
+    "activecampaign-for-ecommerce": {
+      "service": "/activecampaign-consultant-australia",
+      "posts": [
+        "email-automation-software-comparison-australia",
+        "klaviyo-vs-mailchimp",
+        "saas-email-marketing"
+      ]
+    },
+    "ai-email-filtering-deliverability": {
+      "service": "/email-deliverability-consultant-australia",
+      "posts": [
+        "ai-inbox-filtering-email-marketing",
+        "gmail-postmaster-tools-spam-threshold-warning",
+        "email-deliverability-guide"
+      ]
+    },
+    "ai-email-roi-lifecycle-not-copy": {
+      "service": "/email-lifecycle",
+      "posts": [
+        "how-to-use-ai-in-email-marketing",
+        "what-ai-cant-do-in-email-marketing",
+        "email-marketing-roi"
+      ]
+    },
+    "ai-inbox-filtering-email-marketing": {
+      "service": "/email-deliverability-consultant-australia",
+      "posts": [
+        "ai-email-filtering-deliverability",
+        "outlook-preview-text-control-update",
+        "why-open-rate-is-the-wrong-number"
+      ]
+    },
+    "choosing-email-automation-services-australia": {
+      "service": "/email-automation-agency-australia",
+      "posts": [
+        "when-to-hire-email-automation-agency",
+        "email-marketing-automation-agency-services-explained",
+        "email-automation-software-comparison-australia"
+      ]
+    },
+    "email-authentication-guide": {
+      "service": "/email-deliverability-consultant-australia",
+      "posts": [
+        "email-deliverability-guide",
+        "gmail-postmaster-tools-spam-threshold-warning",
+        "email-list-cleaning-guide"
+      ]
+    },
+    "email-automation-best-practices-conversion": {
+      "service": "/email-automation-agency-australia",
+      "posts": [
+        "email-marketing-automation-workflows-ecommerce",
+        "email-segmentation-strategies",
+        "abandoned-cart-email-benchmarks"
+      ]
+    },
+    "email-automation-software-comparison-australia": {
+      "service": "/email-automation-agency-australia",
+      "posts": [
+        "klaviyo-vs-mailchimp",
+        "activecampaign-for-ecommerce",
+        "choosing-email-automation-services-australia"
+      ]
+    },
+    "email-deliverability-guide": {
+      "service": "/email-deliverability-consultant-australia",
+      "posts": [
+        "email-authentication-guide",
+        "email-list-cleaning-guide",
+        "gmail-postmaster-tools-spam-threshold-warning"
+      ]
+    },
+    "email-list-cleaning-guide": {
+      "service": "/email-deliverability-consultant-australia",
+      "posts": [
+        "how-to-sunset-unengaged-email-subscribers",
+        "email-authentication-guide",
+        "win-back-email-campaigns"
+      ]
+    },
+    "email-marketing-automation-agency-services-explained": {
+      "service": "/email-automation-agency-australia",
+      "posts": [
+        "choosing-email-automation-services-australia",
+        "when-to-hire-email-automation-agency",
+        "email-marketing-roi"
+      ]
+    },
+    "email-marketing-automation-workflows-ecommerce": {
+      "service": "/email-automation-agency-australia",
+      "posts": [
+        "welcome-email-series-guide",
+        "abandoned-cart-email-strategy",
+        "post-purchase-email-examples"
+      ]
+    },
+    "email-marketing-roi": {
+      "service": "/email-marketing-audit-australia",
+      "posts": [
+        "why-open-rate-is-the-wrong-number",
+        "ai-email-roi-lifecycle-not-copy",
+        "abandoned-cart-email-benchmarks"
+      ]
+    },
+    "email-segmentation-strategies": {
+      "service": "/email-lifecycle",
+      "posts": [
+        "welcome-email-series-guide",
+        "win-back-email-campaigns",
+        "email-automation-best-practices-conversion"
+      ]
+    },
+    "eu-tracking-pixel-consent": {
+      "service": "/email-lifecycle",
+      "posts": [
+        "unfair-trading-practices-bill-email-marketing",
+        "why-open-rate-is-the-wrong-number",
+        "outlook-preview-text-control-update"
+      ]
+    },
+    "gmail-postmaster-tools-spam-threshold-warning": {
+      "service": "/email-deliverability-consultant-australia",
+      "posts": [
+        "email-deliverability-guide",
+        "email-authentication-guide",
+        "how-to-sunset-unengaged-email-subscribers"
+      ]
+    },
+    "google-search-console-social-media": {
+      "service": "/seo",
+      "posts": [
+        "seo",
+        "organic-social",
+        "local-seo-checklist"
+      ]
+    },
+    "how-to-migrate-from-mailchimp-to-klaviyo": {
+      "service": "/mailchimp-to-klaviyo-migration",
+      "posts": [
+        "klaviyo-vs-mailchimp",
+        "klaviyo-email-automation-setup-guide",
+        "klaviyo-flows-ecommerce-guide"
+      ]
+    },
+    "how-to-sunset-unengaged-email-subscribers": {
+      "service": "/email-deliverability-consultant-australia",
+      "posts": [
+        "email-list-cleaning-guide",
+        "win-back-email-campaigns",
+        "email-segmentation-strategies"
+      ]
+    },
+    "how-to-use-ai-in-email-marketing": {
+      "service": "/email-lifecycle",
+      "posts": [
+        "what-ai-cant-do-in-email-marketing",
+        "ai-email-roi-lifecycle-not-copy",
+        "klaviyo-acquires-agency-ai-agents"
+      ]
+    },
+    "klaviyo-acquires-agency-ai-agents": {
+      "service": "/klaviyo-agency-australia",
+      "posts": [
+        "what-ai-cant-do-in-email-marketing",
+        "klaviyo-email-automation-setup-guide",
+        "how-to-use-ai-in-email-marketing"
+      ]
+    },
+    "klaviyo-email-automation-setup-guide": {
+      "service": "/klaviyo-agency-australia",
+      "posts": [
+        "klaviyo-flows-ecommerce-guide",
+        "how-to-migrate-from-mailchimp-to-klaviyo",
+        "welcome-email-series-guide"
+      ]
+    },
+    "klaviyo-flows-ecommerce-guide": {
+      "service": "/klaviyo-agency-australia",
+      "posts": [
+        "klaviyo-email-automation-setup-guide",
+        "abandoned-cart-email-strategy",
+        "email-marketing-automation-workflows-ecommerce"
+      ]
+    },
+    "klaviyo-vs-mailchimp": {
+      "service": "/mailchimp-to-klaviyo-migration",
+      "posts": [
+        "how-to-migrate-from-mailchimp-to-klaviyo",
+        "activecampaign-for-ecommerce",
+        "email-automation-software-comparison-australia"
+      ]
+    },
+    "local-seo-checklist": {
+      "service": "/seo",
+      "posts": [
+        "seo",
+        "google-search-console-social-media",
+        "organic-social"
+      ]
+    },
+    "organic-social": {
+      "service": "/organic-social",
+      "posts": [
+        "paid-social",
+        "google-search-console-social-media",
+        "local-seo-checklist"
+      ]
+    },
+    "outlook-preview-text-control-update": {
+      "service": "/email-lifecycle",
+      "posts": [
+        "ai-inbox-filtering-email-marketing",
+        "ai-email-filtering-deliverability",
+        "unfair-trading-practices-bill-email-marketing"
+      ]
+    },
+    "paid-social": {
+      "service": "/paid-social",
+      "posts": [
+        "organic-social",
+        "seo",
+        "email-marketing-roi"
+      ]
+    },
+    "post-purchase-email-examples": {
+      "service": "/ecommerce-email-marketing-australia",
+      "posts": [
+        "post-purchase-email-flow",
+        "win-back-email-campaigns",
+        "email-marketing-automation-workflows-ecommerce"
+      ]
+    },
+    "post-purchase-email-flow": {
+      "service": "/email-automation-agency-australia",
+      "posts": [
+        "post-purchase-email-examples",
+        "win-back-email-campaigns",
+        "abandoned-cart-email-strategy"
+      ]
+    },
+    "saas-email-marketing": {
+      "service": "/email-lifecycle",
+      "posts": [
+        "welcome-email-series-guide",
+        "activecampaign-for-ecommerce",
+        "email-segmentation-strategies"
+      ]
+    },
+    "seo": {
+      "service": "/seo",
+      "posts": [
+        "local-seo-checklist",
+        "google-search-console-social-media",
+        "paid-social"
+      ]
+    },
+    "unfair-trading-practices-bill-email-marketing": {
+      "service": "/email-lifecycle",
+      "posts": [
+        "eu-tracking-pixel-consent",
+        "email-list-cleaning-guide",
+        "outlook-preview-text-control-update"
+      ]
+    },
+    "welcome-email-series-guide": {
+      "service": "/email-automation-agency-australia",
+      "posts": [
+        "email-segmentation-strategies",
+        "saas-email-marketing",
+        "email-marketing-automation-workflows-ecommerce"
+      ]
+    },
+    "what-ai-cant-do-in-email-marketing": {
+      "service": "/email-lifecycle",
+      "posts": [
+        "how-to-use-ai-in-email-marketing",
+        "ai-email-roi-lifecycle-not-copy",
+        "klaviyo-acquires-agency-ai-agents"
+      ]
+    },
+    "when-to-hire-email-automation-agency": {
+      "service": "/email-automation-agency-australia",
+      "posts": [
+        "email-marketing-automation-agency-services-explained",
+        "choosing-email-automation-services-australia",
+        "email-marketing-roi"
+      ]
+    },
+    "why-open-rate-is-the-wrong-number": {
+      "service": "/email-marketing-audit-australia",
+      "posts": [
+        "email-marketing-roi",
+        "eu-tracking-pixel-consent",
+        "ai-inbox-filtering-email-marketing"
+      ]
+    },
+    "win-back-email-campaigns": {
+      "service": "/email-automation-agency-australia",
+      "posts": [
+        "how-to-sunset-unengaged-email-subscribers",
+        "post-purchase-email-examples",
+        "saas-email-marketing"
+      ]
+    }
+  }
+}

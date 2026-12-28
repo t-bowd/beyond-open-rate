@@ -12,6 +12,7 @@ import Vow from "@/components/bm/Vow";
 import { JsonLd, breadcrumbSchema, faqSchema, serviceSchema } from "@/lib/jsonld";
 import { getAllSeoPages, getSeoPage, type SeoPage } from "@/lib/seo-pages";
 import { getAllLandingPages, getLandingPage } from "@/lib/landing-pages";
+import { shareTags } from "@/lib/share";
 import { site } from "@/lib/site";
 
 type PageProps = { params: Promise<{ slug: string }> };
@@ -26,16 +27,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const [landing, seo] = await Promise.all([getLandingPage(slug), getSeoPage(slug)]);
   const page = landing ?? seo;
   if (!page) return {};
+  const { title } = page;
+  const description = "description" in page ? page.description : undefined;
   return {
-    title: page.title,
-    description: "description" in page ? page.description : undefined,
+    title,
+    description,
     alternates: { canonical: `${site.url}/${slug}` },
-    openGraph: {
-      type: "website",
-      url: `${site.url}/${slug}`,
-      title: page.title,
-      description: "description" in page ? page.description : undefined,
-    },
+    ...shareTags({ title, description, path: `/${slug}` }),
   };
 }
 
