@@ -63,6 +63,7 @@ export default async function SearchPage({ params }: PageProps) {
   const isLocation = page.type === "location";
   const locations = allPages.filter((p) => p.slug !== slug && p.type === "location");
   const isFullFunnel = page.service === "full-funnel";
+  const fullFunnel = allPages.filter((p) => p.slug !== slug && p.service === "full-funnel");
   const others = allPages.filter((p) => p.slug !== slug && p.type !== "location" && p.service !== "full-funnel");
   const isEmail = !page.service || page.service === "email";
 
@@ -102,7 +103,7 @@ export default async function SearchPage({ params }: PageProps) {
       {page.faq && page.faq.length > 0 && <Questions heading="Your questions answered" items={page.faq} />}
 
       {isFullFunnel ? (
-        <PageLinks heading="Our services" links={serviceLinks} />
+        <PageLinks heading="Our services" links={[...serviceLinks, ...toLinks(fullFunnel)]} />
       ) : (
         <PageLinks heading="Related articles" links={toLinks(isLocation ? others : locations)} />
       )}
