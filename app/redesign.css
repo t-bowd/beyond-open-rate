@@ -160,6 +160,7 @@ body:has(main .bm-hero) .bm-top :focus-visible { outline-color: var(--lime); }
   margin: clamp(70px, 8vw, 130px) -6vw clamp(56px, 7vw, 110px);
   transform: rotate(-4deg) skewX(-10deg);
 }
+.bm-legal-note { padding: 0 var(--pad) 10px; font-size: 15px; }
 .bm-legal { display: flex; flex-wrap: wrap; gap: 8px 28px; padding: 0 var(--pad) 32px; font-size: 15px; }
 .bm-legal span { margin-right: auto; }
 

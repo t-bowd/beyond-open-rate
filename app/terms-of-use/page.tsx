@@ -1,11 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Hero from "@/components/bm/Hero";
+import { shareTags } from "@/lib/share";
+
+const title = "Website Terms of Use";
+const description =
+  "The terms that govern your use of the Beyond Marketing website.";
 
 export const metadata: Metadata = {
-  title: "Website Terms of Use",
-  description: "The terms that govern your use of the Beyond Marketing website.",
+  title,
+  description,
   alternates: { canonical: "/terms-of-use" },
+  ...shareTags({ title, description, path: "/terms-of-use" }),
 };
 
 export default function TermsOfUse() {

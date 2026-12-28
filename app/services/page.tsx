@@ -7,12 +7,17 @@ import Steps from "@/components/bm/Steps";
 import { JsonLd, breadcrumbSchema } from "@/lib/jsonld";
 import homepageData from "@/content/homepage/homepage.json";
 import { site } from "@/lib/site";
+import { shareTags } from "@/lib/share";
+
+const title = "Digital marketing services, Australia";
+const description =
+  "SEO, organic social, paid social, landing pages and email for Australian businesses. Planned together and measured against revenue. Start with one channel or run all five.";
 
 export const metadata: Metadata = {
-  title: "Digital marketing services, Australia",
-  description:
-    "SEO, organic social, paid social, landing pages and email for Australian businesses. Planned together and measured against revenue. Start with one channel or run all five.",
+  title,
+  description,
   alternates: { canonical: "/services" },
+  ...shareTags({ title, description, path: "/services" }),
 };
 
 export default function ServicesPage() {

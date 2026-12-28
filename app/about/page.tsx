@@ -7,11 +7,13 @@ import { JsonLd, breadcrumbSchema, personSchema } from "@/lib/jsonld";
 import { site } from "@/lib/site";
 import homepageData from "@/content/homepage/homepage.json";
 import pageData from "@/content/pages/about.json";
+import { shareTags } from "@/lib/share";
 
 export const metadata: Metadata = {
   title: pageData.meta.title,
   description: pageData.meta.description,
   alternates: { canonical: "/about" },
+  ...shareTags({ ...pageData.meta, path: "/about" }),
 };
 
 // The bios are the homepage ones, so the two pages always match

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import homepageData from "@/content/homepage/homepage.json";
 import { companyLinks, legalLinks, serviceLinks, type NavLink } from "@/lib/nav";
-import { phoneHref, site } from "@/lib/site";
+import { onlySiteNotice, phoneHref, site } from "@/lib/site";
 
 const { footer } = homepageData;
 
@@ -36,7 +36,7 @@ export default function Footer() {
             <a href={`mailto:${site.email}`}>{site.email}</a>
           </p>
         </div>
-        <Column heading="Services" links={serviceLinks} />
+        <Column heading="Services" links={[...serviceLinks, { href: "/services", label: "All services" }]} />
         <Column heading="Beyond Marketing" links={companyLinks} />
         <div>
           <h3>Follow</h3>
@@ -48,6 +48,7 @@ export default function Footer() {
         </div>
       </div>
       <p className="bm-mark bm-big" aria-hidden="true">Beyond Marketing</p>
+      <p className="bm-legal-note">{onlySiteNotice}</p>
       <p className="bm-legal">
         <span>© {new Date().getFullYear()} Beyond Marketing</span>
         {legalLinks.map((l) => <Link key={l.href} href={l.href}>{l.label}</Link>)}

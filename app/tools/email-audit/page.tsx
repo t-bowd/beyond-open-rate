@@ -4,12 +4,17 @@ import Hero from "@/components/bm/Hero";
 import Questions from "@/components/bm/Questions";
 import { JsonLd, breadcrumbSchema, faqSchema } from "@/lib/jsonld";
 import { site } from "@/lib/site";
+import { shareTags } from "@/lib/share";
+
+const title = "Free email marketing audit, score your program in 3 minutes";
+const description =
+  "Free email audit for Australian businesses. Ten questions on your automations, deliverability, and segmentation, with an instant scored breakdown.";
 
 export const metadata: Metadata = {
-  title: "Free email marketing audit, score your program in 3 minutes",
-  description:
-    "Free email audit for Australian businesses. Ten questions on your automations, deliverability, and segmentation, with an instant scored breakdown.",
+  title,
+  description,
   alternates: { canonical: "/tools/email-audit" },
+  ...shareTags({ title, description, path: "/tools/email-audit" }),
 };
 
 const faqs = [

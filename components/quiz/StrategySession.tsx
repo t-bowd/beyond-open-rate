@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
   NOT_SURE,
@@ -67,16 +67,20 @@ const labelOf = (opts: { value: string; label: string }[], v: string) =>
 
 type Phase = "intro" | "steps" | "submitting" | "done";
 
+/** Reads the link's details on its own, so the rest of the form can be in the page's HTML. */
+function LinkDetails({ onRead }: { onRead: (email: string, service: string) => void }) {
+  const params = useSearchParams();
+  const email = params.get("email") ?? "";
+  const service = params.get("service") ?? "";
+  useEffect(() => onRead(email, service), [email, service]);
+  return null;
+}
+
 export default function StrategySession() {
   const router = useRouter();
-  const searchParams = useSearchParams();
   const [phase, setPhase] = useState<Phase>("intro");
   const [stepIndex, setStepIndex] = useState(0);
-  const [values, setValues] = useState<Values>(() => ({
-    ...initialValues,
-    email: searchParams.get("email") ?? "",
-    services: serviceOptions.filter((o) => o.value === searchParams.get("service")).map((o) => o.value),
-  }));
+  const [values, setValues] = useState<Values>(initialValues);
   const [phoneError, setPhoneError] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [serverError, setServerError] = useState<string | null>(null);
@@ -132,6 +136,16 @@ export default function StrategySession() {
       const details = Object.fromEntries(Object.entries(v.details).filter(([s]) => picked.includes(s)));
       return { ...v, services: picked, details };
     });
+  }
+
+  // Never overwrites anything the visitor has already filled in
+  function prefill(email: string, service: string) {
+    const known = serviceOptions.some((o) => o.value === service);
+    setValues((v) => ({
+      ...v,
+      email: v.email || email,
+      services: v.services.length || !known ? v.services : [service],
+    }));
   }
 
   function start() {
@@ -216,6 +230,9 @@ export default function StrategySession() {
 
   return (
     <div className="quiz strategy-quiz">
+      <Suspense fallback={null}>
+        <LinkDetails onRead={prefill} />
+      </Suspense>
       {phase === "intro" && (
         <div className="quiz-card strategy-intro">
           <h1 className="strategy-headline">Free 30-minute strategy session</h1>
