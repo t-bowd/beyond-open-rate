@@ -3,7 +3,7 @@ import { followUps, platformOptions } from "./quiz/strategy-session";
 const BREVO_API = "https://api.brevo.com/v3/smtp/email";
 const FROM_LEADS = { name: "Beyond Marketing", email: "leads@ops.beyondopenrate.com.au" };
 const FROM_HELLO = { name: "Beyond Marketing", email: "hello@again.beyondopenrate.com.au" };
-const REPLY_TO = { name: "Tim Bowman", email: "hello@beyondmarketing.com.au" };
+const REPLY_TO = { name: "Tim", email: "hello@beyondmarketing.com.au" };
 const NOTIFY_TO = "hello@beyondmarketing.com.au";
 const SITE = "https://www.beyondmarketing.com.au";
 const BOOKING_URL = "https://calendar.app.google/yxkWyUQ25sPHVnZX7";

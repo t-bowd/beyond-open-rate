@@ -96,9 +96,9 @@ export function faqSchema(items: { q: string; a: string }[]) {
 
 // Named writers on the team, used to attribute Article authorship to a
 // real Person (better for E-E-A-T) instead of just the brand Organization.
-const TEAM = {
-  Tim: { jobTitle: "Founder", url: `${site.url}/about` },
-  Tara: { jobTitle: "Email strategist" },
+export const TEAM = {
+  Tim: { jobTitle: "Strategic Director", url: `${site.url}/about` },
+  Tara: { jobTitle: "Account and Creative Director", url: `${site.url}/about` },
 } as const;
 
 export function articleSchema(args: {

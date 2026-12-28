@@ -3,7 +3,7 @@ import Closing from "@/components/bm/Closing";
 import CroppedPhoto from "@/components/bm/CroppedPhoto";
 import Heading from "@/components/bm/Heading";
 import Hero from "@/components/bm/Hero";
-import { JsonLd, breadcrumbSchema, personSchema } from "@/lib/jsonld";
+import { JsonLd, TEAM, breadcrumbSchema, personSchema } from "@/lib/jsonld";
 import { site } from "@/lib/site";
 import homepageData from "@/content/homepage/homepage.json";
 import pageData from "@/content/pages/about.json";
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   ...shareTags({ ...pageData.meta, path: "/about" }),
 };
 
-// The bios are the homepage ones, so the two pages always match
+// The names, photos and bios are the homepage ones, so the two pages always match
 const { people } = homepageData;
 const { hero, introHeading, intro, philosophy, workWith, wontDo } = pageData;
 
@@ -35,12 +35,12 @@ export default function AboutPage() {
       <section className="bm-who bm-who-long" data-screen-label="People">
         <Heading text={people.headline} />
         <div className="bm-duo">
-          {([["tim", people.tim], ["tara", people.tara]] as const).map(([id, p]) => (
+          {([["tim", people.tim, TEAM.Tim], ["tara", people.tara, TEAM.Tara]] as const).map(([id, p, { jobTitle }]) => (
             <figure key={id}>
               <div className="bm-photo">
                 <CroppedPhoto person={id} alt={p.photoAlt} vw={[90, 44]} />
               </div>
-              <figcaption><span className="bm-pill">{p.role}</span><h3>{p.name}</h3><p>{p.bio}</p></figcaption>
+              <figcaption><span className="bm-pill">{jobTitle}</span><h3>{p.name}</h3><p>{p.bio}</p></figcaption>
             </figure>
           ))}
         </div>
@@ -65,7 +65,8 @@ export default function AboutPage() {
       <Closing />
 
       <JsonLd data={breadcrumbSchema([{ name: "Home", url: site.url }, { name: "About", url: `${site.url}/about` }])} />
-      <JsonLd data={personSchema({ name: "Tim", jobTitle: "Co-Founder", url: `${site.url}/about` })} />
+      <JsonLd data={personSchema({ name: "Tim", ...TEAM.Tim })} />
+      <JsonLd data={personSchema({ name: "Tara", ...TEAM.Tara })} />
     </div>
   );
 }
