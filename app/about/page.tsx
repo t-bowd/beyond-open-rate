@@ -3,6 +3,7 @@ import Closing from "@/components/bm/Closing";
 import CroppedPhoto from "@/components/bm/CroppedPhoto";
 import Heading from "@/components/bm/Heading";
 import Hero from "@/components/bm/Hero";
+import { withLinks } from "@/components/bm/RichText";
 import { JsonLd, TEAM, breadcrumbSchema, personSchema } from "@/lib/jsonld";
 import { site } from "@/lib/site";
 import homepageData from "@/content/homepage/homepage.json";
@@ -28,7 +29,7 @@ export default function AboutPage() {
       <section data-screen-label="About intro">
         <div className="bm-pitch bm-pitch-service">
           <Heading text={introHeading} />
-          <div className="bm-lead">{intro.map((p) => <p key={p}>{p}</p>)}</div>
+          <div className="bm-lead">{intro.map((p) => <p key={p}>{withLinks(p)}</p>)}</div>
         </div>
       </section>
 

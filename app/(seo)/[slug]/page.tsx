@@ -13,6 +13,7 @@ import { JsonLd, breadcrumbSchema, faqSchema, serviceSchema } from "@/lib/jsonld
 import { getAllSeoPages, getSeoPage, type SeoPage } from "@/lib/seo-pages";
 import { getAllLandingPages, getLandingPage } from "@/lib/landing-pages";
 import { shareTags } from "@/lib/share";
+import { serviceLinks, type NavLink } from "@/lib/nav";
 import { site } from "@/lib/site";
 
 type PageProps = { params: Promise<{ slug: string }> };
@@ -37,12 +38,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
-function PageLinks({ heading, pages }: { heading: string; pages: SeoPage[] }) {
-  if (!pages.length) return null;
+const toLinks = (pages: SeoPage[]): NavLink[] => pages.map((p) => ({ href: `/${p.slug}`, label: p.h1 }));
+
+function PageLinks({ heading, links }: { heading: string; links: NavLink[] }) {
+  if (!links.length) return null;
   return (
     <section className="bm-links">
       <Heading text={heading} />
-      <ul>{pages.map((p) => <li key={p.slug}><Link href={`/${p.slug}`}>{p.h1}</Link></li>)}</ul>
+      <ul>{links.map((l) => <li key={l.href}><Link href={l.href}>{l.label}</Link></li>)}</ul>
     </section>
   );
 }
@@ -59,7 +62,8 @@ export default async function SearchPage({ params }: PageProps) {
   const url = `${site.url}/${slug}`;
   const isLocation = page.type === "location";
   const locations = allPages.filter((p) => p.slug !== slug && p.type === "location");
-  const others = allPages.filter((p) => p.slug !== slug && p.type !== "location");
+  const isFullFunnel = page.service === "full-funnel";
+  const others = allPages.filter((p) => p.slug !== slug && p.type !== "location" && p.service !== "full-funnel");
   const isEmail = !page.service || page.service === "email";
 
   return (
@@ -97,8 +101,12 @@ export default async function SearchPage({ params }: PageProps) {
 
       {page.faq && page.faq.length > 0 && <Questions heading="Your questions answered" items={page.faq} />}
 
-      <PageLinks heading="Related articles" pages={isLocation ? others : locations} />
-      {isLocation && <PageLinks heading="We also serve" pages={locations} />}
+      {isFullFunnel ? (
+        <PageLinks heading="Our services" links={serviceLinks} />
+      ) : (
+        <PageLinks heading="Related articles" links={toLinks(isLocation ? others : locations)} />
+      )}
+      {isLocation && <PageLinks heading="We also serve" links={toLinks(locations)} />}
 
       <Closing />
 

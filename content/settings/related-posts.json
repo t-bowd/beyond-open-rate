@@ -10,7 +10,8 @@
     "/klaviyo-agency-australia": "Klaviyo strategy and management",
     "/mailchimp-to-klaviyo-migration": "Mailchimp to Klaviyo migration",
     "/organic-social": "Organic social",
-    "/paid-social": "Paid social"
+    "/paid-social": "Paid social",
+    "/full-funnel-marketing-agency-australia": "Full-funnel marketing"
   },
   "posts": {
     "abandoned-cart-email-benchmarks": {
@@ -331,6 +332,14 @@
         "how-to-sunset-unengaged-email-subscribers",
         "post-purchase-email-examples",
         "saas-email-marketing"
+      ]
+    },
+    "full-funnel-marketing-small-business": {
+      "service": "/full-funnel-marketing-agency-australia",
+      "posts": [
+        "paid-social",
+        "local-seo-checklist",
+        "email-marketing-roi"
       ]
     }
   }
