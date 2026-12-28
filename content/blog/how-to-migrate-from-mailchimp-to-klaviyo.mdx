@@ -2,6 +2,7 @@
 title: "How to Migrate from Mailchimp to Klaviyo Without Losing Data or Revenue"
 description: "A practical guide to Mailchimp to Klaviyo migration — the right sequence, what to rebuild first, and the mistakes that stretch a two-week job into two months."
 publishedAt: "2026-07-17"
+updatedAt: "2026-12-28"
 author: "Tara"
 tags: ["klaviyo", "mailchimp", "migration", "platforms"]
 faq:
@@ -43,6 +44,12 @@ Check three things before moving on:
 
 Get this wrong and every segment and flow you build afterwards inherits the error.
 
+## Keep Your Consent Records
+
+The **Spam Act 2003** requires consent for the marketing emails you send, and it's up to you to show you have it. Before you close your Mailchimp account, save a full export and check it includes when and how each person signed up. If you can't show that someone agreed to hear from you, leave them off the import.
+
+This is also the time to clean the list. Contacts who haven't engaged in 12 months shouldn't get your first Klaviyo campaign. Keep them separate, or leave them behind.
+
 ## Data Sync: The Step Everyone Rushes
 
 Once the integration is live, don't touch flows yet. Spend a few days just watching the data.
@@ -72,6 +79,23 @@ Don't try to recreate every Mailchimp automation on day one. Prioritise by reven
 
 Resist rebuilding every Mailchimp segment as-is. Migration is a good excuse to prune segments that never got used and rebuild the five or six that actually drive campaigns.
 
+If you're new to the flow builder, our [Klaviyo email automation setup guide](/blog/klaviyo-email-automation-setup-guide) covers the logic and timing for each one.
+
+## Reconnect Everything Else
+
+Your store is the main integration, but it's rarely the only one. Check each of these:
+
+- SMS, if you use it
+- Review platforms
+- Signup forms and popups, which usually need to be rebuilt
+- Any CRM or helpdesk tool that uses your email data
+
+## Test Before You Switch
+
+Send yourself every flow and check the personalisation, product recommendations, discount codes and unsubscribe links. Then place a real test order, so you know the abandoned cart and post-purchase flows fire on live store data and not only in preview.
+
+While both platforms are open, pause the Mailchimp automations instead of deleting them. You'll have a fallback, and nobody gets the same email twice.
+
 ## Common Mistakes That Blow Out the Timeline
 
 **Migrating before the integration is stable.** Importing a static CSV of your Mailchimp list feels faster, but it strips out the live data connection that makes Klaviyo worth using.
@@ -82,7 +106,21 @@ Resist rebuilding every Mailchimp segment as-is. Migration is a good excuse to p
 
 **Skipping deliverability warm-up.** Klaviyo sending from a new domain or subdomain needs the same warm-up discipline as any new ESP — ramp volume gradually rather than blasting your full list on day one.
 
+**Forgetting embedded forms.** Forms and popups coded to Mailchimp can keep sending signups to the old account after you switch, or stop working without anyone noticing.
+
 **Treating the migration as "done" once flows are live.** Give it one full cycle — ideally 30 days — comparing revenue per recipient against your Mailchimp baseline before declaring victory.
+
+## Migration Checklist
+
+- Export contacts with tags, custom fields and consent records
+- Connect your store and check the order history
+- Set up domain authentication (SPF and DKIM) before you send anything
+- Separate inactive contacts before you import
+- Rebuild your segments, then your flows
+- Reconnect SMS, reviews, signup forms and CRM tools
+- Test every flow and place a test order
+- Run both platforms side by side, with the old automations paused
+- Close Mailchimp, then watch deliverability closely
 
 ## Getting the Sequence Right the First Time
 

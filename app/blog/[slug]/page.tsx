@@ -4,6 +4,7 @@ import Link from "next/link";
 import Article from "@/components/bm/Article";
 import Closing from "@/components/bm/Closing";
 import Questions from "@/components/bm/Questions";
+import Related from "@/components/bm/Related";
 import { unbroken } from "@/components/bm/RichText";
 import {
   JsonLd,
@@ -66,6 +67,8 @@ export default async function PostPage({ params }: PageProps) {
       </article>
 
       {post.faq && post.faq.length > 0 && <Questions heading="Frequently asked" items={post.faq} />}
+
+      <Related slug={slug} />
 
       <Closing />
 

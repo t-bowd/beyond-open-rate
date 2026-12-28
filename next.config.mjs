@@ -31,6 +31,13 @@ const nextConfig = {
       { source: "/audit", destination: "/email-lifecycle", permanent: true },
       { source: "/projects", destination: "/email-lifecycle", permanent: true },
       { source: "/foundations", destination: "/email-lifecycle", permanent: true },
+      // Pages that covered the same search were merged
+      { source: "/klaviyo-agency-sydney", destination: "/klaviyo-sydney", permanent: true },
+      { source: "/klaviyo-agency-brisbane", destination: "/klaviyo-brisbane", permanent: true },
+      { source: "/activecampaign-consultant", destination: "/activecampaign-consultant-australia", permanent: true },
+      { source: "/email-automation-agency", destination: "/email-automation-agency-australia", permanent: true },
+      { source: "/email-marketing-services-melbourne", destination: "/email-marketing-agency-melbourne", permanent: true },
+      { source: "/blog/migrate-mailchimp-to-klaviyo-complete-guide", destination: "/blog/how-to-migrate-from-mailchimp-to-klaviyo", permanent: true },
     ];
   },
 };

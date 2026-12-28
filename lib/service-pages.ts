@@ -31,6 +31,8 @@ const PAGES = {
 
 export type ServiceSlug = keyof typeof PAGES;
 
+export const serviceSlugs = Object.keys(PAGES);
+
 export function getServicePage(slug: ServiceSlug): ServicePage {
   return PAGES[slug];
 }

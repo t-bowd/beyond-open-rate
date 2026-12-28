@@ -552,6 +552,8 @@ body:has(main .bm-hero) .bm-top :focus-visible { outline-color: var(--lime); }
 /* ---------- Lists of other pages ---------- */
 .bm-links { border-top: 1px solid var(--hair); padding: clamp(64px, 7vw, 104px) var(--pad); }
 .bm-links h2 { text-align: left; font-size: clamp(44px, 4.6vw, 72px); }
+.bm-related-service { margin-top: 24px; }
+.bm-related-service a { display: inline-block; padding: 4px 0; text-decoration: underline; text-underline-offset: 4px; }
 .bm-links ul { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: clamp(24px, 4vw, 64px); margin-top: 32px; }
 .bm-links li { border-top: 1px solid var(--hair); }
 .bm-links a { display: block; padding: 14px 0; font-weight: 500; }
