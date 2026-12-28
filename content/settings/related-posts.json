@@ -227,7 +227,7 @@
       "posts": [
         "seo",
         "google-search-console-social-media",
-        "organic-social"
+        "full-funnel-marketing-small-business"
       ]
     },
     "organic-social": {
@@ -250,7 +250,7 @@
       "service": "/paid-social",
       "posts": [
         "organic-social",
-        "seo",
+        "full-funnel-marketing-small-business",
         "email-marketing-roi"
       ]
     },
