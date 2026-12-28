@@ -26,7 +26,7 @@ const league = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name}, Full-funnel digital marketing agency, Australia`,
+    default: `${site.name}, Full-funnel digital marketing company, Australia`,
     template: `%s | ${site.name}`,
   },
   description: site.description,
@@ -36,14 +36,14 @@ export const metadata: Metadata = {
     type: "website",
     url: site.url,
     siteName: site.name,
-    title: `${site.name}, Full-funnel digital marketing agency, Australia`,
+    title: `${site.name}, Full-funnel digital marketing company, Australia`,
     description: site.description,
     locale: site.locale,
   },
   twitter: {
     card: "summary_large_image",
     title: {
-      default: `${site.name}, Full-funnel digital marketing agency, Australia`,
+      default: `${site.name}, Full-funnel digital marketing company, Australia`,
       template: `%s | ${site.name}`,
     },
     description: site.description,

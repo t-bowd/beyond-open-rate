@@ -7,9 +7,9 @@ import { getAllPosts } from "@/lib/blog";
 import { topicsFor } from "@/lib/blog-topics";
 import { site } from "@/lib/site";
 
-const title = "Digital marketing strategy and advice";
+const title = "Digital marketing blog";
 const description =
-  "Practical advice on SEO, organic social, paid ads, landing pages and email marketing for Australian businesses.";
+  "Practical reads on SEO, organic social, paid ads, landing pages and email marketing for Australian businesses.";
 
 export const metadata: Metadata = {
   title,
@@ -26,10 +26,8 @@ export default async function BlogIndexPage() {
     <div className="bm bm-page">
       <Hero
         label="Blog"
-        titlePre="Digital marketing"
-        titleHighlight="strategy and advice"
-        titlePost="."
-        sub="Practical advice on SEO, social, paid ads, landing pages and email, and how to turn it into revenue."
+        titlePre="Free s**t"
+        sub="Practical reads on SEO, social, paid ads, landing pages and email, and how to turn them into revenue."
       />
 
       <BlogListing

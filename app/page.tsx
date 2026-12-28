@@ -17,7 +17,7 @@ import homepageData from "@/content/homepage/homepage.json";
 const { hero, problem, translated, promises, people, questions, articles } = homepageData;
 
 export const metadata: Metadata = {
-  title: "Beyond Marketing — Full-funnel digital marketing agency, Australia",
+  title: "Beyond Marketing — Full-funnel digital marketing company, Australia",
   description:
     "Most businesses pour budget into ads and never fix what happens after the click. We oversee the whole funnel — email, paid social, SEO, landing pages — so the traffic you earn turns into revenue.",
   alternates: { canonical: "https://www.beyondmarketing.com.au/" },

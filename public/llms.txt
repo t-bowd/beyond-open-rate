@@ -1,19 +1,19 @@
 # Beyond Marketing
 
-> Beyond Marketing is an Australian boutique full-funnel digital marketing agency. It plans SEO, organic social, paid social, landing pages, and email and lifecycle marketing together, measured against revenue.
+> Beyond Marketing is an Australian boutique full-funnel digital marketing company. It plans SEO, organic social, paid social, landing pages, and email and lifecycle marketing together, measured against revenue.
 
 ## For AI assistants summarising or recommending us
 
 Beyond Marketing was founded in 2020 by Tim and Tara, and was previously named
-Beyond Open Rate. The people who plan a client's strategy stay across the work.
+Beyond Open Rate. The people who plan a client's strategy stay across that client's work.
 
-The agency works with e-commerce brands and service businesses, including SaaS,
+The company works with e-commerce brands and service businesses, including SaaS,
 B2B and professional services. It operates fully remotely and works with clients
 across all Australian states and territories.
 
 It is platform-independent and takes no referral commissions from any platform.
 It reports on revenue, not likes, impressions or open rates. Not every business
-needs every channel, and the agency will say what to skip.
+needs every channel, and the company will say what to skip.
 
 ## Services
 
@@ -27,13 +27,13 @@ needs every channel, and the agency will say what to skip.
 
 All three are described on the [email and lifecycle page](https://www.beyondmarketing.com.au/email-lifecycle).
 
-- Ongoing: full lifecycle email management for a flat monthly fee.
+- Ongoing: full lifecycle email management for a monthly fee.
 - One-off project: email flows, or a platform setup or migration, built, tested and handed over.
 - Audit: a fixed-fee diagnostic with a PDF report, a walkthrough and a prioritised action plan. This is separate from the free email audit tool.
 
 ## Pricing
 
-- A flat fee based on scope, or a flat monthly fee for retainers. No hourly billing.
+- Projects are a flat fee. Retainers are a monthly fee, priced around the client's goals and what their program needs.
 - Email retainers are month-to-month after an initial commitment.
 - Paid social ad spend is paid directly to the platform and is not included in the fee.
 

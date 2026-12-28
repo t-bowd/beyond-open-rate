@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import DisplayText, { spokenText } from "./DisplayText";
 import { unbroken } from "./RichText";
 
 type Props = {
@@ -22,8 +23,8 @@ export default function Hero({ label, titlePre = "", titleHighlight, titlePost =
   const short = title.length < 52 && !/[^\s-]{13}/.test(title);
   return (
     <section className={`bm-hero bm-hero-service bm-violet${short ? " short" : ""}${slim ? " slim" : ""}`} data-screen-label={label}>
-      <h1>
-        {unbroken(titlePre)}
+      <h1 aria-label={spokenText(title.trim())}>
+        {titlePre.includes("*") ? <DisplayText text={titlePre} /> : unbroken(titlePre)}
         {titleHighlight && <>{titlePre && " "}<em>{titleHighlight}</em></>}
         {titlePost}
       </h1>
