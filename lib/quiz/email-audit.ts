@@ -246,7 +246,7 @@ export function scoreAnswers(answers: Answers): ScoreResult {
     foundations:
       "Urgent: Your email strategy is killing your revenue. Unlock powerful results with small changes.",
     improving:
-      "You're leaving money on the table. Dial up results and reduce revenue leaks.",
+      "You're leaving money on the table. Dial up results and close revenue gaps.",
     advanced:
       "You're serious about email. Unlock more revenue and scale up results with tested strategies in segmentation depth and reporting discipline.",
   }[tier];
@@ -268,7 +268,7 @@ function buildRecommendations(answers: Answers, tier: Tier): Recommendation[] {
   }
   if (!flows.includes("abandoned_cart") && answers.industry === "ecommerce") {
     recs.push({
-      title: "How to close revenue leaks: Turn on abandoned cart",
+      title: "How to close revenue gaps: Turn on abandoned cart",
       body: "For e-commerce, abandoned cart typically accounts for 10–20% of email revenue on its own. If it's off, you're basically throwing money away.",
     });
   }
