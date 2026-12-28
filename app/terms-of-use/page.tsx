@@ -50,7 +50,7 @@ export default function TermsOfUse() {
 
           <h2>5. No guarantee arises from the Site</h2>
           <p>
-            The Site may refer to results we&apos;ve achieved for other clients, case studies, testimonials, and our performance guarantee (&ldquo;beat your benchmarks in 90 days or we&apos;ll work for free&rdquo;). These references are general marketing information only. They do not constitute an offer capable of acceptance, and no guarantee, warranty, or binding commitment arises from your use of the Site. Any guarantee we offer only applies where it is expressly set out in a signed Schedule under our Master Services Agreement, and is subject to the conditions and exclusions in that Schedule.
+            The Site may refer to results we&apos;ve achieved for other clients, case studies, and testimonials. These references are general marketing information only. They do not constitute an offer capable of acceptance, and no guarantee, warranty, or binding commitment arises from your use of the Site. Any guarantee we offer only applies where it is expressly set out in a signed Schedule under our Master Services Agreement, and is subject to the conditions and exclusions in that Schedule.
           </p>
 
           <h2>6. Intellectual property</h2>

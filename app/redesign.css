@@ -367,8 +367,6 @@ body:has(main .bm-hero) .bm-top :focus-visible { outline-color: var(--lime); }
 .bm-vow { text-align: center; padding: clamp(96px, 11vw, 168px) var(--pad); }
 .bm-vow h2 { max-width: 1280px; margin: 26px auto 0; }
 .bm-vow .bm-lead { max-width: 640px; margin: 28px auto 0; }
-.bm-note { max-width: 640px; margin: 32px auto 0; font-size: 15px; line-height: 1.5; text-align: center; }
-.bm-note a { text-decoration: underline; text-underline-offset: 3px; }
 .bm-vow + section .bm-faq { border-top: 0; }
 
 .bm-ways { border-top: 1px solid var(--hair); padding-top: var(--gap); }
