@@ -8,6 +8,7 @@ import {
   type ScoreResult,
 } from "@/lib/quiz/email-audit";
 import { track } from "@/lib/analytics";
+import { contactEmail } from "@/lib/contact-email";
 
 const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -115,7 +116,7 @@ export default function EmailAudit() {
         setServerError(
           res.status === 429
             ? "A few too many tries, give it a minute and try again."
-            : "Something went wrong saving your results. Try again, or email hello@beyondmarketing.com.au.",
+            : `Something went wrong saving your results. Try again, or email ${contactEmail()}.`,
         );
         setPhase("gate");
         return;

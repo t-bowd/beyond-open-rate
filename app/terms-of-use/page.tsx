@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Hero from "@/components/bm/Hero";
+import EmailLink from "@/components/EmailLink";
 import { shareTags } from "@/lib/share";
 
 const title = "Website Terms of Use";
@@ -103,7 +104,7 @@ export default function TermsOfUse() {
           <h2>13. Contact us</h2>
           <p>
             Questions about these Terms can be directed to{" "}
-            <a href="mailto:hello@beyondmarketing.com.au">hello@beyondmarketing.com.au</a>.
+            <EmailLink fallback="[turn on JavaScript to see our email address]" />.
           </p>
         </div>
       </section>

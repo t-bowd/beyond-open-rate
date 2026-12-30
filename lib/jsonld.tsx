@@ -26,7 +26,6 @@ export function organizationSchema() {
     identifier: { "@type": "PropertyValue", propertyID: "ABN", value: company.abn },
     url: site.url,
     telephone: phoneHref.replace("tel:", ""),
-    email: site.email,
     logo: { "@type": "ImageObject", url: logo, width: 512, height: 512 },
     image: shareImage.url,
     description: site.description,

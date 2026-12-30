@@ -11,6 +11,7 @@ import {
   timelineOptions,
 } from "@/lib/quiz/strategy-session";
 import { track } from "@/lib/analytics";
+import { contactEmail } from "@/lib/contact-email";
 
 const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const STEP_IDS = [
@@ -212,7 +213,7 @@ export default function StrategySession() {
         setServerError(
           res.status === 429
             ? "A few too many tries, give it a minute and try again."
-            : "Something went wrong on our end. Try again, or email hello@beyondmarketing.com.au.",
+            : `Something went wrong on our end. Try again, or email ${contactEmail()}.`,
         );
         setStepIndex(steps.length - 1);
         setPhase("steps");

@@ -6,7 +6,6 @@ export const site: {
   url: string;
   description: string;
   phone: string;
-  email: string;
   locale: string;
   ogImage: string;
   legalName: string;
