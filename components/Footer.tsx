@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import EmailLink from "@/components/EmailLink";
 import homepageData from "@/content/homepage/homepage.json";
 import { companyLinks, legalLinks, serviceLinks, type NavLink } from "@/lib/nav";
 import { onlySiteNotice, phoneHref, site } from "@/lib/site";
@@ -33,7 +34,7 @@ export default function Footer() {
           <p className="bm-lead">{footer.taglineLine1}<br />{footer.taglineLine2}</p>
           <p>
             <a href={phoneHref}>{site.phone}</a><br />
-            <a href={`mailto:${site.email}`}>{site.email}</a>
+            <EmailLink />
           </p>
         </div>
         <Column heading="Services" links={serviceLinks} />

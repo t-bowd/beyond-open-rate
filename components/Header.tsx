@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import CtaLink from "@/components/CtaLink";
+import EmailLink from "@/components/EmailLink";
 import { LogoBars } from "@/components/bm/Icons";
 import { companyLinks, menuLinks, serviceLinks } from "@/lib/nav";
 import { phoneHref, site } from "@/lib/site";
@@ -87,7 +88,7 @@ export default function Header() {
               </ul>
               <p className="bm-lead">
                 <a href={phoneHref}>{site.phone}</a><br />
-                <a href={`mailto:${site.email}`}>{site.email}</a>
+                <EmailLink />
               </p>
             </div>
           </nav>

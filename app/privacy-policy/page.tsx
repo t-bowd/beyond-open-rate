@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Hero from "@/components/bm/Hero";
+import EmailLink from "@/components/EmailLink";
 import { shareTags } from "@/lib/share";
 
 const title = "Privacy Policy";
@@ -61,7 +62,7 @@ export default function PrivacyPolicy() {
           </ul>
           <p>
             You may opt out of marketing communications at any time by clicking &ldquo;unsubscribe&rdquo; in any email we send, or by contacting us at{" "}
-            <a href="mailto:hello@beyondmarketing.com.au">hello@beyondmarketing.com.au</a>.
+            <EmailLink fallback="[turn on JavaScript to see our email address]" />.
           </p>
 
           <h2>5. Cookies and tracking technologies</h2>
@@ -108,7 +109,7 @@ export default function PrivacyPolicy() {
           </ul>
           <p>
             To exercise any of these rights, contact us at{" "}
-            <a href="mailto:hello@beyondmarketing.com.au">hello@beyondmarketing.com.au</a>.
+            <EmailLink fallback="[turn on JavaScript to see our email address]" />.
             We will respond within a reasonable time (generally 30 days).
           </p>
 
@@ -126,7 +127,7 @@ export default function PrivacyPolicy() {
           <h2>12. Contact us</h2>
           <p>
             For privacy-related enquiries, please contact us at:{" "}
-            <a href="mailto:hello@beyondmarketing.com.au">hello@beyondmarketing.com.au</a>
+            <EmailLink fallback="[turn on JavaScript to see our email address]" />
           </p>
         </div>
       </section>
